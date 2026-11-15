@@ -10517,12 +10517,13 @@ html:root .nav { z-index: 300; }
 /* Star lists (case studies with .case-stars): a page's plain lists get the
    site's sparkle in accent with a hanging indent — the same marker as the
    .case-map lists — instead of browser bullets. Maps, feedback rows and
-   carousels keep their own styles. */
-.case-stars .case-section ul:not([class]):not(.case-map__col > ul, .case-feedback > ul, .cf ul, nav ul),
+   carousels keep their own styles. ".case-in" is the class CaseReveal adds as a list scrolls into
+   view, so a plain list still counts as plain once it has it. */
+.case-stars .case-section ul:is(:not([class]), .case-in):not(.case-logo-list, .feature-list, .case-map__col > ul, .case-feedback > ul, .cf ul, nav ul),
 .case-stars .case-section ul.feature-list { list-style: none; margin: 10px 0 20px; padding: 0; display: grid; gap: 8px; }
-.case-stars .case-section ul:not([class]):not(.case-map__col > ul, .case-feedback > ul, .cf ul, nav ul) > li,
+.case-stars .case-section ul:is(:not([class]), .case-in):not(.case-logo-list, .feature-list, .case-map__col > ul, .case-feedback > ul, .cf ul, nav ul) > li,
 .case-stars .case-section ul.feature-list > li { position: relative; margin: 0; padding-left: 24px; }
-.case-stars .case-section ul:not([class]):not(.case-map__col > ul, .case-feedback > ul, .cf ul, nav ul) > li::before,
+.case-stars .case-section ul:is(:not([class]), .case-in):not(.case-logo-list, .feature-list, .case-map__col > ul, .case-feedback > ul, .cf ul, nav ul) > li::before,
 .case-stars .case-section ul.feature-list > li::before {
   content: ""; position: absolute; left: 2px; top: 0.36em; width: 12px; height: 12px; background: var(--accent);
   -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M48%206%20C48%2026%2026%2048%206%2048%20Q2%2050%206%2052%20C26%2052%2048%2074%2048%2094%20Q50%2098%2052%2094%20C52%2074%2074%2052%2094%2052%20Q98%2050%2094%2048%20C74%2048%2052%2026%2052%206%20Q50%202%2048%206%20Z%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M48%206%20C48%2026%2026%2048%206%2048%20Q2%2050%206%2052%20C26%2052%2048%2074%2048%2094%20Q50%2098%2052%2094%20C52%2074%2074%2052%2094%2052%20Q98%2050%2094%2048%20C74%2048%2052%2026%2052%206%20Q50%202%2048%206%20Z%22/%3E%3C/svg%3E") center / contain no-repeat;

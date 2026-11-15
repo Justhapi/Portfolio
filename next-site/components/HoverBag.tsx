@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { COPY, slap } from "./bag/motion";
 import { BagTrips } from "./bag/BagTrips";
 import { BagReceipt } from "./bag/BagReceipt";
-import { BagDoodles } from "./bag/BagDoodles";
+import { BagDoodles, DOODLES } from "./bag/BagDoodles";
 import { BagPlaylist } from "./bag/BagPlaylist";
 
 
@@ -261,9 +261,7 @@ function bagPreloadSrcs(): string[] {
     `${POP_UP}/games/Pokemon/Pokopia.webp`,
     `${POP_UP}/games/Pokemon/Violet.webp`,
     `${POP_UP}/games/Pokemon/Arceus.webp`,
-    `${POP_UP}/doodles/Lost.webp`,
-    `${POP_UP}/doodles/Rice.webp`,
-    `${POP_UP}/doodles/Locked.webp`,
+    ...DOODLES,
   ];
 }
 function warmBagImages() {

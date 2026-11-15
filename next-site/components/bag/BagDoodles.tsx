@@ -7,7 +7,9 @@ import { COPY, POP_UP, mod, stop } from "./motion";
    timer or a click it's ripped — its corner tugged up and out — springs up
    off the pad, flattens and is tossed onto the wall. */
 
-const DOODLES = ["Lost", "Rice", "Locked"].map((n) => `${POP_UP}/doodles/${n}.webp`);
+/* Every doodle on the pad, in the order they come up. Add a file name here
+   (public/img/bag/pop_up/doodles/<name>.webp) and it joins the rotation. */
+export const DOODLES = ["Lost", "Rice", "Locked", "Car", "Cat", "Clean", "Ramen", "Slide", "Snipe", "Spill", "Spoon"].map((n) => `${POP_UP}/doodles/${n}.webp`);
 
 /* Where the two loose notes sit, and where the pad is (for the peel-off flight). */
 const PAD = { x: 0, y: 128 };
@@ -342,7 +344,7 @@ export function BagDoodles({ bump }: { bump: number }) {
     if (reduce()) { setN((x) => x + 1); return; }
     s.busy = true;
     // the bottom note lets go first, making room before anything else moves
-    setFalling({ src: DOODLES[mod(n - 1, 3)], id: n });
+    setFalling({ src: DOODLES[mod(n - 1, DOODLES.length)], id: n });
     s.pullFrom = s.lift; // start from wherever the sheet is right now
     s.pull = performance.now();
   };
@@ -451,7 +453,7 @@ export function BagDoodles({ bump }: { bump: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const onPadSrc = DOODLES[mod(n + 1, 3)];
+  const onPadSrc = DOODLES[mod(n + 1, DOODLES.length)];
   useEffect(() => {
     if (reduce()) return;
     let live = true;
@@ -485,9 +487,9 @@ export function BagDoodles({ bump }: { bump: number }) {
   const lastBump = useRef(bump);
   useEffect(() => { if (bump === lastBump.current) return; lastBump.current = bump; peelRef.current(); }, [bump]);
 
-  const loose = [DOODLES[mod(n, 3)], DOODLES[mod(n - 1, 3)]];
-  const onPad = DOODLES[mod(n + 1, 3)];
-  const under = DOODLES[mod(n + 2, 3)];
+  const loose = [DOODLES[mod(n, DOODLES.length)], DOODLES[mod(n - 1, DOODLES.length)]];
+  const onPad = DOODLES[mod(n + 1, DOODLES.length)];
+  const under = DOODLES[mod(n + 2, DOODLES.length)];
 
   return (
     <div className="pd pd--curls pd--js" aria-hidden="true">

@@ -52,6 +52,14 @@ import serverCreationNew from "./images/Server_Creation_New.png";
 import creationStep1 from "./images/Server_Creation_Step_1.png";
 import creationStep2a from "./images/Server_Creation_Step_2_Initial.png";
 import creationStep2b from "./images/Server_Creation_Step_2_Final.png";
+import softwareDropdown from "./images/Server_Software_Dropdown.png";
+import softwareModal from "./images/Server_Software_Modal.png";
+import versionInitial from "./images/Version_Picker_Initial.png";
+import versionFinal from "./images/Version_Picker_Final.png";
+import logInitial from "./images/Server_Log_Initial.png";
+import logFinal from "./images/Server_Log_Final.png";
+import worldPhase1 from "./images/World_Setup_Phase_1.png";
+import worldPhase2 from "./images/World_Setup_Phase_2.png";
 import creationStep3a from "./images/Server_Creation_Step_3_Initial.png";
 import creationStep3b from "./images/Server_Creation_Step_3_Final.png";
 import createAccountSeparated from "./images/Server_Creation_Flow_Sketch_Separated.png"
@@ -411,6 +419,7 @@ export default function FeenixCaseStudy() {
                   <li>Add friends to the whitelist</li>
                   <li>Ban a griefer for a week</li>
                 </ul>
+                After each session, I asked where they struggled and what would have helped.
               </>
             }
             shots={[
@@ -420,14 +429,12 @@ export default function FeenixCaseStudy() {
               { key: "server-creation-step-3-initial", img: creationStep3a, label: "3 · Backup settings", alt: "Server creation step three, first pass." },
             ]}
           />
-          <br></br>
+          <h3>Testers Found the Clearest Guidance and Navigation</h3>
           <CaseFilmstrip
             label="Section wireframes"
             align ="right"
             side={
               <>
-                After each session, I asked where they struggled and what would have helped.
-                <h3>Testers Found the Clearest Guidance and Navigation</h3>
                 Testers rated the prototype strongest in guidance and navigation. It avoided Aternos&rsquo;s
                 information overload, Play.Hosting&rsquo;s bottlenecked feature access, and both
                 platforms&rsquo; confusing feature names. They also valued the world modification stage for
@@ -511,6 +518,74 @@ export default function FeenixCaseStudy() {
                 alt: [
                   "Server creation step two, first pass.",
                   "Server creation step two, second pass.",
+                ],
+              },
+            ]}
+          />
+          <h3>Deferring World Imports After Sponsor Review</h3>
+          <CaseFilmstrip
+            label="World setup by phase"
+                        align = "right"
+            side={
+              <>
+                After reviewing the world setup stage, Feenix advised not to rush importing
+                previously played worlds (.zip and .mcworld). Securing file uploads is feasible, but it needs to
+                be properly implemented and tested in a shared hosting environment, which the remaining
+                development timeline couldn&rsquo;t cover.
+                <br></br><br></br>
+                As a result, I split world setup into two versions:
+                <ul>
+                  <li>Phase 1: world generation through seeds only</li>
+                  <li>Phase 2: world imports at minimum, plus custom buildings like Aternos and default biome and biome-combination seeds if Feenix wants them</li>
+                </ul>
+              </>   
+            }
+            shots={[
+              { key: "world-phase-1", img: worldPhase1, label: "Phase 1 · Seeds only", alt: "World setup for Phase 1: world configuration and a list of world blueprints, with no import option." },
+              { key: "world-phase-2", img: worldPhase2, label: "Phase 2 · Imports & custom builds", alt: "World setup for Phase 2: an import option, biome and custom build tabs, and a selected-blueprint summary." },
+            ]}
+          />
+          <h3>Making Server Settings Quicker to Scan</h3>
+          <CaseFilmstrip
+            label="Settings, before and after"
+            align = "right"
+            side={
+              <>
+                I also reworked the prototype&rsquo;s settings so they&rsquo;re quicker to scan and easier for
+                newer users to understand:
+              <ul>
+                <li>Server software: a plain dropdown became cards stating what each option is best for and its limits, with plugin software moved up to encourage plugins (which could help with premium payment)</li>
+                <li>Release versions: tagged by what each update adds (biomes, structures, mobs, items) instead of relying on official Minecraft visuals, which are a no-go zone</li>
+                <li>Server logs: a history of previous sessions became a single run log, following the infrastructure team&rsquo;s plan to delete previous logs</li>
+              </ul> 
+              </>   
+            }
+            shots={[
+              {
+                key: "iteration-software",
+                img: [softwareDropdown, softwareModal],
+                label: "Server software",
+                alt: [
+                  "Server software as a plain dropdown of Vanilla, Paper, Fabric and Forge.",
+                  "Server software as cards, each stating what it is best for and its limits.",
+                ],
+              },
+              {
+                key: "iteration-version",
+                img: [versionInitial, versionFinal],
+                label: "Release version",
+                alt: [
+                  "Java version picker listing releases by name.",
+                  "Release version picker with each release tagged by biome, structure, mob and item changes.",
+                ],
+              },
+              {
+                key: "iteration-log",
+                img: [logInitial, logFinal],
+                label: "Server log",
+                alt: [
+                  "Previous server sessions, listing several past logs.",
+                  "A single server run log.",
                 ],
               },
             ]}
