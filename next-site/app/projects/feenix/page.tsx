@@ -590,6 +590,55 @@ export default function FeenixCaseStudy() {
               },
             ]}
           />
+
+          {/* ══════════════════════════════════════════════════════════════
+              NEW — added 2026-12-04, from the 12/1 "Server Properties" deck
+              and the 11/26–12/3 consistency pass. Prose only for now.
+
+              TODO images, none of these exist in ./images yet:
+                Server_Players_Wireframe_Final.png
+                Server_Admin_Wireframe_Final.png
+                Server_Backup_Wireframe_Final.png
+                Server_Software_Wireframe_Final.png
+              Export them next to their _Initial counterparts and these two
+              entries can become CaseFilmstrips like the ones above.
+              ══════════════════════════════════════════════════════════════ */}
+
+          <h3>Making the Six Sections Agree With Each Other</h3>
+          <p>
+            With each section drawn on its own, the next pass was the seams between them. The
+            server icon and message had only existed in the creation flow, so I moved them into
+            World settings for post-creation modification. Player list, Admin, Backup and the
+            live console were then reformatted against each other &mdash; Admin following Player
+            list specifically, and all of them following the same placement of main action
+            buttons as the rest of the pages.
+          </p>
+          <p>
+            Working in the frontend surfaced the part a static mockup hides: the same button
+            changed size depending on which column held it, 316px in one rail and 380px in
+            another. <mark className="hl">An action that resizes when you switch sections reads
+            as a different control</mark>, so every main action now renders at one width and
+            centres in whatever holds it, with the way back stacked under the way forward rather
+            than beside it. Field headers got the same treatment &mdash; they had been set at the
+            same weight as the body text sitting next to them, so a label and a link looked alike.
+          </p>
+
+          <h3>Scoping Software to the Following Semester</h3>
+          <p>
+            Software was the one section I chose not to finish. Mod and plugin support is more in
+            theme for next semester, and designing it properly meant answering questions the
+            project hadn&rsquo;t reached yet, so I left the platform and modification areas
+            structured but unbuilt rather than guessing at them.
+          </p>
+          <p>
+            What I did scope was where it goes next: expanding software and modification options
+            independently, with the mod loaders worth supporting already identified &mdash; Forge
+            for heavy mods, NeoForge for modern Forge and recent versions, and Fabric or Quilt as
+            the lighter option that is typically first to support a new Minecraft release.
+            play.hosting has a studio that made a minigame pack, which is the kind of expansion
+            this would open up.
+          </p>
+          {/* ───────────────── end NEW ───────────────── */}
         </section>
 
         {/* ───── Takeaways ───── */}
