@@ -56,18 +56,23 @@ function Details({ p, onClose }: { p: SideProject; onClose: () => void }) {
 export default function ConnectDesk() {
   const [open, setOpen] = useState<string | null>(null);
   const [peek, setPeek] = useState<string | null>(null);
+  const [tried, setTried] = useState(false); // hide the hint once a file has been tried
   const opener = useRef<HTMLElement | null>(null);
   const grace = useRef<number | null>(null);
   const shut = () => { setOpen(null); opener.current?.focus(); };
   const current = SIDE_PROJECTS.find((p) => p.id === open);
   // hover/focus a purple file → its window pops up; a short grace lets the
   // pointer travel from the file to the window without it closing
-  const show = (id: string) => { if (grace.current) clearTimeout(grace.current); setPeek(id); };
+  const show = (id: string) => { if (grace.current) clearTimeout(grace.current); setPeek(id); setTried(true); };
   const hide = () => { grace.current = window.setTimeout(() => setPeek(null), 220); };
 
   return (
     <div className="ph-cd">
       <div className="ph-cd__board" aria-hidden="true" />
+      <p className="ph-cd__hint" data-gone={tried || undefined} aria-hidden="true">
+        <span className="ph-cd__hint-desk">psst, hover the purple files</span>
+        <span className="ph-cd__hint-touch">tap a file to peek</span>
+      </p>
 
       {SPOTS.map((s) => {
         const p = SIDE_PROJECTS.find((x) => x.id === s.id)!;

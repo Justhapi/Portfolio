@@ -52,7 +52,7 @@ export default function Picker({ names, children }: { names: string[]; children:
   return (
     <>
       <div key={`${cur}-${run}`}>{kids[cur]}</div>
-      <nav className="proto-picker" data-position="top" aria-label="Prototype variants" {...(ready ? { "data-ready": "" } : {})}>
+      <nav className="proto-picker" aria-label="Prototype variants" {...(ready ? { "data-ready": "" } : {})}>
         <span className="proto-picker-highlight" aria-hidden="true" ref={hl} />
         {names.map((n, i) => (
           <button key={n} ref={(el) => { items.current[i] = el; }} className="proto-picker-item" onClick={() => set(i)}

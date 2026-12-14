@@ -9,6 +9,7 @@ import ProjectStack from "./ProjectStack";
 import Chat from "./Chat";
 import ProfileWin from "./ProfileWin";
 import ConnectDesk from "./ConnectDesk";
+import TopNav from "./TopNav";
 import plateMain from "./assets/plate-main.svg";
 import plateSmall from "./assets/plate-small.svg";
 import statusLine from "./assets/status-line.svg";
@@ -60,6 +61,7 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
   return (
     <div className={`ph${sky ? " ph--sky" : ""}`}>
       <ScaleFit />
+      <TopNav />
       {sky && (
         <div className="ph-skydeco" aria-hidden="true">
           <Cloud className="ph-cloud ph-cloud--a" /><Cloud className="ph-cloud ph-cloud--b" />
@@ -68,6 +70,8 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
       )}
 
       {/* ── MacBook Air - 2 · hero ─────────────────────────────── */}
+      {/* full-screen hero: the window group sits centred in the first screen, like the old portfolio */}
+      <div className="ph-herowrap">
       <section className="ph-frame ph-hero" aria-label="Intro">
         <div className="ph-abs ph-mainwin" style={pos({ x: 307, y: 30, w: 759, h: 790 })}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -83,6 +87,7 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
                 <span className="ph-brand ph-brand--sig" aria-hidden="true">[signature]</span>
                 <span className="ph-sr">Kathleen Li (李妤𣎮)</span>
               </h1>
+              <p className="ph-role">Product Designer &amp; Design Engineer</p>
             </header>
             <div className="ph-win__body">
               <div className="ph-panel">
@@ -106,6 +111,7 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
         </div>
 
       </section>
+      </div>
 
       {sky && <Divider seed={11} />}
 

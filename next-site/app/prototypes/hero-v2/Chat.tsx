@@ -122,6 +122,17 @@ export default function Chat() {
 
   return (
     <div className="ph-chat" ref={log} role="log" aria-label="Chat with Kathleen">
+      {/* outline filter: an even 2px ink line traced around each bubble + tail silhouette */}
+      <svg className="ph-ol-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="ph-ol" x="-35%" y="-35%" width="170%" height="170%" colorInterpolationFilters="sRGB">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="grow" />
+          <feGaussianBlur in="grow" stdDeviation="0.7" result="soft" />
+          <feComponentTransfer in="soft" result="edge"><feFuncA type="linear" slope="5" intercept="-1.2" /></feComponentTransfer>
+          <feFlood floodColor="#2E2A4F" />
+          <feComposite in2="edge" operator="in" result="line" />
+          <feMerge><feMergeNode in="line" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </svg>
       {step === 1 && dots("d1", "me")}
       {step >= 2 && (
         <div key="m-hi" data-k="msg" data-side="me">
