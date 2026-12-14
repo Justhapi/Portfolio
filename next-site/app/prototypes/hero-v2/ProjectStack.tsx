@@ -17,6 +17,7 @@ type Project = {
   file: string; href?: string; status: string; role: string; methods: string; blurb: React.ReactNode;
   collab: string; time: string; team?: string; // speech bubble + the Role/Duration/Size note (Figma 2924:19713)
   pc?: [string, string]; // window colour + ink, when it differs from the folder
+  partner?: { name: string; src?: string }; // second logo sticker (bottom left), e.g. the program the project ran through
   video?: string; poster: string;
   folder: Theme; // the original site's folder colours
 };
@@ -31,6 +32,7 @@ const PROJECTS: Project[] = [
     file: "Minecraft Server Hosting Platform Conceptualization & Implementation.md", href: "/projects/feenix",
     status: "Handed Off & Planned to Ship Fall 2027", role: "UI Design Lead & Frontend Developer",
     collab: "Collaboration between Purdue Data Mine & Feenix Group!", time: "1 year", team: "16 people", pc: ["#FF7F7F", "#BE1D1D"],
+    partner: { name: "Purdue Data Mine" }, // add src: "/img/folders/datamine.png" once the logo file is in public/img/folders/
     methods: "User Flow Walkthrough | Competitive Analysis | Usability Testing",
     blurb: "I conceptualized, tested, and implemented a scalable Minecraft server hosting platform base with a unique positioning feature and premium features within an existing market.",
     poster: feenixShot.src, folder: { front: "#FFDA85", back: "#E19F7E", shadow: "#B16E54", outlines: { folder: "#1E4B6E", company: "#1E4B6E", video: "#CFA287" }, accent: ["#9BD0FF", "#D4EDFF"], thumbnail: feenixLogo.src, thumbnailAlt: "Feenix logo" }, // new: Feenix had no folder
@@ -265,6 +267,14 @@ function Group({ p, i, open, onEnter, onLeave, setRef }: {
             ? <img src={p.folder.thumbnail} alt={p.folder.thumbnailAlt ?? ""} />
             : <span className="ph-proj__logo-ph">[logo]</span>}
         </div>
+        {p.partner && (
+          <div className="ph-proj__sticker ph-proj__sticker--2">
+            {p.partner.src
+              // eslint-disable-next-line @next/next/no-img-element
+              ? <img src={p.partner.src} alt={p.partner.name} />
+              : <span className="ph-proj__logo-ph">[{p.partner.name} logo]</span>}
+          </div>
+        )}
         {/* "Process": a selected frame, like on a design canvas */}
         <div className="ph-proj__process">
           <span className="ph-proj__frame-tab">Process</span>
@@ -287,6 +297,15 @@ function Group({ p, i, open, onEnter, onLeave, setRef }: {
 
 export default function ProjectStack() {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
+  // side-panel doodle: Thinking is the base; it lights up into Ideating for a
+  // moment whenever a project folder opens, then settles back to Thinking
+  useEffect(() => {
+    const el = document.querySelector(".ph-projects");
+    if (!el || openIdx === null) { el?.removeAttribute("data-idea"); return; }
+    el.setAttribute("data-idea", "");
+    const t = setTimeout(() => el.removeAttribute("data-idea"), 1400);
+    return () => clearTimeout(t);
+  }, [openIdx]);
   const hovered = useRef<number | null>(null);
   const els = useRef<(HTMLElement | null)[]>([]);
   const graceTimer = useRef<number | null>(null);

@@ -6,6 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getLenis } from "@/components/lenisInstance";
 import { LIVELY, SETTLE, ease } from "./motion";
+import { WaveEmote } from "./Doodles";
 import waves from "./assets/waves.svg";
 import tailMe from "./assets/tail-me.svg";
 import tailYou from "./assets/tail-you.svg";
@@ -142,8 +143,8 @@ export default function Chat() {
       {step === 3 && dots("d2", "me")}
       {step >= 4 && (
         <div key="m-emote" data-k="msg" data-side="me">
-          {/* emoticon sticker — Kathleen will add her own art here */}
-          <div className="ph-msg ph-msg--me ph-msg--emote"><Tail side="white" /><span className="ph-emote" aria-hidden="true">[emoticon]</span></div>
+          {/* emoticon sticker: Kathleen's waving doodle */}
+          <div className="ph-msg ph-msg--me ph-msg--emote"><Tail side="white" /><WaveEmote /></div>
         </div>
       )}
       {step === 5 && dots("d3", "me")}

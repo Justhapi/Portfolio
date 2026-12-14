@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { SIDE_PROJECTS, type SideProject } from "@/components/sideProjects";
 import { GMAIL, RESUME_URL, LINKEDIN_URL } from "@/components/connectLinks";
 import fileShape from "./assets/folder-base.svg";
+import { ConnectMe } from "./Doodles";
 
 type Spot = { id: string; file: string; color: string; note: { x: number; y: number }; win: { x: number; y: number; w: number; h: number }; fileAt: { x: number; y: number } };
 
@@ -101,12 +102,8 @@ export default function ConnectDesk() {
         );
       })}
 
-      {/* the chibi at her desk, laptop over the footer */}
-      <div className="ph-cd__me" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/connect/Idle.gif" alt="" />
-        <span className="ph-cd__laptop" />
-      </div>
+      {/* Kathleen runs in to her laptop, halts, and gets to work (Self_Doodles/Connect) */}
+      <ConnectMe />
 
       <footer className="ph-cd__foot">
         <p className="ph-cd__made">made w/ [ … ]</p>

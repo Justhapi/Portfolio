@@ -10,6 +10,7 @@ import Chat from "./Chat";
 import ProfileWin from "./ProfileWin";
 import ConnectDesk from "./ConnectDesk";
 import TopNav from "./TopNav";
+import { ProcessDoodle } from "./Doodles";
 import plateMain from "./assets/plate-main.svg";
 import plateSmall from "./assets/plate-small.svg";
 import statusLine from "./assets/status-line.svg";
@@ -120,8 +121,8 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
         <div className="ph-projects__side">
           <div className="ph-projects__sticky">
             <Label box={{ x: 0, y: 37, w: 265, h: 100 }}>My Work!</Label>
-            <div className="ph-abs ph-blue ph-art-ph" style={pos({ x: 93, y: 206, w: 209, h: 422 })}><Art src="/img/connect/Lean.gif" alt="Drawing of Kathleen leaning back" fit="contain" /></div>
-            <div className="ph-abs ph-salmon" style={pos({ x: 36, y: 671, w: 323, h: 118 })}><span>[intro: what these projects show about how I work]</span></div>
+            <div className="ph-abs ph-blue ph-art-ph ph-process-wrap" style={pos({ x: 93, y: 170, w: 209, h: 560 })}><ProcessDoodle /></div>
+            <div className="ph-abs ph-salmon" style={pos({ x: 36, y: 756, w: 323, h: 104 })}><span>[intro: what these projects show about how I work]</span></div>
           </div>
         </div>
 
