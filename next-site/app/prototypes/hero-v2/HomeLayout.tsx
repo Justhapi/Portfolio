@@ -2,6 +2,7 @@
    "Prototype Layout" (2798:19780): same frames, positions, sizes and
    colours. Her placeholder blocks keep their colours and are labelled
    with what goes in them; the art is her existing site artwork. */
+import { LogoMark, SignatureMark } from "./Marks";
 import ZhName from "@/components/ZhName";
 import { BrushStroke, Cloud, Sparkle } from "./Brush";
 import ScaleFit from "./ScaleFit";
@@ -11,6 +12,8 @@ import ProfileWin from "./ProfileWin";
 import ConnectDesk from "./ConnectDesk";
 import TopNav from "./TopNav";
 import { ProcessDoodle } from "./Doodles";
+import HoverBag from "@/components/HoverBag"; // the bag with its item pop-ups, from the current site
+import RevealOnScroll from "@/components/RevealOnScroll"; // plays the bag's slide-in when it scrolls into view
 import plateMain from "./assets/plate-main.svg";
 import plateSmall from "./assets/plate-small.svg";
 import statusLine from "./assets/status-line.svg";
@@ -20,13 +23,6 @@ type Box = { x: number; y: number; w: number; h: number };
 const pos = ({ x, y, w, h }: Box) =>
   ({ "--x": `${x}px`, "--y": `${y}px`, "--w": `${w}px`, "--h": `${h}px` }) as React.CSSProperties;
 
-/** Her existing artwork, filling its frame. */
-function Art({ src, alt = "", fit = "cover", pos: p }: { src: string; alt?: string; fit?: "cover" | "contain"; pos?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="ph-img" src={src} alt={alt} style={{ objectFit: fit, objectPosition: p }} decoding="async" />;
-}
-
-const BAG_LAYERS = ["ten_back_bag", "nine_laptop", "eight_ipad", "seven_middle_bag", "six_ticket", "five_phone", "four_front_bag", "three_usagi", "two_earbud_2", "one_earbud_1"];
 
 function Label({ children, box, as: Tag = "h2" }: { children: React.ReactNode; box: Box; as?: "h2" | "p" }) {
   return <Tag className="ph-abs ph-yellow" style={pos(box)}>{children}</Tag>;
@@ -63,6 +59,7 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
     <div className={`ph${sky ? " ph--sky" : ""}`}>
       <ScaleFit />
       <TopNav />
+      <RevealOnScroll />
       {sky && (
         <div className="ph-skydeco" aria-hidden="true">
           <Cloud className="ph-cloud ph-cloud--a" /><Cloud className="ph-cloud ph-cloud--b" />
@@ -79,13 +76,13 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
           <img className="ph-plate" src={plateMain.src} alt="" width={756} height={666} />
           <div className="ph-win">
             <header className="ph-win__bar">
-              {/* header per the new sketch: initials-star logo · Chinese name · artist signature (art to come) */}
+              {/* header: K. logo · Chinese name · artist signature (inline SVGs in Marks.tsx, coloured by CSS) */}
               <h1 className="ph-hi">
-                <span className="ph-brand ph-brand--logo" aria-hidden="true">[logo]</span>
+                <LogoMark className="ph-mark ph-mark--logo" />
                 <span className="ph-hi__dot" aria-hidden="true">·</span>
                 <span className="ph-hi__zh" aria-hidden="true"><span lang="zh-Hans">李</span><ZhName /></span>
                 <span className="ph-hi__dot" aria-hidden="true">·</span>
-                <span className="ph-brand ph-brand--sig" aria-hidden="true">[signature]</span>
+                <SignatureMark className="ph-mark ph-mark--sig" />
                 <span className="ph-sr">Kathleen Li (李妤𣎮)</span>
               </h1>
               <p className="ph-role">Product Designer &amp; Design Engineer</p>
@@ -139,7 +136,7 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
         <p className="ph-abs ph-blue" style={pos({ x: 100, y: 284, w: 357, h: 83 })}>[about: one-line hook]</p>
         <p className="ph-abs ph-salmon" style={pos({ x: 140, y: 470, w: 450, h: 253 })}><span>[about: a short paragraph on who I am outside of the work]</span></p>
         <Win title="whats_in_my_bag.png" box={{ x: 515, y: 139, w: 603, h: 522 }} label="Drawing of Kathleen's bag and what's inside it" bodyClass="ph-panel--bag">
-          {BAG_LAYERS.map((n) => <Art key={n} src={`/img/bag/${n}.webp`} fit="contain" />)}
+          <HoverBag />
         </Win>
       </section>
 

@@ -76,6 +76,10 @@ a.ph-salmon:hover { transform: translateY(-2px); }
 .ph-brand { display: grid; place-items: center; height: 46px; padding: 0 10px; border: 1.5px dashed var(--ph-border); border-radius: 999px; background: rgb(255 255 255 / 0.5); font: 500 var(--t-tag)/1 var(--ff-tag); color: #1E4B6E; }
 .ph-brand--logo { width: 46px; padding: 0; }
 .ph-brand--sig { border-radius: 8px; height: 38px; }
+/* the marks keep their own tan + navy (set in Marks.tsx) */
+.ph-mark { display: block; flex: none; height: 44px; width: auto; }
+.ph-mark--logo { aspect-ratio: 135.91 / 102.02; height: 40px; }
+.ph-mark--sig { aspect-ratio: 156.41 / 149.92; height: 48px; margin: -4px 0; }
 .ph-hi__slash { color: var(--ph-border); font-weight: 500; }
 .ph-hi__zh { display: inline-flex; align-items: baseline; font-family: var(--f-hand-zh); font-weight: 400; color: var(--ph-ink-text); }
 .ph-hi__zh .zh-name { display: inline-flex; align-items: baseline; }
@@ -174,33 +178,41 @@ a.ph-salmon:hover { transform: translateY(-2px); }
 /* thought clouds above her head, room to elaborate on her thinking; they may spill
    past the panel's sides (only the bottom of the panel clips) */
 .ph-process { justify-content: flex-end; }
-.ph-process__cloud { position: absolute; width: 170px; height: 104px; display: grid; place-items: center; z-index: 1; }
-.ph-process__cloud svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ph-process__cloud path { fill: #fff; stroke: #2E2A4F; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.ph-process__cloud p { position: relative; margin: 0; padding: 0 28px; text-align: center; font: 500 var(--t-tag)/1.45 var(--ff-tag); color: #1E4B6E; }
-.ph-process__cloud--a { left: -46px; bottom: 400px; } /* anchored from the bottom so they track her head */
-.ph-process__cloud--b { left: 92px; bottom: 338px; }
-.ph-process__dot { position: absolute; border-radius: 50%; background: #fff; border: 2px solid #2E2A4F; z-index: 1; }
-.ph-process__dot--a1 { left: 40px; bottom: 378px; width: 14px; height: 14px; }
-.ph-process__dot--a2 { left: 58px; bottom: 357px; width: 9px; height: 9px; }
-.ph-process__dot--b1 { left: 140px; bottom: 314px; width: 14px; height: 14px; }
-.ph-process__dot--b2 { left: 128px; bottom: 295px; width: 9px; height: 9px; }
+/* her thought bubbles (Figma 2957:20886), anchored from the bottom so the end dot sits by her head */
+.ph-think { position: absolute; left: -40px; bottom: 286px; width: 272px; aspect-ratio: 499.242 / 376.471; z-index: 1; }
+.ph-think__defs { position: absolute; }
+.ph-think__part { position: absolute; }
+.ph-think__part > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* thicker ink outline: 6px painted, 3px shows outside the shape; same weight at any size */
+.ph-think__edge { fill: none; stroke: #455A76; stroke-width: 6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.ph-think__fill { fill: #fff; }
+/* screentone shadow: halftone dots peeking out down-right, kept faint */
+.ph-think__shadow { fill: url(#ph-tone); opacity: 0.5; translate: 14px 16px; } /* SVG units: ~8px on screen */
+.ph-think__part--dot .ph-think__shadow { translate: 6px 7px; }
+.ph-think__text { position: absolute; inset: 22% 14% 26%; margin: 0; display: grid; place-items: center; text-align: center; font: 500 var(--t-tag)/1.45 var(--ff-tag); color: #1E4B6E; }
+.ph-think__part--b .ph-think__text { inset: 24% 10% 28% 14%; }
 /* entrance: hidden below the panel's clipped bottom until My Work comes into view, then the
    doodle springs up out of the bottom; the thought trail bubbles up after it — small dot,
    big dot, cloud — first toward the near cloud, then the far one */
 .ph-process:not([data-in]) .ph-process__art { translate: 0 105%; }
-.ph-process:not([data-in]) :is(.ph-process__cloud, .ph-process__dot) { opacity: 0; scale: 0.4; }
+.ph-process:not([data-in]) .ph-think__part { opacity: 0; transform: translateY(14px); }
 .ph-process[data-in] .ph-process__art { animation: ph-pop-up 640ms var(--spring-linear, cubic-bezier(0.23, 1, 0.32, 1)) both; }
-.ph-process[data-in] :is(.ph-process__cloud, .ph-process__dot) { animation: ph-bubble 420ms var(--spring-linear, cubic-bezier(0.23, 1, 0.32, 1)) var(--bd, 0ms) both; }
-.ph-process__dot--b2 { --bd: 380ms; } .ph-process__dot--b1 { --bd: 450ms; } .ph-process__cloud--b { --bd: 520ms; }
-.ph-process__dot--a2 { --bd: 600ms; } .ph-process__dot--a1 { --bd: 670ms; } .ph-process__cloud--a { --bd: 740ms; }
+.ph-process[data-in] .ph-think__part { animation: ph-think-in 560ms cubic-bezier(0.25, 1, 0.5, 1) var(--bd, 0ms) both, ph-think-float var(--fd, 5s) ease-in-out calc(var(--bd, 0ms) + 560ms) infinite; }
+/* bubbles fade in rising, one after another from her head upward: dot → near → far */
+@keyframes ph-think-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* once in, each bubble drifts on its own slow beat — a few px up and back with a hair of tilt */
+@keyframes ph-think-float { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: var(--fx, 1px) var(--fy, -4px); rotate: var(--fr, 0.8deg); } }
+.ph-think__part--a { transform-origin: 80% 100%; --fd: 5.6s; --fx: -1.5px; --fy: -5px; --fr: -1deg; }
+.ph-think__part--b { transform-origin: 15% 100%; --fd: 4.6s; --fx: 1.5px; --fy: -4px; --fr: 0.9deg; }
+.ph-think__part--dot { transform-origin: 50% 50%; --fd: 3.8s; --fx: 0px; --fy: -3px; --fr: 0deg; }
+.ph-think__part--dot { --bd: 420ms; } .ph-think__part--b { --bd: 560ms; } .ph-think__part--a { --bd: 760ms; }
 @keyframes ph-pop-up { from { translate: 0 105%; } to { translate: 0 0; } }
 @keyframes ph-bubble { from { opacity: 0; scale: 0.4; } 35% { opacity: 1; } to { opacity: 1; scale: 1; } }
 /* shorter browsers: the panel gets shorter, so pin the clouds near its top and drop the dots */
 @media (min-width: 768px) and (max-height: 820px) {
-  .ph-process__cloud--a { bottom: auto; top: 12px; }
-  .ph-process__cloud--b { bottom: auto; top: 104px; }
-  .ph-process__dot { display: none; }
+  /* short panels: only the near bubble and its dot, lifted above the plank */
+  .ph-think { bottom: auto; top: 8px; left: calc(50% - 144px); width: 200px; translate: 0 -42%; }
+  .ph-think__part--a { display: none; }
 }
 /* sunk 6px past the panel's bottom edge: just more than the 3.5px hop plus the
    tilt's corner lift, so the cut-off bottom never shows while the hands stay in view */
@@ -316,6 +328,13 @@ a.ph-salmon:hover { transform: translateY(-2px); }
 .ph-bwin__bar { flex: none; padding: 10px 13px; background: var(--ph-bar); border-bottom: 1.5px solid var(--ph-border); font: 700 var(--t-heading)/var(--lh-tight) var(--ff-display); color: var(--ph-ink, #12324F); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ph-bwin__body { flex: 1; min-height: 0; display: flex; padding: 0 10px; background: var(--ph-rail); }
 .ph-bwin__panel { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #fff; border-left: 1.5px solid var(--ph-border); border-right: 1.5px solid var(--ph-border); overflow: hidden; }
+/* browser content (Figma 2920:19613): a white 5px outline around a glass panel —
+   a faint tint of the window's colour over frosted white, with a soft top sheen */
+.ph-bwin__panel { border: 5px solid #fff; border-radius: 4px; margin: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 40%), color-mix(in srgb, var(--pc, #4542F6) 12%, rgb(255 255 255 / 0.82));
+  -webkit-backdrop-filter: blur(8px) saturate(1.2); backdrop-filter: blur(8px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgb(46 42 79 / 0.12); }
+.ph-bwin__panel::after { content: none; } /* replaces the older inner-glass bezel */
 .ph-bwin__foot { flex: none; height: 10px; background: var(--ph-bar); border-top: 1.5px solid var(--ph-border); }
 /* Layout after Kathleen's sketch (Figma 2924:19713): the folder sits at the
    bottom centre and everything around it came out of it — a speech bubble,
@@ -486,7 +505,7 @@ a.ph-salmon:hover { transform: translateY(-2px); }
 .ph-win--x { inset: 0; width: auto; height: auto; border-radius: 10px; }
 .ph-win--x .ph-win__bar { height: 40px; padding: 0 14px; font: 700 var(--t-body)/1 var(--ff-display); color: #12324F; }
 .ph-win--x .ph-win__body { padding: 0 14px; }
-.ph-panel--bag { position: relative; background: var(--ph-reply); }
+.ph-panel--bag { position: relative; background: var(--ph-reply); justify-content: center; padding: 0 12px; overflow: visible; } /* holds the interactive HoverBag */
 .ph section:last-child { margin-bottom: 0; }
 
 /* ── fixed nav (old site's name + section pills, in the window kit) ── */
@@ -519,11 +538,35 @@ a.ph-salmon:hover { transform: translateY(-2px); }
 .ph-cd__spot[data-show] .ph-cd__peek > * { opacity: 1; transform: none; pointer-events: auto; transition: none; animation: ph-pop-in 532ms var(--spring-linear) backwards; }
 .ph-cd__spot[data-show] .ph-cd__peek > .ph-cd__file { animation-delay: 90ms; }
 .ph-cd__note::after { content: ""; position: absolute; right: 3px; top: 3px; width: 10px; height: 10px; border-radius: 50% 50% 50% 0; border: 2px solid var(--ph-border); border-left-color: transparent; border-bottom-color: transparent; }
-.ph-cd__win { position: absolute; padding: 0; z-index: 4; text-align: left; cursor: pointer; box-shadow: 8px 9px 0 rgb(0 212 245 / 0.55); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-.ph-cd__win .ph-bwin__bar { padding: 6px 10px; font: 700 var(--t-meta)/1 var(--ff-display); }
-.ph-cd__win .ph-bwin__panel { padding: 0; }
-.ph-cd__win img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ph-cd__spot[data-show] .ph-cd__win:hover { transform: translateY(-3px); }
+/* side-project mini window (Figma 2956:20740) */
+.ph-cd__mini { position: absolute; z-index: 4; }
+.ph-cd__win { position: absolute; inset: 0; z-index: 1; padding: 0; text-align: left; box-shadow: 8px 9px 0 rgb(0 212 245 / 0.55);
+  --ph-bar: var(--wc); --ph-rail: color-mix(in srgb, var(--wc) 45%, white); --pc: var(--wc); }
+.ph-cd__minibar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; height: 22px; padding: 2px 8px; }
+.ph-cd__ico { display: grid; place-items: center; width: 17px; height: 17px; padding: 0; border-radius: 3px; background: rgb(255 255 255 / 0.7); border: 1px solid #241E1E; }
+.ph-cd__ico:first-child { background: none; border-color: transparent; }
+.ph-cd__ico img { width: 12px; height: 12px; }
+.ph-cd__ico--btn { cursor: pointer; } .ph-cd__ico--btn:hover { background: #fff; }
+.ph-cd__win .ph-bwin__foot { height: 16px; }
+/* the content scrolls inside the glass panel (Lenis leaves wheel events here alone) */
+.ph-cd__scroll { overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px; gap: 12px; scrollbar-width: thin; }
+.ph-cd__shot { margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.ph-cd__shot figcaption { font: 700 var(--t-meta)/1.2 var(--ff-display); color: var(--ph-ink-text); }
+.ph-cd__shot img { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid rgb(46 42 79 / 0.25); }
+/* name tag over the window's top-left corner */
+.ph-cd__tag { position: absolute; left: -55px; top: -14px; z-index: 2; padding: 9px 16px; border-radius: 7px; cursor: pointer;
+  background: color-mix(in srgb, var(--wc) 70%, white); border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--ph-border);
+  font: 700 var(--t-meta)/1 var(--ff-display); color: var(--ph-ink-text); white-space: nowrap; }
+.ph-cd__tag:hover { transform: translateY(-2px); }
+/* dark note with what the project is, tucked under the window's bottom-left */
+.ph-cd__say { position: absolute; left: -84px; top: calc(100% - 46px); z-index: 2; width: 150px; margin: 0; padding: 12px 14px;
+  border-radius: 10px; background: #2E2E35; border: 1.5px solid #111; color: #fff; font: 400 var(--t-meta)/1.35 var(--ff-display); }
+.ph-cd__say[data-side="right"] { left: auto; right: -84px; }
+.ph-cd__say[data-side="right"]::before { left: auto; right: 34px; }
+.ph-cd__say::before { content: ""; position: absolute; left: 34px; top: -9px; width: 14px; height: 14px; background: #2E2E35;
+  border-left: 1.5px solid #111; border-top: 1.5px solid #111; transform: rotate(45deg); }
+/* desktop shows the name tag instead of the coloured file */
+@media (min-width: 768px) { .ph-cd__peek > .ph-cd__file { display: none; } }
 .ph-cd__file { position: absolute; z-index: 5; width: 86px; height: 94px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1); }
 .ph-cd__file::before { content: ""; position: absolute; inset: 0; background: var(--fc); -webkit-mask: url("./assets/file-shape.svg") center / 100% 100% no-repeat; mask: url("./assets/file-shape.svg") center / 100% 100% no-repeat; filter: drop-shadow(5px 6px 0 rgb(0 212 245 / 0.55)); }
 .ph-cd__file img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -588,7 +631,7 @@ a.ph-salmon:hover { transform: translateY(-2px); }
 .ph-divider svg { position: absolute; left: 4%; top: 75px; width: 92%; height: 64px; color: #2E5E86; opacity: 0.85; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ph-process[data-in] .ph-process__art, .ph-process[data-in] :is(.ph-process__cloud, .ph-process__dot), .ph-wave__hand, .ph-wave__lines, .ph-process__layer, .ph-process__art .ph-dl, .ph-projects[data-idea] .ph-process__art .ph-dl { animation: none; }
+  .ph-process[data-in] .ph-process__art, .ph-process[data-in] :is(.ph-think__part, .ph-think__text), .ph-wave__hand, .ph-wave__lines, .ph-process__layer, .ph-process__art .ph-dl, .ph-projects[data-idea] .ph-process__art .ph-dl { animation: none; }
   .ph-proj__pops > *, .ph-proj[data-open] .ph-proj__pops > * { animation: none; transform: var(--rest, none); transition: opacity 160ms ease-out; }
   .ph-nav, .ph-nav__hl, .ph-cd__hint, a.ph-salmon, .ph-cd__file, .ph-cd__foot a, .ph-img--view, .ph-seg button { transition: none; }
   .ph-img--view { transform: none; }
@@ -624,6 +667,7 @@ a.ph-salmon:hover { transform: translateY(-2px); }
   .ph-win__bar { height: auto; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 16px; }
   .ph-hi { white-space: normal; flex-wrap: wrap; gap: 8px; }
   .ph-brand { height: 36px; } .ph-brand--logo { width: 36px; }
+  .ph-mark--logo { height: 30px; } .ph-mark--sig { height: 36px; }
   .ph-status { height: auto; flex-direction: column; align-items: flex-start; gap: 6px; }
   .ph-status__line { display: none; }
   .ph-status__k { font-size: var(--t-body); }
@@ -676,8 +720,8 @@ a.ph-salmon:hover { transform: translateY(-2px); }
   .ph-art-ph { aspect-ratio: 1; max-width: 260px; margin: 0 auto; }
   .ph-process__art { width: 100%; margin-left: -4px; margin-bottom: -7px; } /* the small square phone panel keeps the whole doodle in view */
   .ph-art-ph.ph-process-wrap { aspect-ratio: 3 / 4; }
-  .ph-process__cloud--b, .ph-process__dot { display: none; }
-  .ph-process__cloud--a { left: 50%; translate: -50% 0; top: 10px; bottom: auto; }
+  .ph-think { left: calc(50% - 144px); top: 8px; bottom: auto; width: 200px; translate: 0 -42%; }
+  .ph-think__part--a { display: none; }
   .ph-card--img { aspect-ratio: 5 / 3; }
 
   .ph-xwin { aspect-ratio: 603 / 522; }
@@ -691,7 +735,7 @@ a.ph-salmon:hover { transform: translateY(-2px); }
   #ph-connect { padding-bottom: 0; }
   .ph-cd { position: relative; inset: auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
   .ph-cd__board { position: absolute; left: 0; right: 0; top: 0; width: auto; height: 170px; }
-  .ph-cd__win, .ph-cd__note { display: none; }
+  .ph-cd__mini, .ph-cd__win, .ph-cd__note { display: none; }
   .ph-cd__spot, .ph-cd__peek { display: contents; }
   .ph-cd__peek > .ph-cd__file { opacity: 1; transform: none; pointer-events: auto; animation: none; }
   .ph-cd__file { position: relative; left: auto !important; top: auto !important; }
@@ -702,4 +746,69 @@ a.ph-salmon:hover { transform: translateY(-2px); }
   .ph-cd__pop { position: fixed; left: 16px; right: 16px; top: 80px; width: auto; }
   .ph-cd__poppanel { flex-direction: column; }
   .ph-cd__cover { width: 100%; height: 180px; }
+}
+
+/* Bag pop-ups (components/HoverBag, portalled to <body>): bring their type in line with this
+   page's system instead of the old site's handwriting. Captions use the interactive voice
+   (CookieRun, body size 16px); small meta labels use the tag face (mono, 12px). Scoped to
+   pages that render this prototype (.ph) so the live site is untouched. */
+/* Shrunk to about the size of the project pop-ups (the Process frame / Role note): the whole
+   pop-up is zoomed to 60%, and the type is scaled back up by 1/zoom so captions read at 13px
+   and labels at 10px on screen. */
+html:root body:has(.ph) .hover-bag__pill-inner { zoom: var(--bag-z); }
+html:root body:has(.ph) { --bag-z: 0.6; }
+html:root body:has(.ph) :is(.tw2-line, .pd-line, .pd-hand, .rp-line, .pt-line, .pt-receipt__head, .pill-polaroid__line,
+  .pill-orbit__caption .pill-polaroid__line, .pill-scatter__caption .pill-polaroid__line) {
+  font-family: var(--f-cookie, "CookieRun"), var(--f-sans);
+  font-weight: 400; font-size: calc(0.8125rem / var(--bag-z)); line-height: 1.3; letter-spacing: 0.01em; /* 13px on screen */
+}
+html:root body:has(.ph) :is(.pill-polaroid__meta, .pill-orbit__caption .pill-polaroid__meta, .pill-scatter__caption .pill-polaroid__meta) {
+  font-family: var(--f-mono); font-size: calc(0.625rem / var(--bag-z)); letter-spacing: 0.08em; /* 10px on screen */
+}
+/* caption cards: undo the zoom on their width and padding too, so the 16px captions keep
+   roughly their original line lengths instead of wrapping word by word */
+html:root body:has(.ph) :is(.pd-line, .rp-line, .pill-orbit__caption, .pill-scatter__caption) {
+  width: calc(150px / var(--bag-z)) !important; padding: calc(6px / var(--bag-z)) calc(9px / var(--bag-z)); }
+html:root body:has(.ph) .tw2-line[data-w] { width: calc(130px / var(--bag-z)); padding: calc(5px / var(--bag-z)) calc(8px / var(--bag-z)); }
+/* Bag pop-up placement (margins, since HoverBag drives left/top/translate inline): nudge each one toward its own item without landing on another item's
+   hover zone (measured at 1440 x 900). Trips is the biggest, and its item sits in the middle
+   of the bag, so it gets a smaller zoom and moves to the bag's left where nothing is covered. */
+@media (min-width: 1280px) { /* narrower screens keep HoverBag's own placement */
+  html:root body:has(.ph) .hover-bag__pill--ipad { margin: -40px 0 0 150px; }
+  html:root body:has(.ph) .hover-bag__pill--ticket { margin: 110px 0 0 -385px; }
+  html:root body:has(.ph) .hover-bag__pill--usagi { margin: 0 0 0 80px; }
+  html:root body:has(.ph) .hover-bag__pill--earbuds { margin: -60px 0 0 30px; }
+}
+html:root body:has(.ph) .hover-bag__pill--ticket { --bag-z: 0.45; }
+/* no dashed selection box on the bag's hover zones (the pop-up itself shows what's focused) */
+html:root body:has(.ph) .hover-bag__zone:focus-visible { outline: none; }
+/* Captions sit beside the pictures, never on top of them: a 14px gap
+   (on screen) between each caption card and the art it describes. */
+html:root body:has(.ph) { --bag-gap: calc(14px / var(--bag-z)); }
+html:root body:has(.ph) .pd-line { top: calc(100% + var(--bag-gap)) !important; left: calc(50% - 75px / var(--bag-z)) !important; rotate: -3deg; }
+html:root body:has(.ph) .pill-orbit__caption { top: calc(100% + var(--bag-gap)) !important; left: 50% !important; transform: translate(-50%, 0) rotate(-1.5deg) !important; }
+html:root body:has(.ph) .pill-scatter__caption { top: calc(100% + var(--bag-gap)) !important; left: 50% !important; transform: translate(-50%, 0) rotate(1deg) !important; }
+html:root body:has(.ph) .tw2-line[data-w="0"] { top: auto !important; bottom: calc(100% - 74px + var(--bag-gap)) !important; left: 6px !important; }
+html:root body:has(.ph) .tw2-line[data-w="1"] { top: calc(100% + var(--bag-gap)) !important; left: auto !important; right: 8px !important; }
+
+/* About: the bag is dropped, not slid in — as if she passed by on the way to her desk in
+   Connect and set it down. It falls (speeding up), squashes on landing, hops back up once,
+   and settles; the items inside jolt on the first impact instead of on the old rebound. */
+html:root body:has(.ph) .hover-bag { transform: translateY(-150px); }
+html:root body:has(.ph) .hover-bag.in { animation: phBagDrop 1000ms linear forwards; transform-origin: 50% 100%; }
+@keyframes phBagDrop {
+  0%   { transform: translateY(-150px) rotate(-3deg) scale(1, 1); opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  14%  { opacity: 1; }
+  42%  { transform: translateY(0) rotate(0deg) scale(1, 1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  50%  { transform: translateY(0) rotate(0deg) scale(1.05, 0.93); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  66%  { transform: translateY(-16px) rotate(0.6deg) scale(0.98, 1.03); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  80%  { transform: translateY(0) rotate(0deg) scale(1.02, 0.98); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  100% { transform: translateY(0) rotate(0deg) scale(1, 1); opacity: 1; }
+}
+html:root body:has(.ph) .hover-bag.in :is(.hover-bag__layer[data-layer="eight_ipad"], .hover-bag__layer[data-layer="nine_laptop"], .hover-bag__layer[data-layer="five_phone"], .hover-bag__layer[data-layer="six_ticket"]) { animation-delay: 430ms; }
+html:root body:has(.ph) .hover-bag.in .hover-bag__layer[data-layer="one_earbud_1"] { animation-delay: 430ms; }
+html:root body:has(.ph) .hover-bag.in .hover-bag__layer[data-layer="two_earbud_2"] { animation-delay: 490ms; }
+html:root body:has(.ph) .hover-bag.in .hover-bag__layer[data-layer="three_usagi"] { animation-delay: 430ms; }
+@media (prefers-reduced-motion: reduce) {
+  html:root body:has(.ph) .hover-bag, html:root body:has(.ph) .hover-bag.in { animation: none; transform: none; opacity: 1; }
 }
