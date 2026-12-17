@@ -1,6 +1,6 @@
 /* PROTOTYPE — values taken from Kathleen's Figma frame 2798:19780.
    Desktop (≥1280px) is the frame at 1:1 inside a centred 1280px column;
-   768–1279px is the same layout zoomed to fit (ScaleFit sets --ph-z);
+   768–1407px is the same layout zoomed to fit with 64px gutters (ScaleFit sets --ph-z);
    phones stack in reading order. Scoped under .ph. */
 .ph {
   /* palette from Kathleen's sketch: periwinkle windows + bubbles, lavender
@@ -209,12 +209,7 @@ a.ph-salmon:hover { transform: translateY(-2px); }
 .ph-think__part--dot { --bd: 420ms; } .ph-think__part--b { --bd: 560ms; } .ph-think__part--a { --bd: 760ms; }
 @keyframes ph-pop-up { from { translate: 0 105%; } to { translate: 0 0; } }
 @keyframes ph-bubble { from { opacity: 0; scale: 0.4; } 35% { opacity: 1; } to { opacity: 1; scale: 1; } }
-/* shorter browsers: the panel gets shorter, so pin the clouds near its top and drop the dots */
-@media (min-width: 768px) and (max-height: 820px) {
-  /* short panels: only the near bubble and its dot, lifted above the plank */
-  .ph-think { bottom: auto; top: 8px; left: calc(50% - 144px); width: 200px; translate: 0 -42%; }
-  .ph-think__part--a { display: none; }
-}
+/* (short browsers no longer squash the panel: the whole side panel scales instead, so both bubbles always show) */
 /* sunk 6px past the panel's bottom edge: just more than the 3.5px hop plus the
    tilt's corner lift, so the cut-off bottom never shows while the hands stay in view */
 /* 135% of the panel, sitting on the panel's base (sunk 9px — more than the hop plus
@@ -292,14 +287,14 @@ a.ph-salmon:hover { transform: translateY(-2px); }
 .ph-projects__side { flex: 1 0 0; padding: 15px 30px; }
 /* the side column fills the browser's height while pinned: label at the top, intro at the
    bottom, and the process panel stretches to take everything in between */
-.ph-projects__sticky { position: sticky; top: 0; height: calc(100svh / var(--ph-z, 1)); min-height: 640px; box-sizing: border-box;
-  display: flex; flex-direction: column; justify-content: flex-start; gap: 24px; padding: 75px 0; } /* 75px top and bottom; the label, process panel and intro spread evenly across the window height (24px minimum gaps; the panel shrinks to fit) */
+.ph-projects__sticky { position: sticky; top: 0; height: calc(100svh / var(--ph-sz, 1)); min-height: 640px; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 48px; padding: 75px 0; } /* 75px top and bottom; the label, process panel and intro spread evenly across the window height (24px minimum gaps; the panel shrinks to fit) */
 .ph-projects__sticky > .ph-abs { position: relative; left: auto; top: auto; flex: none; margin-left: var(--x); }
-.ph-projects__sticky > .ph-salmon { height: 88px; margin-top: 26px; } /* 50px between the process panel and the intro (24 gap + 26) */
+.ph-projects__sticky > .ph-salmon { height: 88px; margin-top: 2px; } /* 50px between the process panel and the intro (48 gap + 2) */
 /* the panel + intro pair (50px apart) is centred in the height left under the label */
 .ph-projects__sticky > .ph-process-wrap { margin-top: auto; }
 .ph-projects__sticky > .ph-salmon { margin-bottom: auto; }
-.ph-projects__sticky > .ph-process-wrap { flex: 0 1 480px; height: auto; min-height: 360px; } /* a set height (shrinks on short screens); the intro sits right under it, leaving space below */
+.ph-projects__sticky > .ph-process-wrap { flex: 0 0 480px; height: auto; min-height: 480px; } /* full height always, so the thought bubbles never ride up into the header; short windows scale the whole side panel instead (--ph-sz) */ /* a set height (shrinks on short screens); the intro sits right under it, leaving space below */
 .ph-projects__main { flex: none; width: 824px; display: flex; flex-direction: column; gap: 37px; }
 .ph-row--feature { position: relative; height: 912px; }
 .ph-rows { height: 899px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -644,8 +639,20 @@ a.ph-salmon:hover { transform: translateY(-2px); }
   .ph-herowrap { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; margin-bottom: 214px; }
   .ph-herowrap > .ph-hero { margin: 0; zoom: var(--ph-hz, 1); translate: 104px 0; } /* the window group spans x 8–1066 of the 1280 frame; shift it so it sits centred */
 }
-/* same layout, zoomed to the window for 768–1279 */
-@media (min-width: 768px) and (max-width: 1279px) { .ph-frame, .ph-projects, .ph-divider { zoom: var(--ph-z, 1); } }
+/* same layout, zoomed to the window for 768–1407 (keeps 64px gutters) */
+@media (min-width: 768px) and (max-width: 1407px) { .ph-frame, .ph-divider { zoom: var(--ph-z, 1); } } /* 1280 frame + 64px gutters */
+/* 768–1407: the My Work side panel keeps its full size and slides toward the left edge
+   (its gutter shrinks from 64px to 0 + its own 30px padding); the projects column zooms into
+   what's left, keeping a 64px right gutter. Only once the projects would drop below 70% do
+   both shrink together — one continuous curve, no jump (ScaleFit sets --ph-sz / --ph-mz) */
+@media (min-width: 768px) { .ph-projects__side { zoom: var(--ph-sz, 1); } }
+/* wide windows: the work section spreads out (side panel toward the left, projects toward the right) instead of huddling in a 1280 column */
+@media (min-width: 1408px) { .ph-projects { width: min(100vw - 2 * clamp(64px, 7vw, 200px), 1760px); } }
+@media (min-width: 768px) and (max-width: 1407px) {
+  .ph-projects { width: auto; margin-left: clamp(0px, (100vw - 1280px) / 2, 64px); margin-right: 64px; }
+  .ph-projects__side { flex: none; width: 456px; }
+  .ph-projects__main { zoom: var(--ph-mz, 1); }
+}
 
 /* ── phones: stack in reading order ───────────────────────────── */
 @media (max-width: 767px) {
