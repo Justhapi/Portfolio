@@ -19,9 +19,9 @@ type Spot = { id: string; file: string; color: string; note: { x: number; y: num
 const SPOTS: Spot[] = [
   // each window sits right beside its purple file and clear of the other files, the hint and the chibi;
   // the dark note goes on whichever side doesn't cover a file
-  { id: "dubstech", file: "constell", color: "#FFD3A0", note: { x: 500, y: 306 }, win: { x: 562, y: 150, w: 230, h: 250 }, say: "right", fileAt: { x: 690, y: 262 } },
-  { id: "grubmenu", file: "grubmon", color: "#7FEAFF", note: { x: 400, y: 470 }, win: { x: 152, y: 320, w: 230, h: 250 }, say: "left", fileAt: { x: 150, y: 488 } },
-  { id: "innovateher", file: "skintel", color: "#FFC2AE", note: { x: 860, y: 480 }, win: { x: 922, y: 330, w: 230, h: 250 }, say: "right", fileAt: { x: 1080, y: 470 } },
+  { id: "dubstech", file: "constell", color: "#FFD3A0", note: { x: 640, y: 330 }, win: { x: 702, y: 160, w: 230, h: 250 }, say: "right", fileAt: { x: 830, y: 286 } },
+  { id: "grubmenu", file: "grubmon", color: "#7FEAFF", note: { x: 720, y: 580 }, win: { x: 782, y: 380, w: 230, h: 250 }, say: "right", fileAt: { x: 910, y: 560 } },
+  { id: "innovateher", file: "skintel", color: "#FFC2AE", note: { x: 1040, y: 500 }, win: { x: 792, y: 300, w: 230, h: 250 }, say: "left", fileAt: { x: 790, y: 518 } },
 ];
 
 function Details({ p, onClose }: { p: SideProject; onClose: () => void }) {
@@ -125,6 +125,8 @@ export default function ConnectDesk() {
       })}
 
       {/* Kathleen runs in to her laptop, halts, and gets to work (Self_Doodles/Connect) */}
+      {/* Kathleen at her laptop on the left, saying hi (sketch, Dec 16) */}
+      <p className="ph-cd__bubble">Connect over design?</p>
       <ConnectMe />
 
       <footer className="ph-cd__foot">

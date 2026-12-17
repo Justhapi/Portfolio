@@ -5,7 +5,10 @@
    choice chips that scroll to Projects, About and Connect. */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getLenis } from "@/components/lenisInstance";
-import { LIVELY, SETTLE, ease } from "./motion";
+import { SETTLE, spring, ease } from "./motion";
+
+// bubbles arrive with just a hint of give (calmer than the shared LIVELY spring)
+const GENTLE = spring(0.9, 0.42);
 import { WaveEmote } from "./Doodles";
 import waves from "./assets/waves.svg";
 import tailMe from "./assets/tail-me.svg";
@@ -53,8 +56,9 @@ export default function Chat({ delay = 0 }: { delay?: number }) {
   const [voice, setVoice] = useState<"none" | "ready" | "playing">(VOICE_SRC ? "ready" : "none");
   const audio = useRef<HTMLAudioElement | null>(null);
   const log = useRef<HTMLDivElement>(null);
-  const prev = useRef<Map<Element, DOMRect>>(new Map());
-  const lastDots = useRef<{ side: string; rect: DOMRect } | null>(null);
+  type Box = { left: number; top: number; right: number; bottom: number; width: number; height: number };
+  const prev = useRef<Map<Element, Box>>(new Map());
+  const lastDots = useRef<{ side: string; rect: Box } | null>(null);
 
   // run the sequence (reduced motion: show the finished thread)
   useEffect(() => {
@@ -66,13 +70,22 @@ export default function Chat({ delay = 0 }: { delay?: number }) {
 
   useEffect(() => () => audio.current?.pause(), []);
 
-  // Motion: a typing bubble grows into its message; a brand-new bubble springs
-  // up from its tail; bubbles already there glide up to make room (FLIP).
+  // Motion: a typing bubble grows into its message; a brand-new bubble rises in
+  // softly; bubbles already there glide up to make room (FLIP).
+  // Everything is measured relative to the thread itself and in its own (unzoomed)
+  // pixels, so scrolling the page or the hero's zoom can't leak into the motion
+  // (that was what made bubbles fly in when the page wasn't at the very top).
   useLayoutEffect(() => {
     const box = log.current;
     if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const kids = [...box.children] as HTMLElement[];
-    const now = new Map(kids.map((k) => [k as Element, k.getBoundingClientRect()]));
+    const br = box.getBoundingClientRect();
+    const z = br.width / (box.offsetWidth || 1) || 1; // hero zoom (--mh-z)
+    const local = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return { left: (r.left - br.left) / z, top: (r.top - br.top) / z, right: (r.right - br.left) / z, bottom: (r.bottom - br.top) / z, width: r.width / z, height: r.height / z };
+    };
+    const kids = [...box.children].filter((k) => k instanceof HTMLDivElement) as HTMLElement[];
+    const now = new Map(kids.map((k) => [k as Element, local(k)]));
     kids.forEach((k) => {
       const bubble = k.firstElementChild as HTMLElement | null;
       if (!bubble) return;
@@ -80,11 +93,11 @@ export default function Chat({ delay = 0 }: { delay?: number }) {
       const before = prev.current.get(k);
       if (before) {
         const dy = before.top - r.top;
-        if (Math.abs(dy) > 0.5) k.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], ease(SETTLE));
+        if (Math.abs(dy) > 0.5 && Math.abs(dy) < 400) k.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], ease(SETTLE));
         return;
       }
       const side = k.dataset.side!;
-      const b = bubble.getBoundingClientRect();
+      const b = local(bubble);
       const from = lastDots.current?.side === side && k.dataset.k === "msg" ? lastDots.current.rect : null;
       let start: string;
       if (from) {
@@ -92,15 +105,15 @@ export default function Chat({ delay = 0 }: { delay?: number }) {
         const sx = from.width / b.width, sy = from.height / b.height;
         const dx = side === "me" ? from.left - b.left : from.right - b.right;
         start = `translate(${dx}px, ${from.bottom - b.bottom}px) scale(${sx}, ${sy})`;
-      } else start = "translateY(14px) scale(0.82)";
-      bubble.animate([{ transform: start }, { transform: "none" }], ease(LIVELY));
-      bubble.animate([{ opacity: from ? 1 : 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
+      } else start = "translateY(8px) scale(0.94)";
+      bubble.animate([{ transform: start }, { transform: "none" }], ease(GENTLE));
+      bubble.animate([{ opacity: from ? 1 : 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
       [...bubble.children].forEach((c) => {
-        if (!c.classList.contains("ph-msg__tail")) (c as HTMLElement).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: from ? 90 : 40, easing: "ease-out", fill: "backwards" });
+        if (!c.classList.contains("ph-msg__tail")) (c as HTMLElement).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: from ? 110 : 60, easing: "ease-out", fill: "backwards" });
       });
     });
     const dots = kids.find((k) => k.dataset.k === "dots");
-    if (dots) lastDots.current = { side: dots.dataset.side!, rect: (dots.firstElementChild as HTMLElement).getBoundingClientRect() };
+    if (dots) lastDots.current = { side: dots.dataset.side!, rect: local(dots.firstElementChild as HTMLElement) };
     prev.current = now;
   }, [step]);
 

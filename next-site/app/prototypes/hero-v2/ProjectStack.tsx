@@ -70,7 +70,8 @@ const PROJECTS: Project[] = [
 function Chrome({ title, className, children }: { title: string; className: string; children: React.ReactNode }) {
   return (
     <div className={`ph-bwin ${className}`}>
-      <div className="ph-bwin__bar">{title}</div>
+      {/* Finder-style toolbar: traffic lights + the file name */}
+      <div className="ph-bwin__bar"><span className="ph-bwin__lights" aria-hidden="true"><i /><i /><i /></span><span className="ph-bwin__title">{title}</span></div>
       <div className="ph-bwin__body"><div className="ph-bwin__panel">{children}</div></div>
       <div className="ph-bwin__foot" aria-hidden="true" />
     </div>
