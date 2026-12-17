@@ -24,7 +24,7 @@ function go(id: string | null) {
 
 export default function TopNav() {
   const [active, setActive] = useState<string | null>(null);
-  const [away, setAway] = useState(false);
+  const [away, setAway] = useState(true); // starts hidden: the page opens on the hero
   const pill = useRef<HTMLDivElement>(null);
   const hl = useRef<HTMLSpanElement>(null);
 
@@ -36,8 +36,9 @@ export default function TopNav() {
       for (const l of LINKS) { const el = document.getElementById(l.id); if (el && el.getBoundingClientRect().top <= mid) cur = l.id; }
       setActive(cur);
       const foot = document.querySelector(".ph-cd__foot");
-      const hero = document.querySelector(".ph-hero");
-      const onHero = !!hero && hero.getBoundingClientRect().bottom > innerHeight * 0.35;
+      // hidden until the hero has scrolled away (its bottom edge passes under the bar)
+      const hero = document.querySelector(".mh-hero, .ph-hero");
+      const onHero = !!hero && hero.getBoundingClientRect().bottom > 72;
       setAway(onHero || (!!foot && foot.getBoundingClientRect().top < innerHeight - 40));
     };
     let raf = 0;

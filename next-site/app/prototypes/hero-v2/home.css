@@ -795,20 +795,200 @@ html:root body:has(.ph) .tw2-line[data-w="1"] { top: calc(100% + var(--bag-gap))
    Connect and set it down. It falls (speeding up), squashes on landing, hops back up once,
    and settles; the items inside jolt on the first impact instead of on the old rebound. */
 html:root body:has(.ph) .hover-bag { transform: translateY(-150px); }
-html:root body:has(.ph) .hover-bag.in { animation: phBagDrop 1000ms linear forwards; transform-origin: 50% 100%; }
+/* held (invisible, lifted) until the About section is 80% in view — BagDrop sets data-drop */
+html:root body:has(.ph) .hover-bag.in { animation: none; opacity: 0; transform: translateY(-150px); transform-origin: 50% 100%; }
+html:root body:has(.ph) [data-drop] .hover-bag.in { animation: phBagDrop 1000ms linear forwards; }
+html:root body:has(.ph) #ph-about:not([data-drop]) .hover-bag__layer { animation: none !important; } /* items wait for the drop too */
 @keyframes phBagDrop {
   0%   { transform: translateY(-150px) rotate(-3deg) scale(1, 1); opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
-  14%  { opacity: 1; }
+  26%  { opacity: 1; }
   42%  { transform: translateY(0) rotate(0deg) scale(1, 1); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   50%  { transform: translateY(0) rotate(0deg) scale(1.05, 0.93); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   66%  { transform: translateY(-16px) rotate(0.6deg) scale(0.98, 1.03); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
   80%  { transform: translateY(0) rotate(0deg) scale(1.02, 0.98); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
   100% { transform: translateY(0) rotate(0deg) scale(1, 1); opacity: 1; }
 }
-html:root body:has(.ph) .hover-bag.in :is(.hover-bag__layer[data-layer="eight_ipad"], .hover-bag__layer[data-layer="nine_laptop"], .hover-bag__layer[data-layer="five_phone"], .hover-bag__layer[data-layer="six_ticket"]) { animation-delay: 430ms; }
-html:root body:has(.ph) .hover-bag.in .hover-bag__layer[data-layer="one_earbud_1"] { animation-delay: 430ms; }
-html:root body:has(.ph) .hover-bag.in .hover-bag__layer[data-layer="two_earbud_2"] { animation-delay: 490ms; }
-html:root body:has(.ph) .hover-bag.in .hover-bag__layer[data-layer="three_usagi"] { animation-delay: 430ms; }
+html:root body:has(.ph) [data-drop] .hover-bag.in :is(.hover-bag__layer[data-layer="eight_ipad"], .hover-bag__layer[data-layer="nine_laptop"], .hover-bag__layer[data-layer="five_phone"], .hover-bag__layer[data-layer="six_ticket"]) { animation-delay: 430ms; }
+html:root body:has(.ph) [data-drop] .hover-bag.in .hover-bag__layer[data-layer="one_earbud_1"] { animation-delay: 430ms; }
+html:root body:has(.ph) [data-drop] .hover-bag.in .hover-bag__layer[data-layer="two_earbud_2"] { animation-delay: 490ms; }
+html:root body:has(.ph) [data-drop] .hover-bag.in .hover-bag__layer[data-layer="three_usagi"] { animation-delay: 430ms; }
 @media (prefers-reduced-motion: reduce) {
   html:root body:has(.ph) .hover-bag, html:root body:has(.ph) .hover-bag.in { animation: none; transform: none; opacity: 1; }
 }
+
+/* ═══ Manhua pass (picker variant 3) ═════════════════════════════════════
+   Same layout and art; only the generic bits are re-dressed to match the
+   board (Figma 2859:20002): tinted paper instead of flat white, ink instead of
+   pure black, a sparse 4-point-star field and screentone halftone in the empty
+   space, squarer chrome
+   (no pill nav), a dot-grid desk and a taskbar-style footer. */
+.ph--manhua {
+  --ph-paper: #FBFBFF;
+  --ph-tone: rgb(69 90 118 / 0.32);
+  color: var(--ph-ink-text);
+  background-color: var(--ph-paper);
+  /* (star field removed — no sky motifs) */
+  --ph-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='300'%3E%3Cg fill='%23B9B3FF' fill-opacity='.38'%3E%3Cpath d='M60 40c1 9 4 12 13 13-9 1-12 4-13 13-1-9-4-12-13-13 9-1 12-4 13-13z'/%3E%3Cpath d='M250 170c.6 5 2.4 6.8 7.4 7.4-5 .6-6.8 2.4-7.4 7.4-.6-5-2.4-6.8-7.4-7.4 5-.6 6.8-2.4 7.4-7.4z'/%3E%3Cpath d='M318 58c.4 3.4 1.6 4.6 5 5-3.4.4-4.6 1.6-5 5-.4-3.4-1.6-4.6-5-5 3.4-.4 4.6-1.6 5-5z'/%3E%3Cpath d='M128 236c.4 3.4 1.6 4.6 5 5-3.4.4-4.6 1.6-5 5-.4-3.4-1.6-4.6-5-5 3.4-.4 4.6-1.6 5-5z'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* screentone halftone: a dot field that fades out, used behind empty corners */
+.ph--manhua .ph-frame { position: relative; }
+.ph--manhua .ph-frame::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  right: -40px; top: 40px; width: 420px; height: 320px;
+  background: radial-gradient(circle, var(--ph-tone) 2px, transparent 2.4px) 0 0 / 10px 10px;
+  -webkit-mask: radial-gradient(closest-side, #000 15%, transparent 100%);
+          mask: radial-gradient(closest-side, #000 15%, transparent 100%);
+}
+.ph--manhua .ph-frame.ph-hero::before { right: auto; left: -60px; top: auto; bottom: 30px; }
+.ph--manhua .ph-frame > * { position: relative; z-index: 1; }
+.ph--manhua .ph-frame > .ph-abs { position: absolute; }
+
+/* placeholder blocks read as paper notes from the same kit, not flat fills */
+.ph--manhua .ph-salmon {
+  background:
+    repeating-linear-gradient(transparent 0 27px, rgb(110 106 184 / 0.18) 27px 28px) 0 14px,
+    #EEEEFF;
+  border: 2px solid var(--ph-border);
+  box-shadow: 4px 5px 0 rgb(0 212 245 / 0.45);
+}
+
+/* nav: a squared window strip instead of a pill */
+.ph--manhua .ph-nav__pill { border-radius: 10px; }
+.ph--manhua .ph-nav__pill a { border-radius: 6px; }
+
+/* project deco: the gold sparkle becomes the board's 4-point star in ink-periwinkle */
+.ph--manhua .ph-proj__deco--spark { fill: #6E6AB8; }
+.ph--manhua .ph-proj__deco--hash { stroke: #6E6AB8; }
+
+/* Connect desk: dot-grid paper, like a sketchbook page */
+.ph--manhua .ph-cd__board {
+  background: radial-gradient(circle, rgb(46 42 79 / 0.16) 1.2px, transparent 1.6px) 0 0 / 18px 18px, var(--ph-reply);
+  border-radius: 18px;
+}
+.ph--manhua .ph-cd__hint { font-family: var(--ff-tag); letter-spacing: 0.02em; }
+
+/* footer: a taskbar — ink rule on top, a screentone strip fading in from the left */
+.ph--manhua .ph-cd__foot {
+  background:
+    radial-gradient(circle, rgb(46 42 79 / 0.16) 1.4px, transparent 1.8px) 0 0 / 8px 8px,
+    var(--ph-yellow);
+  -webkit-mask: none;
+}
+.ph--manhua .ph-cd__foot::before {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0 calc(100vw + 10px), var(--ph-yellow) calc(100vw + 260px)); pointer-events: none;
+}
+.ph--manhua .ph-cd__foot > * { position: relative; }
+@media (max-width: 767px) {
+  .ph--manhua .ph-frame::before { width: 260px; height: 200px; right: -20px; }
+}
+
+/* ═══ Hero v3 — Figma 2965:20941 (HeroStage.tsx) ══════════════════════════
+   Frame coordinates (1512×905) inside .mh-stage, zoomed to fit by --mh-z.
+   The bands and the white strip run full-bleed behind it. */
+.mh-hero { --mh-band: #9496B0; --mh-rule: #43537B; --mh-cap: #8B94B7; --mh-line: #5A93B9; --mh-bar: #ACB3FF;
+  position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #fff; }
+/* the bands own the ink rules, so the strip edges arrive with them */
+.mh-band { position: absolute; left: 0; right: 0; height: calc(50% - 341px * var(--mh-z, 1)); background: var(--mh-band); }
+.mh-band--top { top: 0; border-bottom: calc(4px * var(--mh-z, 1)) solid var(--mh-rule); }
+.mh-band--bot { bottom: 0; border-top: calc(4px * var(--mh-z, 1)) solid var(--mh-rule); }
+.mh-stage { position: absolute; left: 50%; top: 50%; width: 1512px; height: 905px; translate: -50% -50%; scale: var(--mh-z, 1); }
+
+/* manhua caption boxes, breaking the strip's edges */
+.mh-cap { position: absolute; z-index: 3; margin: 0; display: grid; place-items: center; background: #fff; border: 3px solid var(--mh-cap);
+  font: 400 36px/1 var(--ff-display); color: var(--ph-ink-text); white-space: nowrap; }
+.mh-cap--a { left: 72px; top: 57px; width: 363px; height: 97px; }
+.mh-cap--b { left: 1030px; top: 751px; width: 419px; height: 108px; }
+
+/* windows (strip starts at y 111.5 in the frame) */
+.mh-wrap { position: absolute; z-index: 2; }
+.mh-wrap--head { left: 57px; top: 215px; width: 507px; height: 238px; }
+.mh-wrap--prof { left: 233px; top: 419px; width: 410px; height: 363px; }
+.mh-wrap--chat { left: 617px; top: 141px; width: 710px; height: 625px; z-index: 1; }
+.mh-shadow { position: absolute; pointer-events: none; }
+.mh-wrap--head .mh-shadow { left: 1px; top: 4px; width: 506px; height: 234px; }
+.mh-wrap--prof .mh-shadow { left: 1.25px; top: 3.74px; width: 408px; height: 359px; }
+.mh-wrap--chat .mh-shadow { left: 9.34px; top: 4.2px; width: 700px; height: 621px; }
+
+.mh-win { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; background: #fff; border: 2.16px solid var(--mh-line); border-radius: 21.6px; overflow: hidden; }
+.mh-win__bar { flex: none; display: flex; align-items: center; gap: 10px; height: 70px; padding: 0 18px; background: var(--mh-bar); border-bottom: 2.16px solid var(--mh-line); }
+.mh-win__body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 21.6px; }
+.mh-box { flex: 1; min-height: 0; border: 2.16px solid var(--mh-line); }
+.mh-wrap--chat .mh-win { width: 684px; height: 597px; }
+.mh-chatbox { display: flex; flex-direction: column; overflow: hidden; }
+.mh-chatbox .ph-chat { padding: 14px 32px 18px; gap: 12px; }
+/* the frame's chat window is shorter than the old one, so the thread runs a size tighter to fit */
+.mh-chatbox .ph-msg--me, .mh-chatbox .ph-msg--you { padding-block: 12px; }
+.mh-chatbox .ph-msg { font-size: 1.125rem; }
+.mh-chatbox .ph-msg--me:not(.ph-msg--emote) { width: auto; max-width: 380px; }
+.mh-chatbox .ph-chat > [data-k="opts"] { margin-top: -4px; }
+
+.mh-wrap--head .mh-win { left: 1px; top: 4px; width: 492px; height: 220px; border-width: 1.34px; border-radius: 13.4px; }
+.mh-wrap--head .mh-win__bar { height: 53px; padding: 0 12px; border-bottom-width: 1.34px; }
+.mh-wrap--head .mh-win__body { padding: 13.4px; }
+.mh-wrap--head .mh-box { border-width: 1.34px; }
+.mh-hi { display: flex; align-items: center; gap: 8px; margin: 0; }
+.mh-mark { height: 32px; }
+.mh-mark--sig { height: 36px; }
+.mh-hi__zh { display: inline-flex; align-items: baseline; font: 400 24px/1 var(--f-hand-zh); color: var(--ph-ink-text); }
+.mh-hi__zh .zh-name__xi { width: 1em; height: 1em; fill: currentColor; }
+.mh-role { margin: 0 0 0 auto; font: 700 var(--t-meta)/1.15 var(--ff-display); color: var(--ph-ink-text); text-align: right; max-width: 150px; }
+.mh-status { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 14px 18px; font: 500 var(--t-body)/1.4 var(--ff-read); color: var(--ph-ink-text); }
+.mh-status p { margin: 0; }
+.mh-status__k { font: 700 var(--t-body)/1 var(--ff-display); margin-right: 4px; }
+
+/* profile window: the existing ProfileWin, dressed in the same frame */
+.mh-wrap--prof .ph-win { left: 1.25px; top: 3.74px; width: 395px; height: 343px; border: 1.25px solid var(--mh-line); border-radius: 12.5px; }
+.mh-wrap--prof .ph-win__bar { height: 55px; background: var(--mh-bar); border-bottom: 1.25px solid var(--mh-line); }
+.mh-wrap--prof .ph-win__body { padding: 12.5px; background: #fff; }
+.mh-wrap--prof .ph-panel { border: 1.25px solid var(--mh-line); }
+.mh-wrap--prof .ph-win__foot { display: none; }
+
+/* ── entrance ── */
+.mh-hero:not([data-go]) .mh-band--top { translate: 0 -100%; }
+.mh-hero:not([data-go]) .mh-band--bot { translate: 0 100%; }
+.mh-hero:not([data-go]) :is(.mh-cap, .mh-wrap) { opacity: 0; }
+.mh-hero[data-go] .mh-band { animation: mh-band 760ms cubic-bezier(0.25, 1, 0.5, 1) both; }
+.mh-hero[data-go] .mh-band--top { --from: -100%; }
+.mh-hero[data-go] .mh-band--bot { --from: 100%; }
+@keyframes mh-band { from { translate: 0 var(--from); } to { translate: 0 0; } }
+.mh-hero[data-go] .mh-cap { animation: mh-cap 600ms cubic-bezier(0.25, 1, 0.5, 1) var(--d) both; }
+.mh-cap--a { --d: 900ms; } .mh-cap--b { --d: 1450ms; } /* spaced out: bands settle, then one caption, then the other */
+@keyframes mh-cap { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+/* windows pop up one by one, a beat after "to multiple scenarios" lands */
+.mh-hero[data-go] .mh-wrap { animation: ph-win-in 532ms cubic-bezier(0.23, 1, 0.32, 1) var(--d) both; }
+.mh-wrap--head { --d: 2650ms; } .mh-wrap--prof { --d: 2850ms; } .mh-wrap--chat { --d: 3050ms; } /* a longer pause after the captions */
+@supports (transition-timing-function: linear(0, 1)) {
+  .mh-hero[data-go] .mh-wrap { animation-timing-function: var(--spring-linear); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mh-hero .mh-band, .mh-hero .mh-cap, .mh-hero .mh-wrap { animation: none !important; translate: 0 0 !important; opacity: 1 !important; }
+}
+
+/* phones: stack in reading order, bands as plain top/bottom strips */
+@media (max-width: 767px) {
+  .mh-hero { height: auto; min-height: 0; padding: 0 0 24px; display: flex; flex-direction: column; }
+  .mh-band { position: relative; height: 56px; }
+  .mh-band--top { order: 0; }
+  .mh-band--bot { order: 2; margin-top: -24px; }
+  .mh-stage { position: relative; left: auto; top: auto; translate: none; scale: none; width: auto; height: auto; display: flex; flex-direction: column; gap: 18px; padding: 0 16px; margin-top: -30px; order: 1; }
+  .mh-cap { position: relative; left: auto; top: auto; width: auto; height: auto; padding: 12px 18px; font-size: 1.5rem; justify-self: start; align-self: flex-start; }
+  .mh-cap--b { order: 9; align-self: flex-end; margin-top: -10px; margin-bottom: -48px; }
+  .mh-wrap { position: relative; left: auto; top: auto; width: 100%; }
+  .mh-wrap .mh-shadow { display: none; }
+  .mh-wrap--head { order: 1; height: auto; } .mh-wrap--chat { order: 2; height: 560px; } .mh-wrap--prof { order: 3; height: 300px; }
+  .mh-wrap :is(.mh-win, .ph-win) { position: relative; left: 0; top: 0; width: 100% !important; height: 100% !important; box-shadow: 4px 5px 0 #9AC1DF; }
+  .mh-wrap--head .mh-win__bar { height: auto; padding: 10px 12px; flex-wrap: wrap; }
+  .mh-role { margin-left: 0; text-align: left; max-width: none; }
+  .mh-chatbox .ph-chat { padding: 12px 10px 14px 18px; }
+  .mh-wrap--chat .mh-win__body { padding: 12px; }
+}
+
+/* Section entrances: section titles and side-column panels fade up as they come into view
+   (SectionReveal sets data-in); the side column's pieces arrive one after another. */
+.ph [data-rv] { opacity: 0; translate: 0 14px; transition: opacity 600ms cubic-bezier(0.25, 1, 0.5, 1) var(--rv-d, 0ms), translate 600ms cubic-bezier(0.25, 1, 0.5, 1) var(--rv-d, 0ms); }
+.ph [data-rv][data-in] { opacity: 1; translate: 0 0; }
+.ph .ph-projects__sticky .ph-process-wrap[data-rv] { --rv-d: 140ms; }
+.ph .ph-projects__sticky .ph-salmon[data-rv] { --rv-d: 280ms; }
+.ph #ph-about .ph-blue[data-rv] { --rv-d: 140ms; }
+.ph #ph-about .ph-salmon[data-rv] { --rv-d: 280ms; }
+@media (prefers-reduced-motion: reduce) { .ph [data-rv] { opacity: 1; translate: 0 0; transition: none; } }

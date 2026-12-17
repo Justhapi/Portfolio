@@ -1,0 +1,34 @@
+/* Case study colours — the original case-study layout, recoloured to the new
+   home page palette: periwinkle paper and ink instead of cream and copper, with a
+   deep ink-blue hero with white text. Only colour tokens (plus the nav colours) change here;
+   applied to every case study through app/projects/layout.tsx. */
+.cs-manhua {
+  --bg: #F6F6FE;
+  --bg-2: #ECECFB;
+  --paper: #FDFDFF;
+  --fg: #1E1B3A;
+  --fg-soft: #3A3766;
+  --fg-rgb: 30 27 58;
+  --muted: #5B5884;
+  --ink-soft: #5B5884;
+  --accent: #8F86E8;
+  --accent-soft: #B9B3FF;
+  --accent-on-cream: #5047A8;
+  --line: rgb(30 27 58 / 0.12);
+  --line-soft: rgb(30 27 58 / 0.06);
+  --hero-bg: #24214A;   /* deep ink-blue hero, white text */
+  --hero-fg: #F6F6FE;
+  --hero-fg-rgb: 246 246 254;
+  --chip-yellow: #FFDD8A;
+  background: var(--bg);
+  color: var(--fg);
+}
+.cs-manhua .case-nav { background: rgb(246 246 254 / 0.9); color: var(--fg); }
+.cs-manhua .case-nav-pill { background: rgb(30 27 58 / 0.06); }
+.cs-manhua .case-nav-pill-highlight { background: #FFDD8A; }
+.cs-manhua .case-nav-pill a, .cs-manhua .case-back { color: var(--fg); }
+
+/* leftover that hard-coded the old copper */
+.cs-manhua .ur-round-focus { background: var(--bg-2); }
+
+html:has(.cs-manhua), body:has(.cs-manhua) { background: #F6F6FE; }

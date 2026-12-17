@@ -2,21 +2,17 @@
    "Prototype Layout" (2798:19780): same frames, positions, sizes and
    colours. Her placeholder blocks keep their colours and are labelled
    with what goes in them; the art is her existing site artwork. */
-import { LogoMark, SignatureMark } from "./Marks";
-import ZhName from "@/components/ZhName";
 import { BrushStroke, Cloud, Sparkle } from "./Brush";
 import ScaleFit from "./ScaleFit";
 import ProjectStack from "./ProjectStack";
-import Chat from "./Chat";
-import ProfileWin from "./ProfileWin";
+import HeroStage from "./HeroStage";
+import SectionReveal from "./SectionReveal";
 import ConnectDesk from "./ConnectDesk";
 import TopNav from "./TopNav";
 import { ProcessDoodle } from "./Doodles";
 import HoverBag from "@/components/HoverBag"; // the bag with its item pop-ups, from the current site
+import BagDrop from "./BagDrop";
 import RevealOnScroll from "@/components/RevealOnScroll"; // plays the bag's slide-in when it scrolls into view
-import plateMain from "./assets/plate-main.svg";
-import plateSmall from "./assets/plate-small.svg";
-import statusLine from "./assets/status-line.svg";
 
 
 type Box = { x: number; y: number; w: number; h: number };
@@ -54,11 +50,12 @@ function Divider({ seed }: { seed: number }) {
   );
 }
 
-export default function HomeLayout({ sky = false }: { sky?: boolean }) {
+export default function HomeLayout({ sky = false, manhua = false }: { sky?: boolean; manhua?: boolean }) {
   return (
-    <div className={`ph${sky ? " ph--sky" : ""}`}>
+    <div className={`ph${sky ? " ph--sky" : ""}${manhua ? " ph--manhua" : ""}`}>
       <ScaleFit />
       <TopNav />
+      <SectionReveal />
       <RevealOnScroll />
       {sky && (
         <div className="ph-skydeco" aria-hidden="true">
@@ -68,48 +65,8 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
       )}
 
       {/* ── MacBook Air - 2 · hero ─────────────────────────────── */}
-      {/* full-screen hero: the window group sits centred in the first screen, like the old portfolio */}
-      <div className="ph-herowrap">
-      <section className="ph-frame ph-hero" aria-label="Intro">
-        <div className="ph-abs ph-mainwin" style={pos({ x: 307, y: 30, w: 759, h: 790 })}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ph-plate" src={plateMain.src} alt="" width={756} height={666} />
-          <div className="ph-win">
-            <header className="ph-win__bar">
-              {/* header: K. logo · Chinese name · artist signature (inline SVGs in Marks.tsx, coloured by CSS) */}
-              <h1 className="ph-hi">
-                <LogoMark className="ph-mark ph-mark--logo" />
-                <span className="ph-hi__dot" aria-hidden="true">·</span>
-                <span className="ph-hi__zh" aria-hidden="true"><span lang="zh-Hans">李</span><ZhName /></span>
-                <span className="ph-hi__dot" aria-hidden="true">·</span>
-                <SignatureMark className="ph-mark ph-mark--sig" />
-                <span className="ph-sr">Kathleen Li (李妤𣎮)</span>
-              </h1>
-              <p className="ph-role">Product Designer &amp; Design Engineer</p>
-            </header>
-            <div className="ph-win__body">
-              <div className="ph-panel">
-                <div className="ph-status">
-                  <p className="ph-status__pair"><span className="ph-status__k">Last Updated:</span> <span className="ph-status__v">12/10/26</span></p>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="ph-status__line" src={statusLine.src} alt="" width={42} height={1} />
-                  <p className="ph-status__pair ph-status__pair--grow"><span className="ph-status__k">Status:</span> <span className="ph-status__v">Open to Opportunities in Product Design and Design Engineering!</span></p>
-                </div>
-                <Chat />
-              </div>
-            </div>
-            <div className="ph-win__foot" aria-hidden="true" />
-          </div>
-        </div>
-
-        <div className="ph-abs ph-smallwin" style={pos({ x: 8, y: 475, w: 323, h: 286 })}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ph-plate" src={plateSmall.src} alt="" width={321} height={283} />
-          <ProfileWin />
-        </div>
-
-      </section>
-      </div>
+      {/* full-screen hero, Figma 2965:20941 — see HeroStage.tsx */}
+      <HeroStage />
 
       {sky && <Divider seed={11} />}
 
@@ -137,6 +94,7 @@ export default function HomeLayout({ sky = false }: { sky?: boolean }) {
         <p className="ph-abs ph-salmon" style={pos({ x: 140, y: 470, w: 450, h: 253 })}><span>[about: a short paragraph on who I am outside of the work]</span></p>
         <Win title="whats_in_my_bag.png" box={{ x: 515, y: 139, w: 603, h: 522 }} label="Drawing of Kathleen's bag and what's inside it" bodyClass="ph-panel--bag">
           <HoverBag />
+          <BagDrop />
         </Win>
       </section>
 

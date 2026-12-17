@@ -48,7 +48,7 @@ function Dots({ side }: { side: "me" | "you" }) {
   );
 }
 
-export default function Chat() {
+export default function Chat({ delay = 0 }: { delay?: number }) {
   const [step, setStep] = useState(0);
   const [voice, setVoice] = useState<"none" | "ready" | "playing">(VOICE_SRC ? "ready" : "none");
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -59,9 +59,10 @@ export default function Chat() {
   // run the sequence (reduced motion: show the finished thread)
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setStep(9); return; }
-    const timers = TIMELINE.map((t, i) => setTimeout(() => setStep(i + 1), t));
+    // delay: extra wait so the thread starts once its window has popped in (HeroStage)
+    const timers = TIMELINE.map((t, i) => setTimeout(() => setStep(i + 1), t + delay));
     return () => timers.forEach(clearTimeout);
-  }, []);
+  }, [delay]);
 
   useEffect(() => () => audio.current?.pause(), []);
 
