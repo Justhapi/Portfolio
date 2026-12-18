@@ -14,6 +14,21 @@ import { ProcessDoodle } from "./Doodles";
 import HoverBag from "@/components/HoverBag"; // the bag with its item pop-ups, from the current site
 import BagDrop from "./BagDrop";
 import RevealOnScroll from "@/components/RevealOnScroll"; // plays the bag's slide-in when it scrolls into view
+import toolFigma from "./assets/tool-figma.webp";
+import toolClaude from "./assets/tool-claude.webp";
+import toolVscode from "./assets/tool-vscode.webp";
+import toolClip from "./assets/tool-clipstudio.webp";
+import toolApp5 from "./assets/tool-app5.webp";
+import toolAdobe from "./assets/tool-adobe.webp";
+
+const TOOLS = [
+  { name: "Figma", src: toolFigma.src },
+  { name: "Claude", src: toolClaude.src },
+  { name: "Visual Studio Code", src: toolVscode.src },
+  { name: "Clip Studio Paint", src: toolClip.src },
+  { name: "[app name]", src: toolApp5.src }, // the gradient "S" icon: put its name here
+  { name: "Adobe Creative Cloud", src: toolAdobe.src },
+];
 
 
 type Box = { x: number; y: number; w: number; h: number };
@@ -90,7 +105,15 @@ export default function HomeLayout({ sky = false, manhua = false }: { sky?: bool
           <div className="ph-projects__sticky">
             <Label box={{ x: 0, y: 37, w: 265, h: 100 }}>My Work!</Label>
             <div className="ph-abs ph-blue ph-art-ph ph-process-wrap" style={pos({ x: 93, y: 170, w: 209, h: 560 })} data-px="0.03"><ProcessDoodle /></div>
-            <div className="ph-abs ph-salmon" style={pos({ x: 36, y: 756, w: 323, h: 104 })} data-px="-0.04"><span>[intro: what these projects show about how I work]</span></div>
+            <div className="ph-abs ph-salmon ph-tools" style={pos({ x: 36, y: 756, w: 323, h: 104 })} data-px="-0.04">
+              {/* the platforms she works in (Figma 2961:20887) */}
+              <ul className="ph-tools__list" aria-label="Tools I use">
+                {TOOLS.map((t) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <li key={t.name} tabIndex={0}><img src={t.src} alt={t.name} width={40} height={40} /><span className="ph-tools__tip" aria-hidden="true">{t.name}</span></li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 

@@ -60,7 +60,7 @@ function Details({ p, onClose }: { p: SideProject; onClose: () => void }) {
 
 export default function ConnectDesk() {
   const [open, setOpen] = useState<string | null>(null);
-  const [peek, setPeek] = useState<string | null>(null);
+  const [peek, setPeek] = useState<string | null>(SPOTS[0]?.id ?? null); // first file starts open, so the desk shows what it holds without a hover
   const [tried, setTried] = useState(false); // hide the hint once a file has been tried
   const opener = useRef<HTMLElement | null>(null);
   const grace = useRef<number | null>(null);

@@ -50,12 +50,13 @@ export default function HeroStage() {
                 <LogoMark className="ph-mark ph-mark--logo mh-mark" />
                 <span className="mh-hi__zh" aria-hidden="true"><span lang="zh-Hans">李</span><ZhName /></span>
                 <SignatureMark className="ph-mark ph-mark--sig mh-mark mh-mark--sig" />
-                <span className="ph-sr">Kathleen Li (李妤𣎮)</span>
+                <span className="mh-name">Kathleen Li</span>
+                <span className="ph-sr"> (李妤𣎮)</span>
               </h1>
-              <p className="mh-role">Product Designer &amp; Design Engineer</p>
             </header>
             <div className="mh-win__body">
               <div className="mh-box mh-status">
+                <p className="mh-role">Product Designer &amp; Design Engineer</p>
                 <p><span className="mh-status__k">Status:</span> Open to opportunities in Product Design and Design Engineering!</p>
                 <p><span className="mh-status__k">Last updated:</span> 12/10/26</p>
               </div>

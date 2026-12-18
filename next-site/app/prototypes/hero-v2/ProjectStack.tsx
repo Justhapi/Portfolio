@@ -11,6 +11,8 @@ import { createPortal } from "react-dom";
 import { FolderClosed, FolderOpen, FOLDER_THUMB } from "./FolderArt";
 import feenixShot from "./assets/feenix-world-setup.webp";
 import feenixLogo from "./assets/feenix-logo.webp";
+import uxdLogo from "./assets/uxd-logo.webp";
+import datamineLogo from "./assets/datamine-logo.webp";
 
 type Project = {
   label: string; // shown under the folder, like a desktop file name
@@ -32,7 +34,7 @@ const PROJECTS: Project[] = [
     file: "Minecraft Server Hosting Platform Conceptualization & Implementation.md", href: "/projects/feenix",
     status: "Handed Off & Planned to Ship Fall 2027", role: "UI Design Lead & Frontend Developer",
     collab: "Collaboration between Purdue Data Mine & Feenix Group!", time: "1 year", team: "16 people", pc: ["#FF7F7F", "#BE1D1D"],
-    partner: { name: "Purdue Data Mine" }, // add src: "/img/folders/datamine.png" once the logo file is in public/img/folders/
+    partner: { name: "Purdue Data Mine", src: datamineLogo.src },
     methods: "User Flow Walkthrough | Competitive Analysis | Usability Testing",
     blurb: "I conceptualized, tested, and implemented a scalable Minecraft server hosting platform base with a unique positioning feature and premium features within an existing market.",
     poster: feenixShot.src, folder: { front: "#FFDA85", back: "#E19F7E", shadow: "#B16E54", outlines: { folder: "#1E4B6E", company: "#1E4B6E", video: "#CFA287" }, accent: ["#9BD0FF", "#D4EDFF"], thumbnail: feenixLogo.src, thumbnailAlt: "Feenix logo" }, // new: Feenix had no folder
@@ -43,6 +45,7 @@ const PROJECTS: Project[] = [
     file: "Customer Journey Platform_NDA.md", href: "/projects/ai-journey-agent",
     status: "Concept Shipped to Beta 2026", role: "UX Designer & Researcher",
     collab: "Sponsored project, shared under NDA!", time: "8 weeks",
+    partner: { name: "Purdue UXD Experience Studio", src: uxdLogo.src },
     methods: "UI | Competitive Analysis | User Research | Wireframing | User Testing",
     blurb: <>I led concept ideation for an <strong>agentic AI maintenance agent</strong> for a <strong>customer journey management platform</strong>, with the sponsor taking the concept to beta a month after handoff.</>,
     video: "/img/cover/Ai_Agent.mp4", poster: "/img/cover/Ai_Agent-poster.webp", folder: { front: "#C68D5F", back: "#9A6D45", shadow: "#5C3924", outlines: { folder: "#6E4A28", company: "#544F4F", video: "#CFA287" }, accent: ["#D59B6E", "#E8C77C"], thumbnail: FOLDER_THUMB.anonymous, thumbnailAlt: "Sponsor anonymized under NDA" },
@@ -61,11 +64,19 @@ const PROJECTS: Project[] = [
     file: "Kiosk Guidelines_Frogslayer.md", href: "/projects/frogslayer",
     status: "Guidelines Shipped 2025", role: "Co-lead Designer and Researcher",
     collab: "Partnered with Frogslayer through Purdue’s UXD Experience Studio!", time: "8 weeks",
+    partner: { name: "Purdue UXD Experience Studio", src: uxdLogo.src },
     methods: "UI | Interaction Design | User Research | Prototyping | Usability Testing",
     blurb: <>I shipped a set of <strong>evidence-based design guidelines</strong> for entertainment and hospitality kiosks, verified from <strong>user research and three rounds of usability testing</strong>.</>,
     video: "/img/cover/Frogslayer.mp4", poster: "/img/cover/Frogslayer-poster.webp", folder: { front: "#262E3A", back: "#171C24", shadow: "#3F444E", outlines: { folder: "#10141C", company: "#897DD5", video: "#CFA287" }, accent: ["#84C0FA", "#53EC9D"], thumbnail: FOLDER_THUMB.frogslayer, thumbnailAlt: "Frogslayer — sponsor logo" },
   },
 ];
+
+/** readable title colour on a project's window bar: white on dark colours, ink on light ones */
+function barInk(hex: string) {
+  const n = parseInt(hex.replace("#", "").slice(0, 6), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.25 ? "#FFFFFF" : "#12182A";
+}
 
 function Chrome({ title, className, children }: { title: string; className: string; children: React.ReactNode }) {
   return (
@@ -225,7 +236,7 @@ function Group({ p, i, open, onEnter, onLeave, setRef }: {
   }, [open]);
 
   return (
-    <article className="ph-proj" style={{ "--pc": p.pc?.[0] ?? p.folder.front, "--pc-ink": p.pc?.[1] ?? p.folder.outlines.folder } as React.CSSProperties} data-open={open || undefined} ref={(el) => setRef(i, el)}
+    <article className="ph-proj" style={{ "--pc": p.pc?.[0] ?? p.folder.front, "--pc-ink": p.pc?.[1] ?? p.folder.outlines.folder, "--bar-ink": barInk(p.pc?.[0] ?? p.folder.front) } as React.CSSProperties} data-open={open || undefined} ref={(el) => setRef(i, el)}
       onPointerEnter={(e) => e.pointerType === "mouse" && onEnter(i)} onPointerLeave={(e) => { if (e.pointerType === "mouse") { onLeave(i); tiltTo(null, null); makeRoom(null); } }} onPointerMove={onTiltMove}
       onFocus={() => onEnter(i)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && onLeave(i)} aria-label={name}>
       <FolderLink p={p} open={open} name={name} />

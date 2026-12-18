@@ -11,9 +11,9 @@ export const metadata = { title: "Prototype · Home v2", robots: { index: false,
 export default function Page() {
   return (
     <main id="main">
-      <Picker names={["Your layout", "Manhua pass"]}>
-        <div><HomeLayout /></div>
+      <Picker names={["Manhua pass", "Your layout"]}>
         <div><HomeLayout manhua /></div>
+        <div><HomeLayout /></div>
       </Picker>
     </main>
   );
