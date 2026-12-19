@@ -1,7 +1,7 @@
 /* Case study colours — the original case-study layout, recoloured to the new
    home page palette: periwinkle paper and ink instead of cream and copper, with a
    deep ink-blue hero with white text. Only colour tokens (plus the nav colours) change here;
-   applied to every case study through app/projects/layout.tsx. */
+   used only by this prototype (moved out of app/projects). */
 .cs-manhua {
   --bg: #F6F6FE;
   --bg-2: #ECECFB;

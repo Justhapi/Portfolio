@@ -30,7 +30,9 @@ const OPTIONS = [
 // Unhurried pacing ("moments worth lingering on"): the emoticon follows "Hi" almost
 // straight away (no typing dots, like a quick sticker), then each later message
 // gets a longer pause and a longer typing stretch.
-const TIMELINE = [1150, 1850, 2250, 2250, 3200, 4300, 5200, 6200, 6550]; // starts after both windows have popped in
+const REPLY = "Interesting! I am curious about";
+const TYPE_MS = 42; // per character: the viewer types their reply out
+const TIMELINE = [1150, 1850, 2250, 2250, 3200, 4300, 5200, 6200, 6200 + 260 + REPLY.length * TYPE_MS + 220]; // options wait until the reply has finished typing // starts after both windows have popped in
 
 
 function go(id: string) {
@@ -39,6 +41,28 @@ function go(id: string) {
   const lenis = getLenis();
   if (lenis) lenis.scrollTo(el, { offset: -24 });
   else el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+/** the viewer's reply types itself out, then a caret keeps blinking after it, as if they're still
+    deciding what to say. The full line is laid out invisibly underneath, so the bubble never resizes. */
+function Typed({ text }: { text: string }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(text.length); return; }
+    let i = 0;
+    const start = window.setTimeout(function tick() {
+      i += 1; setN(i);
+      if (i < text.length) t = window.setTimeout(tick, TYPE_MS);
+    }, 260); // a beat after the bubble lands
+    let t = start;
+    return () => clearTimeout(t);
+  }, [text]);
+  return (
+    <p className="ph-typed" aria-label={text}>
+      <span className="ph-typed__ghost" aria-hidden="true">{text}<span className="ph-typed__caret" /></span>
+      <span className="ph-typed__live" aria-hidden="true">{text.slice(0, n)}<span className="ph-typed__caret" data-typing={n < text.length || undefined} /></span>
+    </p>
+  );
 }
 
 function Dots({ side }: { side: "me" | "you" }) {
@@ -182,7 +206,7 @@ export default function Chat({ delay = 0 }: { delay?: number }) {
       {step === 7 && dots("d4", "you")}
       {step >= 8 && (
         <div key="m-reply" data-k="msg" data-side="you">
-          <div className="ph-msg ph-msg--you ph-msg--short"><Tail side="you" /><p>Interesting! I am curious about</p></div>
+          <div className="ph-msg ph-msg--you ph-msg--short"><Tail side="you" /><Typed text={REPLY} /></div>
         </div>
       )}
       {step >= 9 && (

@@ -7,7 +7,7 @@ import Picker from "../hero-v2/Picker";
 import FrogslayerCaseStudy from "@/app/projects/frogslayer/page";
 import CaseReveal from "@/components/CaseReveal";
 import "../hero-v2/picker.css";
-import "@/app/projects/case-manhua.css";
+import "./case-manhua.css";
 import "./case-theme.css";
 
 export const metadata = { title: "Prototype · Case study theme", robots: { index: false, follow: false } };

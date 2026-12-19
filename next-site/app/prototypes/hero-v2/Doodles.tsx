@@ -4,8 +4,6 @@
    - WaveEmote: Body + Hand + Wave_Motion → a 3-frame stop-motion wave (chat sticker)
    - ProcessDoodle: Thinking/Ideating + Research + Work_In_Progress + Hammer
      (side panel in My Work); Thinking is the base, Ideating flashes when a project opens
-   - ConnectMe: Run (in from the right) → Halt (rebound) → Work, with the Laptop fixed in place,
-     played once when Connect first scrolls into view
    The layers are lossless WebP copies of her PNGs (about half the bytes),
    imported so they're fingerprinted and cached. */
 import { useEffect, useRef, useState, useId } from "react";
@@ -17,10 +15,6 @@ import ideating from "./assets/doodles/ideating.webp";
 import research from "./assets/doodles/research.webp";
 import wipSign from "./assets/doodles/wip-sign.webp";
 import hammer from "./assets/doodles/hammer.webp";
-import run from "./assets/doodles/run.webp";
-import halt from "./assets/doodles/halt.webp";
-import work from "./assets/doodles/work.webp";
-import laptop from "./assets/doodles/laptop.webp";
 
 /* eslint-disable @next/next/no-img-element */
 const L = ({ src, className = "", lazy = false }: { src: string; className?: string; lazy?: boolean }) =>
@@ -147,54 +141,3 @@ export function ProcessDoodle() {
   );
 }
 
-type Phase = "wait" | "run" | "halt" | "work";
-const RUN_MS = 720, HALT_MS = 420; // soft: frames dissolve into each other, gentle rebound
-const START_DELAY = 1000; // waits a beat once Connect is 90%+ in view
-
-/** Connect: she runs in from the right to her laptop, skids to a halt, and gets to work. */
-export function ConnectMe() {
-  const root = useRef<HTMLDivElement>(null);
-  const [phase, setPhase] = useState<Phase>("wait");
-  useEffect(() => {
-    const el = root.current; if (!el) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setPhase("work"); return; }
-    // Plays once, a second after 90–100% of the Connect section is in view
-    // (cancelled if you scroll away before then). A section taller than the
-    // screen counts once it fills 90% of the screen.
-    const timers: number[] = [];
-    let wait = 0, started = false;
-    const section = el.closest("section") ?? el;
-    const atBottom = () => {
-      const r = section.getBoundingClientRect();
-      const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-      return seen >= 0.9 * Math.min(r.height, innerHeight);
-    };
-    const play = () => {
-      started = true;
-      removeEventListener("scroll", check); removeEventListener("resize", check);
-      setPhase("run");
-      timers.push(window.setTimeout(() => setPhase("halt"), RUN_MS));
-      timers.push(window.setTimeout(() => setPhase("work"), RUN_MS + HALT_MS));
-    };
-    function check() {
-      if (started) return;
-      if (atBottom()) { if (!wait) wait = window.setTimeout(play, START_DELAY); }
-      else if (wait) { clearTimeout(wait); wait = 0; }
-    }
-    addEventListener("scroll", check, { passive: true }); addEventListener("resize", check);
-    check();
-    return () => { removeEventListener("scroll", check); removeEventListener("resize", check); clearTimeout(wait); timers.forEach(clearTimeout); };
-  }, []);
-  return (
-    <div className="ph-cd__me" ref={root} data-phase={phase} aria-hidden="true">
-      <div className="ph-me__body">
-        <div className="ph-me__bob">
-          <L src={run.src} className="ph-me__run" lazy />
-          <L src={halt.src} className="ph-me__halt" lazy />
-          <L src={work.src} className="ph-me__work" lazy />
-        </div>
-      </div>
-      <L src={laptop.src} className="ph-me__laptop" lazy />
-    </div>
-  );
-}

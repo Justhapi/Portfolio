@@ -27,6 +27,7 @@ export default function TopNav() {
   const [away, setAway] = useState(true); // starts hidden: the page opens on the hero
   const pill = useRef<HTMLDivElement>(null);
   const hl = useRef<HTMLSpanElement>(null);
+  const atFoot = useRef(false);
 
   // which section is under the middle of the screen
   useEffect(() => {
@@ -39,7 +40,15 @@ export default function TopNav() {
       // hidden until the hero has scrolled away (its bottom edge passes under the bar)
       const hero = document.querySelector(".mh-hero, .ph-hero");
       const onHero = !!hero && hero.getBoundingClientRect().bottom > 72;
-      setAway(onHero || (!!foot && foot.getBoundingClientRect().top < innerHeight - 40));
+      // the footer hides the bar with a 120px buffer: it goes once the footer is 40px into view and
+      // only comes back once the footer is fully out again, so the scroll easing to a stop at the
+      // end of the page can't flick it in and out
+      if (foot) {
+        const ft = foot.getBoundingClientRect().top;
+        if (ft < innerHeight - 40) atFoot.current = true;
+        else if (ft > innerHeight + 80) atFoot.current = false;
+      }
+      setAway(onHero || atFoot.current);
     };
     let raf = 0;
     const on = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };

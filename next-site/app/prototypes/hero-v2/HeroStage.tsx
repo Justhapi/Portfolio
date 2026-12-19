@@ -14,8 +14,8 @@ import shadowHead from "./assets/mh-shadow-head.svg";
 import shadowProf from "./assets/mh-shadow-prof.svg";
 import shadowChat from "./assets/mh-shadow-chat.svg";
 
-/** chat thread waits for its window: it pops at 3050ms and lands ~530ms later (first typing dots at 2600 + 1150) */
-const CHAT_START = 2600;
+/** chat thread waits for its window: it pops at 3100ms and lands ~530ms later (first typing dots at 2600 + 1150) */
+const CHAT_START = 2650;
 
 export default function HeroStage() {
   const [go, setGo] = useState(false);
@@ -42,23 +42,24 @@ export default function HeroStage() {
 
         {/* who: logo · name · signature + role, with the status inside */}
         <div className="mh-wrap mh-wrap--head">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="mh-shadow" src={shadowHead.src} alt="" />
-          <div className="mh-win">
-            <header className="mh-win__bar">
-              <h1 className="mh-hi">
-                <LogoMark className="ph-mark ph-mark--logo mh-mark" />
-                <span className="mh-hi__zh" aria-hidden="true"><span lang="zh-Hans">李</span><ZhName /></span>
-                <SignatureMark className="ph-mark ph-mark--sig mh-mark mh-mark--sig" />
-                <span className="mh-name">Kathleen Li</span>
-                <span className="ph-sr"> (李妤𣎮)</span>
-              </h1>
-            </header>
-            <div className="mh-win__body">
-              <div className="mh-box mh-status">
-                <p className="mh-role">Product Designer &amp; Design Engineer</p>
-                <p><span className="mh-status__k">Status:</span> Open to opportunities in Product Design and Design Engineering!</p>
-                <p><span className="mh-status__k">Last updated:</span> 12/10/26</p>
+          <div className="mh-par" data-px="0.05">{/* drifts on scroll at its own speed */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="mh-shadow" src={shadowHead.src} alt="" />
+            <div className="mh-win">
+              <header className="mh-win__bar">
+                <h1 className="mh-hi">
+                  <LogoMark className="ph-mark ph-mark--logo mh-mark" />
+                  <span className="mh-hi__zh" aria-hidden="true"><span lang="zh-Hans">李</span><ZhName /></span>
+                  <SignatureMark className="ph-mark ph-mark--sig mh-mark mh-mark--sig" />
+                  <span className="mh-name">Kathleen Li</span>
+                  <span className="ph-sr"> (李妤𣎮)</span>
+                </h1>
+              </header>
+              <div className="mh-win__body">
+                <div className="mh-box mh-status">
+                  <p className="mh-role">Product Designer &amp; Design Engineer</p>
+                  <p className="mh-avail"><span className="mh-avail__dot" aria-hidden="true" />Open to Summer 2027 roles in Product Design &amp; Design Engineering</p>
+                </div>
               </div>
             </div>
           </div>
@@ -66,19 +67,40 @@ export default function HeroStage() {
 
         {/* me: the IRL / drawing toggle window */}
         <div className="mh-wrap mh-wrap--prof">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="mh-shadow" src={shadowProf.src} alt="" />
-          <ProfileWin />
+          <div className="mh-par" data-px="0.11">{/* drifts on scroll at its own speed */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="mh-shadow" src={shadowProf.src} alt="" />
+            <ProfileWin />
+          </div>
+        </div>
+
+        {/* currently: where she is and what she's building */}
+        <div className="mh-wrap mh-wrap--now">
+          <div className="mh-par" data-px="0.08">{/* drifts on scroll at its own speed */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="mh-shadow" src={shadowHead.src} alt="" />
+            <div className="mh-win">
+              <header className="mh-win__bar"><span className="mh-win__file">currently.txt</span><span className="mh-win__meta">updated 12/10/26</span></header>
+              <div className="mh-win__body">
+                <dl className="mh-box mh-now">
+                  <div><dt>@</dt><dd>Purdue University</dd></div>
+                  <div><dt>Building</dt><dd>Feenix, a Minecraft server hosting platform</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* the conversation */}
         <div className="mh-wrap mh-wrap--chat">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="mh-shadow" src={shadowChat.src} alt="" />
-          <div className="mh-win">
-            <header className="mh-win__bar" aria-hidden="true" />
-            <div className="mh-win__body">
-              <div className="mh-box mh-chatbox"><Chat delay={CHAT_START} /></div>
+          <div className="mh-par" data-px="0.03">{/* drifts on scroll at its own speed */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="mh-shadow" src={shadowChat.src} alt="" />
+            <div className="mh-win">
+              <header className="mh-win__bar" aria-hidden="true" />
+              <div className="mh-win__body">
+                <div className="mh-box mh-chatbox"><Chat delay={CHAT_START} /></div>
+              </div>
             </div>
           </div>
         </div>

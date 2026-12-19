@@ -15,15 +15,25 @@ export default function ScaleFit() {
       // projects: the side panel stays full size and slides left while the projects column
       // zooms into the rest; once that column would go under 70%, both shrink together
       // (continuous at the hand-off, so widening the window never jumps)
+      // the work window (904 wide: 840 of projects + 32px padding each side) sits 48px from the side panel
+      const MAIN = 904, GAP = 16; // + the side column's own 30px padding ≈ 48px+ of air
       const pl = Math.min(64, Math.max(0, (w - 1280) / 2));
-      const avail = w - pl - 64;
       const MIN = 0.7;
-      let sz = 1, mz = Math.min(1, (avail - 456) / 824);
-      if (mz < MIN) sz = avail / (456 + MIN * 824);
-      // short windows: the side panel scales to fit its full stack (75 + header 100 + 48 + panel 480
-      // + 50 + intro 88 + 75 = 916px tall) rather than squashing the panel into the header
-      sz = Math.min(sz, h / 916);
-      mz = Math.min(1, (avail - 456 * sz) / 824);
+      let sz = 1, mz: number;
+      if (w >= 1408) {
+        // wide: the section spreads to min(100vw − 2·clamp(64, 7vw, 200), 1760); the side keeps at least 420
+        const pw = Math.min(w - 2 * Math.min(200, Math.max(64, 0.07 * w)), 1760);
+        sz = Math.min(1, h / 916);
+        mz = Math.min(1, (pw - 420 - GAP) / MAIN);
+      } else {
+        const avail = w - pl - 64;
+        mz = Math.min(1, (avail - 456 - GAP) / MAIN);
+        if (mz < MIN) sz = (avail - GAP) / (456 + MIN * MAIN);
+        // short windows: the side panel scales to fit its full stack (75 + header 100 + 48 + panel 480
+        // + 50 + intro 88 + 75 = 916px tall) rather than squashing the panel into the header
+        sz = Math.min(sz, h / 916);
+        mz = Math.min(1, (avail - 456 * sz - GAP) / MAIN);
+      }
       document.documentElement.style.setProperty("--ph-sz", String(sz));
       document.documentElement.style.setProperty("--ph-mz", String(mz));
       // the hero also fits the screen's height, so it can sit centred in one screen
