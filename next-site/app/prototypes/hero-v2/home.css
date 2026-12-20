@@ -1461,3 +1461,155 @@ html:has(.ph) body { overscroll-behavior-y: none; }
 .ph-opts li { animation: ph-opt-in 420ms cubic-bezier(0.25, 1, 0.5, 1) calc(var(--i) * 110ms) backwards; }
 @keyframes ph-opt-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .ph-typed__caret { animation: none; } .ph-opts li { animation: none; } }
+
+/* ═══ Readable at any window size (Dec 19): every zoomed region publishes its zoom as --z, and
+   text inside it sets a floor of 14px on screen (body/labels; headings keep ~70% of their size)
+   by growing against that zoom: font-size: max(design size, floor / z). Containers then grow with
+   their text (see the layout block below) so padding stays and the arrangement doesn't change. */
+@media (min-width: 768px) {
+  .mh-stage { --z: var(--mh-z, 1); }
+  .ph-projects__side { --z: var(--ph-sz, 1); }
+  .ph-projects__main { --z: var(--ph-mz, 1); }
+}
+@media (min-width: 768px) and (max-width: 1407px) { .ph-frame { --z: var(--ph-z, 1); } }
+@media (min-width: 768px) {
+  /* hero */
+  html:root .mh-stage .mh-name { font-size: max(22px, min(calc(16px / var(--z, 1)), 24.6px)); line-height: 1; }
+  html:root .mh-stage .mh-role { font-size: max(20px, min(calc(15px / var(--z, 1)), 22.4px)); line-height: 1.2; }
+  html:root .mh-stage .mh-avail { font-size: max(16px, min(calc(14px / var(--z, 1)), 17.9px)); line-height: 1.4; }
+  html:root .mh-stage .ph-win__title, html:root .mh-stage .mh-win__file, html:root .mh-stage .mh-win__meta { font-size: max(14px, min(calc(14px / var(--z, 1)), 15.7px)); line-height: 1; }
+  html:root .mh-stage .mh-box dt, html:root .mh-stage .mh-box dd { font-size: max(16px, min(calc(14px / var(--z, 1)), 17.9px)); line-height: 1.3; }
+  html:root .mh-stage .ph-msg p, html:root .mh-stage .ph-typed__live, html:root .mh-stage .ph-typed__ghost { font-size: max(18px, min(calc(15px / var(--z, 1)), 20.2px)); line-height: 1.35; }
+  html:root .mh-stage .ph-opts button { font-size: max(16px, min(calc(14px / var(--z, 1)), 17.9px)); line-height: 1; }
+  /* work: side panel */
+  html:root .ph-projects__side .ph-yellow { font-size: max(32px, calc(22px / var(--z, 1))); }
+  html:root .ph-projects__side .ph-think__text { font-size: max(14px, calc(14px / var(--z, 1))); line-height: 1.45; }
+  html:root .ph-projects__side .ph-tools__tip { font-size: max(14px, calc(14px / var(--z, 1))); line-height: 1; }
+  /* work: browser */
+  html:root .ph-projects__main .ph-wt__tab { font-size: max(16px, calc(14px / var(--z, 1))); line-height: 1; }
+  html:root .ph-projects__main .ph-proj__name, html:root .ph-projects__main .ph-mp__name { font-size: max(20px, calc(15px / var(--z, 1))); line-height: 1.15; }
+  html:root .ph-projects__main .ph-proj__collab { font-size: max(16px, calc(14px / var(--z, 1))); line-height: 1.35; }
+  html:root .ph-projects__main .ph-bwin__title, html:root .ph-projects__main .ph-mp__bar, html:root .ph-projects__main .ph-mp__award,
+  html:root .ph-projects__main .ph-proj__outcome-h { font-size: max(14px, calc(14px / var(--z, 1))); line-height: 1.2; }
+  html:root .ph-projects__main .ph-proj__methods, html:root .ph-projects__main .ph-mp__role, html:root .ph-projects__main .ph-mp__event { font-size: max(14px, calc(14px / var(--z, 1))); line-height: 1.4; }
+  html:root .ph-projects__main .ph-proj__text { font-size: max(16px, calc(14px / var(--z, 1))); line-height: 1.6; }
+  html:root .ph-projects__main .ph-proj__status { font-size: max(20px, calc(15px / var(--z, 1))); line-height: 1.2; }
+  html:root .ph-projects__main .ph-proj__frame-tab, html:root .ph-projects__main .ph-proj__logo-ph { font-size: max(14px, calc(14px / var(--z, 1))); line-height: 1; }
+  html:root .ph-projects__main .ph-proj__card dt { font-size: max(16px, calc(14px / var(--z, 1))); }
+  html:root .ph-projects__main .ph-proj__card dd { font-size: max(14px, calc(14px / var(--z, 1))); }
+  html:root .ph-projects__main .ph-mp__intro { font-size: max(16px, calc(14px / var(--z, 1))); line-height: 1.5; }
+  html:root .ph-projects__main .ph-mp__what { font-size: max(16px, calc(14px / var(--z, 1))); line-height: 1.4; }
+  /* about + connect */
+  html:root .ph-frame .ph-yellow { font-size: max(32px, calc(22px / var(--z, 1))); }
+  html:root .ph-frame .ph-blue { font-size: max(20px, calc(15px / var(--z, 1))); }
+  html:root .ph-frame .ph-abs > span, html:root .ph-frame .ph-salmon span { font-size: max(16px, calc(14px / var(--z, 1))); line-height: 1.6; }
+  html:root .ph-frame .ph-cc__lede { font-size: max(16px, calc(14px / var(--z, 1))); line-height: 1.5; }
+  html:root .ph-frame .ph-cc__leave { font-size: max(20px, calc(15px / var(--z, 1))); line-height: 1; }
+  html:root .ph-frame .ph-cd__made { font-size: max(16px, calc(14px / var(--z, 1))); line-height: 1; }
+  html:root .ph-frame .ph-cd__foot nav a { font-size: max(20px, calc(15px / var(--z, 1))); line-height: 1; }
+}
+
+/* ═══ Layout that keeps type readable (Dec 19) — the hero keeps its collage at every size
+   (Kathleen reverted the narrow-window grid); only the Work section reflows below. */
+
+/* Work, 768–1279px: side-by-side would zoom the browser under 80%, so the side panel becomes a
+   row above it (label + tools | process art, same order and art) and the browser takes the
+   full width (ScaleFit: --ph-mz from the window width, --ph-sz 1). */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .ph-projects { width: auto; margin: 0 32px 214px; flex-direction: column; align-items: center; row-gap: 40px; }
+  .ph-projects__side { flex: none; width: 100%; padding: 0; }
+  .ph-projects__sticky { position: static; height: auto; min-height: 0; padding: 96px 0 0; display: grid; justify-content: center; align-content: start;
+    grid-template-columns: auto auto; grid-template-areas: "label proc" "tools proc"; column-gap: clamp(32px, 8vw, 96px); row-gap: 24px; }
+  .ph-projects__sticky > .ph-abs { margin: 0; }
+  .ph-projects__sticky > :first-child { grid-area: label; align-self: start; }
+  .ph-projects__sticky > .ph-process-wrap { grid-area: proc; flex: none; margin: 0; }
+  .ph-projects__sticky > .ph-tools { grid-area: tools; align-self: end; margin: 0; }
+}
+/* the typed reply wraps inside its bubble when the chat column is narrow */
+.ph-msg--you .ph-typed { flex: 0 1 auto; min-width: 0; }
+/* project windows grow with their text when the browser is zoomed under 100%; the process
+   selection steps down by the same amount so it never sits on the description */
+@media (min-width: 768px) {
+  .ph-projects__main { --g: max(0, 1 / var(--z, 1) - 1); }
+  html:root .ph-projects__main .ph-proj__blurb { height: auto; min-height: 290px; }
+  html:root .ph-projects__main .ph-proj__card { height: auto; min-height: 192px; padding-bottom: 24px; box-sizing: border-box; }
+  html:root .ph-projects__main .ph-proj__process { margin-top: calc(var(--g) * 180px); }
+}
+.mh-stage .ph-opts button { white-space: nowrap; }
+
+/* ═══ AI-look audit fixes (Dec 19) ═══════════════════════════════════════════════════
+   1 · Crowd: drawn people. Ink outline + screentone (ConnectCrowd Figure), a few hair/hat
+   shapes; hovering lifts the person a step lighter instead of a blue glow. */
+.ph-cc__fig svg { overflow: visible; }
+.ph-cc__body { stroke: #15132B; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ph-cc__ink { fill: none !important; stroke: #15132B; stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.7; }
+.ph-cc__back .ph-cc__body { stroke: #2A2F5C; stroke-width: 1.5; }
+.ph-cc__back .ph-cc__ink { stroke: #2A2F5C; opacity: 0.5; }
+html:root .ph-cc__fig--front button:hover, html:root .ph-cc__fig--front button[aria-expanded="true"] { filter: brightness(1.28); }
+
+/* 2 · Section labels speak the hero captions' language: square, thin slate rule, regular
+   weight, no rounded card or offset plate */
+html:root .ph .ph-yellow { border-radius: 0; border: 3px solid #8B94B7; box-shadow: none; font-weight: 400; background: #fff; }
+
+/* 4 · Mini Projects as desktop files: each cover is a print on the desk (white border, ink
+   edge, the hero's offset plate), scattered and tilted, with its file name underneath like a
+   desktop icon and the award as a stuck-on sticker. Same buttons, same pop-up.
+   (.ph--card-minis keeps the old card grid for comparison in the picker.) */
+.ph:not(.ph--card-minis) .ph-mp__grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 44px 56px; padding: 8px 0 32px; }
+.ph:not(.ph--card-minis) .ph-mp__grid > li { width: 236px; }
+.ph:not(.ph--card-minis) .ph-mp__grid > li:nth-child(3n + 1) { --r: -2.5deg; margin-top: 6px; }
+.ph:not(.ph--card-minis) .ph-mp__grid > li:nth-child(3n + 2) { --r: 1.8deg; margin-top: 40px; }
+.ph:not(.ph--card-minis) .ph-mp__grid > li:nth-child(3n + 3) { --r: -1deg; margin-top: 16px; }
+.ph:not(.ph--card-minis) .ph-mp__card { position: relative; overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; text-align: center; align-items: center; }
+.ph:not(.ph--card-minis) .ph-mp__card:hover { transform: none; box-shadow: none; }
+.ph:not(.ph--card-minis) .ph-mp__cover { order: 0; box-sizing: border-box; padding: 9px 9px 26px; background: #fff; border: 1.5px solid var(--ph-border); border-radius: 2px;
+  box-shadow: 8px 10px 0 #B7CDE6; rotate: var(--r, 0deg); transition: rotate 220ms cubic-bezier(0.25, 1, 0.5, 1), translate 220ms cubic-bezier(0.25, 1, 0.5, 1); }
+.ph:not(.ph--card-minis) .ph-mp__card:is(:hover, :focus-visible) .ph-mp__cover { rotate: 0deg; translate: 0 -5px; }
+.ph:not(.ph--card-minis) .ph-mp__bar { order: 1; margin-top: 16px; padding: 3px 8px; background: none; border: 0; border-radius: 3px; }
+.ph:not(.ph--card-minis) .ph-mp__card:is(:hover, :focus-visible) .ph-mp__bar { background: var(--ph-bar); } /* selected, like a desktop file name */
+.ph:not(.ph--card-minis) .ph-mp__text { order: 2; align-items: center; gap: 2px; padding: 6px 8px 0; }
+.ph:not(.ph--card-minis) .ph-mp__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* the file name already says it */
+.ph:not(.ph--card-minis) .ph-mp__award { position: absolute; top: -12px; right: -14px; z-index: 1; max-width: 150px; margin: 0; padding: 6px 10px; border-radius: 3px; rotate: 6deg;
+  box-shadow: 2px 3px 0 rgb(46 42 79 / 0.25); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .ph:not(.ph--card-minis) .ph-mp__cover { transition: none; } }
+
+/* 5 · Borderline pieces get the drawn edge the hero windows have (ink rule, small radius,
+   pale-blue offset plate) */
+html:root #ph-about .ph-blue, html:root #ph-about .ph-salmon { border: 2px solid #5A93B9; border-radius: 4px; box-shadow: 8px 10px 0 #B7CDE6; }
+html:root .ph-opts button { border-radius: 3px; box-shadow: 3px 3px 0 #B7CDE6; }
+html:root .ph-tools.ph-abs { padding-top: 30px; border: 2px solid #5A93B9; border-radius: 6px; box-shadow: 8px 10px 0 #B7CDE6; box-sizing: border-box; }
+.ph-tools::before { content: "toolkit"; position: absolute; left: 0; right: 0; top: 0; height: 26px; display: flex; align-items: center; padding: 0 10px;
+  background: #ACB3FF; border-bottom: 2px solid #5A93B9; border-radius: 4px 4px 0 0; font: 700 0.875rem/1 var(--ff-display); color: var(--ph-ink-text); }
+html:root .mh-avail__dot { box-shadow: none; border: 1.5px solid #1E1B3A; }
+
+/* ═══ Page backdrop + new colour (Kathleen's sketch, Dec 20) ═════════════════════════════
+   Deep ultramarine replaces the slate: the hero's bands, the hero → work transition (night
+   blue opening onto the page through the glass hexagons and blended particles), and the
+   Connect scene, which sinks from the lavender back into night blue with a misty horizon
+   behind the crowd. In between, the page is lavender with white ribbons sweeping across it
+   (assets/flow.webp). The footer sits on white, as in the sketch. */
+.ph { isolation: isolate; background: #E9EDFC; }
+.ph-flow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("./assets/flow.webp") center top / 100% 100% no-repeat; }
+html:has(.ph) { background: #FBFBFF; }
+
+/* hero bands */
+.mh-hero { --mh-rule: #070E3A; }
+.mh-band--top { background: linear-gradient(180deg, transparent 30%, rgb(4 10 48 / 0.45)), linear-gradient(100deg, #3F4A80 0%, #22328A 42%, #0B1550 100%); }
+.mh-band--bot { background: #040A30; }
+
+/* hero → work: night blue with a royal swell toward the dome that opens onto the page */
+.mh-fade::after { background: radial-gradient(ellipse 80% 62% at 51.6% 84%, #8EA2F2 0%, #3550D0 40%, #14238A 66%, #040A30 100%), #040A30; }
+
+/* Connect: the page darkens again from above the label down to the crowd */
+#ph-connect::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: -420px; bottom: 120px;
+  left: calc(50% - 50vw / var(--ph-z, 1)); width: calc(100vw / var(--ph-z, 1));
+  background: radial-gradient(circle, rgb(206 214 255 / 0.2) 1.2px, transparent 1.7px) 0 0 / 10px 10px,
+    linear-gradient(180deg, rgb(233 237 252 / 0) 0%, #8597E6 22%, #3B55C8 40%, #1A2C96 58%, #08124A 78%, #030826 100%); } /* screentone over the night, like the hero transition */
+@media (min-width: 1408px) { #ph-connect::before { left: calc(50% - 50vw); width: 100vw; } }
+@media (max-width: 767px) { #ph-connect::before { left: -16px; width: calc(100% + 32px); bottom: 0; } }
+.ph-cc__fade::after { content: none; } /* the slate dome is replaced by the night gradient above */
+.ph-cc__glow { opacity: 1; background: radial-gradient(ellipse 62% 26% at 50% 80%, rgb(176 188 244 / 0.7), transparent 72%), radial-gradient(ellipse 30% 34% at 50% 88%, rgb(232 238 255 / 0.8), transparent 70%); }
+html:root .ph-cc__lede { color: #E9EDFC; }
+
+/* footer on white with an ink rule */
+.ph-cc__foot.ph-cd__foot, .ph--manhua .ph-cc__foot.ph-cd__foot { background: #FBFBFF; border-top: 2px solid #15132B; }

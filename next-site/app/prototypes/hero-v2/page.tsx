@@ -5,15 +5,19 @@ import Picker from "./Picker";
 import HomeLayout from "./HomeLayout";
 import "./home.css";
 import "./picker.css";
+import AiAudit from "./AiAudit";
+import "./aiaudit.css";
 
 export const metadata = { title: "Prototype · Home v2", robots: { index: false, follow: false } };
 
 export default function Page() {
   return (
     <main id="main">
-      <Picker names={["Manhua pass", "Your layout"]}>
+      <Picker names={["Manhua pass", "Your layout", "AI-look audit", "Minis: old cards"]} initial={1}>{/* "Your layout" is the base view */}
         <div><HomeLayout manhua /></div>
         <div><HomeLayout /></div>
+        <div><HomeLayout /><AiAudit /></div>
+        <div><HomeLayout cardMinis /></div>
       </Picker>
     </main>
   );

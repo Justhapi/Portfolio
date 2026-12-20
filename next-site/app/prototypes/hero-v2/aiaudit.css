@@ -1,0 +1,16 @@
+/* PROTOTYPE — "AI-look audit" overlay (AiAudit.tsx). Harness chrome, not part of the design. */
+.aa { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2147483000; pointer-events: none; font: 600 13px/1.3 -apple-system, BlinkMacSystemFont, sans-serif; }
+.aa__box { position: absolute; border: 2px dashed; border-radius: 6px; box-sizing: border-box; }
+.aa__box--ai { border-color: #E5484D; background: rgb(229 72 77 / 0.08); }
+.aa__box--edge { border-color: #E59E1B; background: rgb(229 158 27 / 0.07); }
+.aa__box--keep { border-color: #2E9E5B; border-style: solid; }
+.aa__note { position: absolute; left: -2px; bottom: 100%; margin-bottom: 4px; display: inline-flex; gap: 6px; align-items: center; max-width: 340px; width: max-content;
+  padding: 5px 9px; border-radius: 6px; color: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); }
+.aa__box--ai .aa__note { background: #C9363B; }
+.aa__box--edge .aa__note { background: #B87908; }
+.aa__box--keep .aa__note { background: #24804A; }
+.aa__note i { font-style: normal; display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; background: rgb(255 255 255 / 0.25); font-size: 11px; }
+.aa__key { position: fixed; left: 16px; bottom: 24px; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 10px; background: rgb(10 10 10 / 0.82); color: #fff; }
+.aa__k::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+.aa__k--ai::before { background: #E5484D; } .aa__k--edge::before { background: #E59E1B; } .aa__k--keep::before { background: #2E9E5B; }
+.aa__box--low .aa__note { bottom: auto; top: 100%; margin: 4px 0 0; }

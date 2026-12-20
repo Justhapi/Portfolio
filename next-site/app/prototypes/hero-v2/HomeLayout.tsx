@@ -50,9 +50,12 @@ function Divider({ seed }: { seed: number }) {
   );
 }
 
-export default function HomeLayout({ sky = false, manhua = false }: { sky?: boolean; manhua?: boolean }) {
+export default function HomeLayout({ sky = false, manhua = false, cardMinis = false }: { sky?: boolean; manhua?: boolean; cardMinis?: boolean }) {
   return (
-    <div className={`ph${sky ? " ph--sky" : ""}${manhua ? " ph--manhua" : ""}`}>
+    <div className={`ph${sky ? " ph--sky" : ""}${manhua ? " ph--manhua" : ""}${cardMinis ? " ph--card-minis" : ""}`}>
+      {/* the page's backdrop from Kathleen's sketch (Dec 20): lavender with sweeping white ribbons,
+          screentone and faint glass hexagons, stretched over the whole page behind every section */}
+      <div className="ph-flow" aria-hidden="true" />
       <ScaleFit />
       <TopNav />
       <SectionReveal />

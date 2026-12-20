@@ -4,9 +4,10 @@
    covers the desktop taskbar. */
 import { Children, useEffect, useLayoutEffect, useRef, useState } from "react";
 
-export default function Picker({ names, children }: { names: string[]; children: React.ReactNode }) {
+/** initial: the variant shown when the URL has no ?v (0-based) */
+export default function Picker({ names, children, initial = 0 }: { names: string[]; children: React.ReactNode; initial?: number }) {
   const kids = Children.toArray(children);
-  const [cur, setCur] = useState(0);
+  const [cur, setCur] = useState(initial);
   const [run, setRun] = useState(0);
   const [ready, setReady] = useState(false);
   const items = useRef<(HTMLButtonElement | null)[]>([]);

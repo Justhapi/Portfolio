@@ -20,7 +20,11 @@ export default function ScaleFit() {
       const pl = Math.min(64, Math.max(0, (w - 1280) / 2));
       const MIN = 0.7;
       let sz = 1, mz: number;
-      if (w >= 1408) {
+      if (w < 1280) {
+        // narrower windows: the side panel moves above the browser as a row (home.css), so the
+        // browser gets the full width and its text stays near full size instead of shrinking past ~80%
+        mz = Math.min(1, (w - 2 * 32) / MAIN);
+      } else if (w >= 1408) {
         // wide: the section spreads to min(100vw − 2·clamp(64, 7vw, 200), 1760); the side keeps at least 420
         const pw = Math.min(w - 2 * Math.min(200, Math.max(64, 0.07 * w)), 1760);
         sz = Math.min(1, h / 916);

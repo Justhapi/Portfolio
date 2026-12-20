@@ -35,8 +35,12 @@ function Piece({ i, dx = 0, slide = false }: { i: number; dx?: number; slide?: b
   if (slide) {
     // its own pace across the field (far slowest, sparks quickest, every piece different); both
     // copies share it so the pair stays one field-width apart and loops without a seam
-    const sd = far ? lerp(110, 180, rnd(i, 8)) : dot || speck ? lerp(38, 80, rnd(i, 8)) : lerp(60, 115, rnd(i, 8));
-    Object.assign(style, { "--sd": `${sd.toFixed(1)}s`, "--sdl": `${(-rnd(i, 9) * sd).toFixed(1)}s` });
+    // all slower than the slowest person behind her (~13.6px/s: 1500px in 110s): sparks
+    // ~7.6–11px/s, hexagons ~6–9px/s, far hexagons ~4.5–6.5px/s, each at its own pace
+    const sd = far ? lerp(220, 320, rnd(i, 8)) : dot || speck ? lerp(130, 190, rnd(i, 8)) : lerp(160, 240, rnd(i, 8));
+    // their bob slows to match the drift
+    const fd = parseFloat(style["--fd" as keyof typeof style] as string) * 1.4;
+    Object.assign(style, { "--fd": `${fd.toFixed(1)}s`, "--sd": `${sd.toFixed(1)}s`, "--sdl": `${(-rnd(i, 9) * sd).toFixed(1)}s` });
   }
   return (
     <span className={`hf__i hf__i--${kind}${slide ? " hf__i--slide" : ""}`} style={style} data-px={px} data-px-host=".hf">

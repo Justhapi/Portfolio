@@ -44,12 +44,25 @@ const BACK_DUR = [52, 96, 70, 110, 44, 84, 62, 100, 76, 58];
 // extra spots for notes added in this visit
 const EXTRA: Spot[] = [{ x: 1200, h: 226, w: 92, tone: 2, tilt: 1, dur: 44 }, { x: -6, h: 220, w: 92, tone: 1, tilt: -1, dur: 54 }, { x: 262, h: 212, w: 90, tone: 3, tilt: 2, dur: 36 }];
 
-/** a simple standing figure: head + shoulders/body, drawn in a 100 × 300 box and stretched to the spot */
-function Figure() {
+/** a person drawn like the rest of the page: ink outline, screentone fill, and one of a few
+    hair/hat shapes so the crowd reads as people rather than placeholder pills (100 × 300 box) */
+const HEADS = [
+  // short hair with a fringe
+  "M50 6 C69 6 77 21 76 39 C75 55 64 66 50 66 C36 66 25 55 24 39 C23 21 31 6 50 6 Z",
+  // bun
+  "M50 10 C68 10 76 24 75 40 C74 56 64 66 50 66 C36 66 26 56 25 40 C24 24 32 10 50 10 Z M50 -4 C57 -4 61 1 61 7 C61 12 56 14 50 14 C44 14 39 12 39 7 C39 1 43 -4 50 -4 Z",
+  // ponytail
+  "M50 8 C68 8 76 22 75 39 C74 55 64 66 50 66 C36 66 26 55 25 39 C24 22 32 8 50 8 Z M71 22 C86 28 92 50 84 76 C82 60 78 46 68 38 Z",
+  // cap
+  "M50 12 C67 12 75 25 74 41 C73 56 63 66 50 66 C37 66 27 56 26 41 C26 34 27 28 30 24 C22 26 16 27 14 25 C22 16 36 9 50 9 C64 9 75 15 79 26 C70 22 60 20 50 20 Z",
+];
+const BODY = "M40 63 L41 78 Q18 82 10 104 L4 300 H96 L90 104 Q82 82 59 78 L60 63 Z";
+function Figure({ v = 0 }: { v?: number }) {
   return (
-    <svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-      <ellipse cx="50" cy="36" rx="25" ry="29" />
-      <path d="M50 70 C20 70 6 92 4 130 L0 300 L100 300 L96 130 C94 92 80 70 50 70Z" />
+    <svg viewBox="0 -6 100 306" preserveAspectRatio="none" aria-hidden="true">
+      <path className="ph-cc__body" d={BODY} />
+      <path className="ph-cc__body" d={HEADS[v % HEADS.length]} />
+      <path className="ph-cc__ink" d="M41 79 Q50 90 59 79 M22 126 L19 236 M78 126 L81 236" />
     </svg>
   );
 }
@@ -109,8 +122,8 @@ export default function ConnectCrowd() {
           <svg className="ph-cc__defs" aria-hidden="true" focusable="false">
             <defs>
               {["#26305E", "#33407A", "#3E4D8E", "#2C3870"].map((c, i) => (
-                <pattern key={i} id={`cc-t${i}`} width="7" height="7" patternUnits="userSpaceOnUse">
-                  <rect width="7" height="7" fill={c} /><circle cx="3.5" cy="3.5" r="1" fill="#C9CEFF" opacity="0.28" />
+                <pattern key={i} id={`cc-t${i}`} width="6" height="6" patternUnits="userSpaceOnUse">
+                  <rect width="6" height="6" fill={c} /><circle cx="3" cy="3" r="1.15" fill="#C9CEFF" opacity="0.4" />
                 </pattern>
               ))}
             </defs>
@@ -124,7 +137,7 @@ export default function ConnectCrowd() {
           <div className="ph-cc__back ph-cc__lane" aria-hidden="true">
             {BACK.map((s, i) => (
               <span key={i} className="ph-cc__fig" data-depth={i % 3 === 1 ? 3 : 2} style={{ width: s.w, height: s.h, "--x": `${s.x}px`, "--dur": `${BACK_DUR[i % BACK_DUR.length]}s`, "--delay": `${-(i / BACK.length) * BACK_DUR[i % BACK_DUR.length]}s`, ...gait(i + 5) } as React.CSSProperties}>
-                <span className="ph-cc__gait"><Figure /></span>
+                <span className="ph-cc__gait"><Figure v={i * 3 + 1} /></span>
               </span>
             ))}
           </div>
@@ -145,7 +158,7 @@ export default function ConnectCrowd() {
                     "--delay": `${-(n.id.startsWith("local") ? 0.3 : ((i * 0.37) % 1)) * (s.dur ?? 45)}s` } as React.CSSProperties}>
                   <button type="button" aria-haspopup="dialog" aria-expanded={open === n.id} aria-label={`Note from ${n.name}`}
                     onClick={(e) => { opener.current = e.currentTarget; setWriting(false); placeAbove(e.currentTarget); setOpen(open === n.id ? null : n.id); }}>
-                    <span className="ph-cc__gait"><Figure /></span>
+                    <span className="ph-cc__gait"><Figure v={i} /></span>
                   </button>
                 </li>
               );
