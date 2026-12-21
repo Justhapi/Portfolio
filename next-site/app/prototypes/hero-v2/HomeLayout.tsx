@@ -6,6 +6,7 @@ import { BrushStroke, Cloud, Sparkle } from "./Brush";
 import ScaleFit from "./ScaleFit";
 import ProjectStack from "./ProjectStack";
 import WorkTabs from "./WorkTabs";
+import PageFlow from "./PageFlow";
 import HeroStage from "./HeroStage";
 import SectionReveal from "./SectionReveal";
 import Parallax from "./Parallax";
@@ -50,12 +51,10 @@ function Divider({ seed }: { seed: number }) {
   );
 }
 
-export default function HomeLayout({ sky = false, manhua = false, cardMinis = false }: { sky?: boolean; manhua?: boolean; cardMinis?: boolean }) {
+export default function HomeLayout({ sky = false, manhua = false, cardMinis = false, fix = false, tools }: { sky?: boolean; manhua?: boolean; cardMinis?: boolean; fix?: boolean; tools?: "palette" | "tabs" | "strip" }) {
   return (
-    <div className={`ph${sky ? " ph--sky" : ""}${manhua ? " ph--manhua" : ""}${cardMinis ? " ph--card-minis" : ""}`}>
-      {/* the page's backdrop from Kathleen's sketch (Dec 20): lavender with sweeping white ribbons,
-          screentone and faint glass hexagons, stretched over the whole page behind every section */}
-      <div className="ph-flow" aria-hidden="true" />
+    <div className={`ph${sky ? " ph--sky" : ""}${manhua ? " ph--manhua" : ""}${cardMinis ? " ph--card-minis" : ""}${fix ? " ph--fix" : ""}${tools ? ` ph--tools-side ph--tools-${tools}` : ""}`}>
+      <PageFlow />
       <ScaleFit />
       <TopNav />
       <SectionReveal />
@@ -83,7 +82,20 @@ export default function HomeLayout({ sky = false, manhua = false, cardMinis = fa
         <div className="ph-projects__side">
           <div className="ph-projects__sticky">
             <Label box={{ x: 0, y: 37, w: 265, h: 100 }}>My Work!</Label>
-            <div className="ph-abs ph-blue ph-art-ph ph-process-wrap" style={pos({ x: 93, y: 170, w: 209, h: 560 })} data-px="0.09"><ProcessDoodle /></div>
+            <div className="ph-abs ph-blue ph-art-ph ph-process-wrap" style={pos({ x: 93, y: 170, w: 209, h: 560 })} data-px="0.09"><ProcessDoodle />
+              {/* toolkit prototype (/prototypes/hero-v2/toolkit): a vertical toolbox on the panel's right, from 768px up */}
+              {tools && (
+                <div className="ph-tk" aria-label="Tools I use">
+                  <span className="ph-tk__label" aria-hidden="true">toolkit</span>
+                  <ul className="ph-tools__list">
+                    {TOOLS.map((t) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <li key={t.name} tabIndex={0}><img src={t.src} alt={t.name} width={40} height={40} /><span className="ph-tools__tip" aria-hidden="true">{t.name}</span></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
             <div className="ph-abs ph-salmon ph-tools" style={pos({ x: 36, y: 756, w: 323, h: 104 })} data-px="0.05">
               {/* the platforms she works in (Figma 2961:20887) */}
               <ul className="ph-tools__list" aria-label="Tools I use">

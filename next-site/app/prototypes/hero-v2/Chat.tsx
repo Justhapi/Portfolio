@@ -31,8 +31,7 @@ const OPTIONS = [
 // straight away (no typing dots, like a quick sticker), then each later message
 // gets a longer pause and a longer typing stretch.
 const REPLY = "Interesting! I am curious about";
-const TYPE_MS = 42; // per character: the viewer types their reply out
-const TIMELINE = [1150, 1850, 2250, 2250, 3200, 4300, 5200, 6200, 6200 + 260 + REPLY.length * TYPE_MS + 220]; // options wait until the reply has finished typing // starts after both windows have popped in
+const TIMELINE = [1000, 1800, 2650, 2650, 3700, 4900, 6000, 7100, 7100 + 800]; // each bubble gets more room to land before the next (Dec 20); options follow the reply // starts after both windows have popped in
 
 
 function go(id: string) {
@@ -43,24 +42,12 @@ function go(id: string) {
   else el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
-/** the viewer's reply types itself out, then a caret keeps blinking after it, as if they're still
-    deciding what to say. The full line is laid out invisibly underneath, so the bubble never resizes. */
+/** the viewer's reply arrives whole like Kathleen's messages; only a caret keeps blinking after
+    it, as if they're still deciding what to say */
 function Typed({ text }: { text: string }) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(text.length); return; }
-    let i = 0;
-    const start = window.setTimeout(function tick() {
-      i += 1; setN(i);
-      if (i < text.length) t = window.setTimeout(tick, TYPE_MS);
-    }, 260); // a beat after the bubble lands
-    let t = start;
-    return () => clearTimeout(t);
-  }, [text]);
   return (
     <p className="ph-typed" aria-label={text}>
-      <span className="ph-typed__ghost" aria-hidden="true">{text}<span className="ph-typed__caret" /></span>
-      <span className="ph-typed__live" aria-hidden="true">{text.slice(0, n)}<span className="ph-typed__caret" data-typing={n < text.length || undefined} /></span>
+      <span className="ph-typed__live" aria-hidden="true">{text}<span className="ph-typed__caret" /></span>
     </p>
   );
 }
@@ -110,12 +97,16 @@ export default function Chat({ delay = 0 }: { delay?: number }) {
     };
     const kids = [...box.children].filter((k) => k instanceof HTMLDivElement) as HTMLElement[];
     const now = new Map(kids.map((k) => [k as Element, local(k)]));
+    // when a typing bubble widens into its message, the bubbles above ride up with its height as it
+    // grows (plain layout), so they get no extra glide of their own (that doubled up into a jolt)
+    const morphing = kids.some((k) => !prev.current.has(k) && k.dataset.k === "msg" && lastDots.current?.side === k.dataset.side);
     kids.forEach((k) => {
       const bubble = k.firstElementChild as HTMLElement | null;
       if (!bubble) return;
       const r = now.get(k)!;
       const before = prev.current.get(k);
       if (before) {
+        if (morphing) return;
         const dy = before.top - r.top;
         if (Math.abs(dy) > 0.5 && Math.abs(dy) < 400) k.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], ease(SETTLE));
         return;
@@ -123,18 +114,23 @@ export default function Chat({ delay = 0 }: { delay?: number }) {
       const side = k.dataset.side!;
       const b = local(bubble);
       const from = lastDots.current?.side === side && k.dataset.k === "msg" ? lastDots.current.rect : null;
-      let start: string;
       if (from) {
-        // grow out of the typing bubble it replaces, anchored at the tail side
-        const sx = from.width / b.width, sy = from.height / b.height;
-        const dx = side === "me" ? from.left - b.left : from.right - b.right;
-        start = `translate(${dx}px, ${from.bottom - b.bottom}px) scale(${sx}, ${sy})`;
-      } else start = "translateY(8px) scale(0.94)";
-      bubble.animate([{ transform: start }, { transform: "none" }], ease(GENTLE));
-      bubble.animate([{ opacity: from ? 1 : 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
-      [...bubble.children].forEach((c) => {
-        if (!c.classList.contains("ph-msg__tail")) (c as HTMLElement).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: from ? 110 : 60, easing: "ease-out", fill: "backwards" });
-      });
+        // the typing bubble simply widens (and grows) into the message, from the tail side, with
+        // nothing scaled, so its outline and corners stay crisp; the words fade in as it settles
+        bubble.animate([{ width: `${from.width}px`, height: `${from.height}px` }, { width: `${b.width}px`, height: `${b.height}px` }],
+          { duration: 440, easing: "cubic-bezier(0.25, 1, 0.5, 1)" });
+        [...bubble.children].forEach((c) => {
+          // the words (and the viewer's caret) fade in only once the bubble has finished widening,
+          // so nothing shows while the line is still re-wrapping under it
+          if (!c.classList.contains("ph-msg__tail")) (c as HTMLElement).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 450, easing: "ease-out", fill: "backwards" });
+        });
+      } else {
+        bubble.animate([{ transform: "translateY(8px) scale(0.94)" }, { transform: "none" }], ease(GENTLE));
+        bubble.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+        [...bubble.children].forEach((c) => {
+          if (!c.classList.contains("ph-msg__tail")) (c as HTMLElement).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 60, easing: "ease-out", fill: "backwards" });
+        });
+      }
     });
     const dots = kids.find((k) => k.dataset.k === "dots");
     if (dots) lastDots.current = { side: dots.dataset.side!, rect: local(dots.firstElementChild as HTMLElement) };

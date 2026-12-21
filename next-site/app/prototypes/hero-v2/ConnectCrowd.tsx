@@ -71,7 +71,6 @@ export default function ConnectCrowd() {
   const [notes, setNotes] = useState<Note[]>(SAMPLE);
   const [open, setOpen] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
-  const [on, setOn] = useState(false); // walking only while the scene is on screen
   const [popX, setPopX] = useState(0);
   const scene = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -82,7 +81,9 @@ export default function ConnectCrowd() {
   // the crowd (and she) only walk while the scene is on screen
   useEffect(() => {
     const el = strip.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0 });
+    // toggled straight on the scene (a React re-render of the whole crowd mid-scroll hitched)
+    const sc = scene.current;
+    const io = new IntersectionObserver(([e]) => sc?.toggleAttribute("data-on", e.isIntersecting), { threshold: 0 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -116,9 +117,11 @@ export default function ConnectCrowd() {
 
   return (
     <div className="ph-cc">
+      {/* the night sky over Connect: glass hexagons and particles above the crowd (sketch, Dec 20) */}
+      <div className="ph-cc__sky" aria-hidden="true"><HexFloat sparse={3} offset={1} /></div>
       <p className="ph-cc__lede">Everyone here is someone who stopped by. Click a person to read what they left.</p>
       <div className="ph-cc__strip" ref={strip} data-lenis-prevent>
-        <div className="ph-cc__scene" ref={scene} data-on={on || undefined}>
+        <div className="ph-cc__scene" ref={scene}>
           <svg className="ph-cc__defs" aria-hidden="true" focusable="false">
             <defs>
               {["#26305E", "#33407A", "#3E4D8E", "#2C3870"].map((c, i) => (
@@ -131,7 +134,7 @@ export default function ConnectCrowd() {
           {/* the hero → work fade in reverse: the page darkens into slate under the crowd, through
               screentone and her glass hexagons (sketch, Dec 18) */}
           <div className="ph-cc__fade" aria-hidden="true">
-            <div className="ph-cc__hex"><HexFloat drift /></div>
+            <div className="ph-cc__hex"><HexFloat drift sparse={2} /></div>
           </div>
           <div className="ph-cc__glow" aria-hidden="true" />
           <div className="ph-cc__back ph-cc__lane" aria-hidden="true">

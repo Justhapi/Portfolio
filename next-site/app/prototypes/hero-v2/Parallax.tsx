@@ -11,7 +11,10 @@ const TONES: [string, number][] = [["--px-tone-a", 0.1], ["--px-tone-b", 0.18]];
 export default function Parallax() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 767px)").matches) return;
-    const els = [...document.querySelectorAll<HTMLElement | SVGElement>("[data-px]")];
+    // the pinned side column (Work, 1280px up) holds still: its label, panel and toolkit keep
+    // fixed gaps, so the panel stays centred between them instead of drifting off-middle
+    const els = [...document.querySelectorAll<HTMLElement | SVGElement>("[data-px]")]
+      .filter((el) => !(innerWidth >= 1280 && el.closest(".ph-projects__sticky")));
     const fades = [...document.querySelectorAll<HTMLElement>(".mh-fade, .ph-cc__fade")]; // hero → work fade, Connect fade-in
     const cap = (v: number, s = 0) => { const m = Math.max(90, 900 * Math.abs(s)); return Math.max(-m, Math.min(m, v)); };
     // hosts resolved once (each hexagon/dot shares its svg; data-px-host measures another element)
@@ -21,6 +24,45 @@ export default function Parallax() {
       return { el, host, s: Number(el.getAttribute("data-px")), last: NaN };
     });
     const hosts = [...new Set(items.map((i) => i.host))];
+    // Where the browser supports scroll-driven animations, the same drift runs as a CSS animation
+    // on a view timeline of each host, so it moves in the same frame as the scroll instead of one
+    // frame behind it (a fast fling into the bottom of the page made the JS-driven layers jitter).
+    // Each drift is linear from −A (host entering below) to +A (host leaving above), with A the old
+    // speed × half the travel, capped as before. JS only sets the amplitudes, once and on resize.
+    if (CSS.supports("animation-timeline: view()")) {
+      hosts.forEach((h, i) => (h as HTMLElement).style.setProperty("view-timeline-name", `--pxh${i}`));
+      const size = () => {
+        const vh = innerHeight;
+        const hs = new Map(hosts.map((h) => [h, h.getBoundingClientRect().height]));
+        for (const it of items) {
+          const travel = (vh + hs.get(it.host)!) / 2;
+          it.el.style.setProperty("--pxa", `${cap(-travel * it.s, it.s).toFixed(1)}px`);
+        }
+        fades.forEach((f) => {
+          const travel = (vh + f.getBoundingClientRect().height) / 2;
+          f.style.setProperty("--pta", `${cap(-travel * TONES[0][1]).toFixed(0)}px`);
+          f.style.setProperty("--ptb", `${cap(-travel * TONES[1][1]).toFixed(0)}px`);
+        });
+      };
+      size();
+      for (const it of items) {
+        const st = it.el.style;
+        st.animation = "px-drift linear both";
+        st.setProperty("animation-timeline", `--pxh${hosts.indexOf(it.host)}`);
+        st.setProperty("animation-range", "cover 0% cover 100%");
+      }
+      // the fades' screentone pseudo-elements animate in home.css on the fade's view timeline (--pxf),
+      // reading the amplitude --pta set above
+      let t = 0;
+      const re = () => { clearTimeout(t); t = window.setTimeout(size, 150); };
+      addEventListener("resize", re);
+      return () => {
+        removeEventListener("resize", re); clearTimeout(t);
+        for (const it of items) { it.el.style.animation = ""; it.el.style.removeProperty("--pxa"); }
+        hosts.forEach((h) => (h as HTMLElement).style.removeProperty("view-timeline-name"));
+        fades.forEach((f) => { f.style.removeProperty("--pta"); f.style.removeProperty("--ptb"); });
+      };
+    }
     let raf = 0;
     const run = () => {
       raf = 0;
