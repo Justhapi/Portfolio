@@ -7,6 +7,7 @@ import ScaleFit from "./ScaleFit";
 import ProjectStack from "./ProjectStack";
 import WorkTabs from "./WorkTabs";
 import PageFlow from "./PageFlow";
+import FigmaBackdrop from "./FigmaBackdrop";
 import HeroStage from "./HeroStage";
 import SectionReveal from "./SectionReveal";
 import Parallax from "./Parallax";
@@ -51,10 +52,10 @@ function Divider({ seed }: { seed: number }) {
   );
 }
 
-export default function HomeLayout({ sky = false, manhua = false, cardMinis = false, fix = false, tools }: { sky?: boolean; manhua?: boolean; cardMinis?: boolean; fix?: boolean; tools?: "palette" | "tabs" | "strip" }) {
+export default function HomeLayout({ sky = false, manhua = false, cardMinis = false, fix = false, tools, figmaBg = false }: { sky?: boolean; manhua?: boolean; cardMinis?: boolean; fix?: boolean; tools?: "palette" | "tabs" | "strip"; figmaBg?: boolean }) {
   return (
-    <div className={`ph${sky ? " ph--sky" : ""}${manhua ? " ph--manhua" : ""}${cardMinis ? " ph--card-minis" : ""}${fix ? " ph--fix" : ""}${tools ? ` ph--tools-side ph--tools-${tools}` : ""}`}>
-      <PageFlow />
+    <div className={`ph${sky ? " ph--sky" : ""}${manhua ? " ph--manhua" : ""}${cardMinis ? " ph--card-minis" : ""}${fix ? " ph--fix" : ""}${tools ? ` ph--tools-side ph--tools-${tools}` : ""}${figmaBg ? " ph--figbg" : ""}`}>
+      {figmaBg ? <FigmaBackdrop /> : <PageFlow />}
       <ScaleFit />
       <TopNav />
       <SectionReveal />

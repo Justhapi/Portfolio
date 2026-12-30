@@ -22,7 +22,7 @@ export default function ScaleFit() {
         sz = Math.min(k, (h - 390) / (document.querySelector(".ph--tools-side") ? 560 : 720)); // the toolkit prototype moves the toolbox beside the panel, freeing its 138px row // short windows: the side panel's full stack still fits (458 — label, gaps, toolkit — + the process panel's 262 scale with sz; its 380 of full-size bubbles do not)
         mz = k;
       } else {
-        mz = Math.min(1, CW / MAIN);
+        mz = w < 768 ? (w - 32) / MAIN : Math.min(1, CW / MAIN); // phones: the Work browser shrinks to the page width
       }
       // About / Connect frames: title at frame x 100, content to x 1280
       document.documentElement.style.setProperty("--ph-z", String(Math.min(1, CW / 1180)));

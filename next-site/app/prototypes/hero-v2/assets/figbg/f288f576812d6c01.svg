@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="3033" height="985" viewBox="0 0 3033 985" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 34316" clip-path="url(#clip0_0_122)">
+<g id="Rectangle 147" filter="url(#filter0_f_0_122)">
+<path d="M328 493L1441 289L2575 493V1125H328V493Z" fill="url(#paint0_radial_0_122)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_122" x="-172" y="-211" width="3247" height="1836" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="250" result="effect1_foregroundBlur_0_122"/>
+</filter>
+<radialGradient id="paint0_radial_0_122" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1451.5 707) rotate(89.9429) scale(502 1349.28)">
+<stop stop-color="#AEBDFF"/>
+<stop offset="1" stop-color="#6C59C1"/>
+</radialGradient>
+<clipPath id="clip0_0_122">
+<rect width="3033" height="985" fill="white"/>
+</clipPath>
+</defs>
+</svg>

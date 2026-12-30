@@ -4,7 +4,7 @@
 
 *Feenix Group · 2026–27 · UX Lead, Frontend*
 
-A beginner-friendly server hosting platform built from an audit of two competitors
+A general user server hosting platform built with features requested by Feenix and refined through an audit of two competitors
 
 > **NDA:** This case study covers sponsor work protected by a non-disclosure agreement, specifically **sponsor-internal requirements, unreleased platform features, and team artifacts are excluded or generalized.**
 
@@ -14,9 +14,13 @@ The sponsor’s Phase 1 goal is **a working platform where users can securely re
 
 Phase 1 MVP · 2026–27 · in progress
 
+## Problem Statement
+
+Despite Minecraft itself being simple to operate, hosting and managing a server requires considerably more effort that can often overwhelm a beginner.
+
 ## Overview
 
-Feenix Group is an international gaming, esports, and youth-culture agency known for its Roblox projects. To branch out to Minecraft, Feenix partnered with Purdue’s Data Mine Corporate Partners to build the foundations of a scalable server hosting platform, with free and premium hosting, over two phases across the academic year.
+Feenix Group is an international gaming, esports, and youth-culture agency known for its Roblox projects. To take a unique step towards Minecraft, Feenix partnered with Purdue’s Data Mine Corporate Partners to build the foundations of a scalable server hosting platform, with free and premium hosting, over two phases across the academic year.
 
 *[Image: Feenix Group logo]*
 
@@ -26,9 +30,11 @@ Phase 1 · Minimum Viable Product (MVP) Features
 
 - Server Creation
 
-- Server Management
+- Server Maintenance
 
 - Server Backup
+
+All within an accessible dashboard.
 
 → Phase 2 · Feature Enhancements
 
@@ -38,7 +44,7 @@ Phase 1 · Minimum Viable Product (MVP) Features
 
 - Monetary Profit (Premium & Subscriptions)
 
-- Discord / Community Integration
+- Further Discord / Community Integration
 
 *[Image: Project brief board with the platform description and user assumptions on sticky notes.]*
 

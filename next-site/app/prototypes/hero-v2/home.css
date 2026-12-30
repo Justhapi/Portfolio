@@ -461,7 +461,7 @@ a.ph-salmon:hover { transform: translateY(-2px); }
 .ph-proj__outcome { --hs: 1.18; --hx: -17.5px; --hy: 8.8px; }
 .ph-proj__sticker { --hs: 1.3; --hx: -9.2px; --hy: 0px; }
 .ph-proj__process { --hs: 1.35; --hx: -30.6px; --hy: -21px; }
-@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { /* any width (Dec 29): the cluster keeps its layout below 768px */
   .ph-proj[data-open] .ph-proj__pops > :not(.ph-proj__deco) {
     transform: translate(calc(var(--sx, 0px) + var(--px, 0px)), calc(var(--sy, 0px) + var(--py, 0px))) perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition: scale 240ms cubic-bezier(0.25, 1, 0.5, 1), transform 240ms cubic-bezier(0.25, 1, 0.5, 1), z-index 0s 240ms; }
@@ -692,24 +692,24 @@ a.ph-salmon:hover { transform: translateY(-2px); }
   .ph-projects__sticky { position: static; height: auto; min-height: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .ph-projects__sticky > .ph-abs { margin-left: 0; }
   .ph-projects__sticky > .ph-process-wrap { flex: none; min-height: 0; }
-  .ph-projects__main { width: 100%; gap: 16px; }
-  .ph-stack { gap: 40px; padding: 8px 0 0; margin-left: 0; }
-  .ph-proj { height: auto; display: flex; flex-direction: column; gap: 14px; }
-  .ph-bwin { position: relative; left: auto; top: auto; width: 100%; height: auto; }
-  .ph-proj__collab { position: relative; left: auto; top: auto; width: auto; order: 0; margin-bottom: 14px; }
-  .ph-proj__blurb { order: 1; }
-  .ph-proj__blurb .ph-bwin__panel { padding: 14px 16px; }
-  .ph-proj__card { position: relative; left: auto; top: auto; order: 2; width: 200px; height: 223px; } /* keeps the note's 129:144 shape */
-  .ph-proj__blurb .ph-bwin__bar { white-space: normal; }
-  .ph-proj__outcome { position: relative; left: auto; top: auto; order: 3; width: 100%; height: auto; }
-  .ph-proj__process { position: relative; left: auto; top: auto; order: 4; width: auto; height: auto; aspect-ratio: 236 / 162; margin: 12px 8px 0; }
-  .ph-proj__sticker { position: relative; left: auto; top: auto; order: 5; margin: 4px 0 0 8px; }
-  .ph-proj__deco { display: none; }
-  .ph-proj__pops > * { transform: scale(0.86); transition: opacity 140ms ease-in, transform 180ms ease-in; }
-  .ph-proj[data-open] .ph-proj__pops > * { animation-name: ph-pop-in; animation-duration: 532ms; }
-  .ph-proj__folder.folder-art { position: relative; left: auto; top: auto; width: 100%; height: 230px; }
-  .ph-proj__name { position: relative; left: auto; top: auto; width: auto; margin-top: -6px; }
-  .ph-proj__pops { position: static; display: flex; flex-direction: column; gap: 14px; }
+  .ph-list-mode .ph-projects__main { width: 100%; gap: 16px; }
+  .ph-list-mode .ph-stack { gap: 40px; padding: 8px 0 0; margin-left: 0; }
+  .ph-list-mode .ph-proj { height: auto; display: flex; flex-direction: column; gap: 14px; }
+  .ph-list-mode .ph-bwin { position: relative; left: auto; top: auto; width: 100%; height: auto; }
+  .ph-list-mode .ph-proj__collab { position: relative; left: auto; top: auto; width: auto; order: 0; margin-bottom: 14px; }
+  .ph-list-mode .ph-proj__blurb { order: 1; }
+  .ph-list-mode .ph-proj__blurb .ph-bwin__panel { padding: 14px 16px; }
+  .ph-list-mode .ph-proj__card { position: relative; left: auto; top: auto; order: 2; width: 200px; height: 223px; } /* keeps the note's 129:144 shape */
+  .ph-list-mode .ph-proj__blurb .ph-bwin__bar { white-space: normal; }
+  .ph-list-mode .ph-proj__outcome { position: relative; left: auto; top: auto; order: 3; width: 100%; height: auto; }
+  .ph-list-mode .ph-proj__process { position: relative; left: auto; top: auto; order: 4; width: auto; height: auto; aspect-ratio: 236 / 162; margin: 12px 8px 0; }
+  .ph-list-mode .ph-proj__sticker { position: relative; left: auto; top: auto; order: 5; margin: 4px 0 0 8px; }
+  .ph-list-mode .ph-proj__deco { display: none; }
+  .ph-list-mode .ph-proj__pops > * { transform: scale(0.86); transition: opacity 140ms ease-in, transform 180ms ease-in; }
+  .ph-list-mode .ph-proj[data-open] .ph-proj__pops > * { animation-name: ph-pop-in; animation-duration: 532ms; }
+  .ph-list-mode .ph-proj__folder.folder-art { position: relative; left: auto; top: auto; width: 100%; height: 230px; }
+  .ph-list-mode .ph-proj__name { position: relative; left: auto; top: auto; width: auto; margin-top: -6px; }
+  .ph-list-mode .ph-proj__pops { position: static; display: flex; flex-direction: column; gap: 14px; }
   
   
   
@@ -1059,9 +1059,9 @@ html:root body:has(.ph) [data-drop] .hover-bag.in .hover-bag__layer[data-layer="
 .ph-proj__blurb .ph-bwin__foot { height: 22px; background: transparent; border: 0; }
 .ph-proj__deco--spark { left: 800px; top: 128px; }
 @media (max-width: 767px) {
-  .ph-proj__blurb { left: auto; top: auto; width: auto; height: auto; }
-  .ph-proj__blurb .ph-bwin__panel { padding: 16px 18px; }
-  .ph-bwin__title { padding-right: 0; text-align: left; }
+  .ph-list-mode .ph-proj__blurb { left: auto; top: auto; width: auto; height: auto; }
+  .ph-list-mode .ph-proj__blurb .ph-bwin__panel { padding: 16px 18px; }
+  .ph-list-mode .ph-bwin__title { padding-right: 0; text-align: left; }
 }
 
 /* Connect, after the sketch: Kathleen on the left with a speech bubble; the desk becomes
@@ -1196,13 +1196,13 @@ html:root body:has(.ph) [data-drop] .hover-bag.in .hover-bag__layer[data-layer="
 .ph-mp__shots figcaption { margin-top: 6px; font: 500 0.875rem/1.3 var(--ff-read); color: #4A4580; }
 @media (prefers-reduced-motion: reduce) { .ph-mp__card, .ph-wt__tab { transition: none; } .ph-mp__card:hover { transform: none; } .ph-mp__pop { animation: none; } }
 @media (max-width: 767px) {
-  .ph-wt { margin: 0; }
-  .ph-wt__bar { height: 50px; padding: 0 12px; }
-  .ph-wt__tab { height: 38px; padding: 0 14px; font-size: 0.9375rem; }
-  .ph-wt__tab[aria-selected="true"] { height: 42px; }
-  .ph-wt__body { padding: 0 14px; }
-  .ph-wt .ph-stack { padding: 24px 0 160px; }
-  .ph-mp { padding: 24px 0 160px; }
+  .ph-list-mode .ph-wt { margin: 0; }
+  .ph-list-mode .ph-wt__bar { height: 50px; padding: 0 12px; }
+  .ph-list-mode .ph-wt__tab { height: 38px; padding: 0 14px; font-size: 0.9375rem; }
+  .ph-list-mode .ph-wt__tab[aria-selected="true"] { height: 42px; }
+  .ph-list-mode .ph-wt__body { padding: 0 14px; }
+  .ph-list-mode .ph-wt .ph-stack { padding: 24px 0 160px; }
+  .ph-list-mode .ph-mp { padding: 24px 0 160px; }
 }
 
 /* ═══ Connect: leaving a trace (sketch, Dec 18) ═══════════════════════════════════════
@@ -1853,3 +1853,37 @@ html:root .ph-projects__side .ph-think__text { font-size: 14px; }
   html:root .ph .ph-think { translate: calc(179px / var(--z, 1) - 160.5px) calc(-60px / var(--z, 1)); } /* and high enough to clear the toolkit palette */
 }
 @media (min-width: 768px) and (max-width: 1279px) { html:root .ph .ph-think { translate: 18.5px -96px; } } /* side panel unzoomed here, palette relatively taller */
+
+/* ═══ Figma backdrop (Dec 29) — Kathleen's background wireframe, view ?v=6 (FigmaBackdrop.tsx).
+   Each layer group is scaled from the 3032.8-wide artboard to the page width and pinned to its
+   section; the ribbons stretch between Work and Connect. The page's own backdrops it replaces
+   (ribbon flow, hero → work fade, Connect night) are hidden in this view. ═══ */
+.fbg { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; contain: layout paint; }
+.fbg__l { position: absolute; left: 0; top: 0; width: 3032.783px; height: 0; transform-origin: 0 0; }
+.fbg__l--work { transform: translateY(var(--ow, 0px)) scale(var(--k, 0.475)); }
+.fbg__l--about { transform: translateY(var(--oa, 0px)) scale(var(--k, 0.475)); }
+.fbg__l--connect { transform: translateY(var(--oc, 0px)) scale(var(--k, 0.475)); }
+.fbg__l--ribbon { transform: translateY(var(--or, 0px)) scale(var(--k, 0.475), var(--ky, 0.475)); }
+.fbg img { user-select: none; }
+@supports (animation-timeline: scroll()) {
+  .fbg[data-on] .fbg__hex { animation: fbg-drift linear both; animation-timeline: scroll(root); will-change: translate; }
+}
+@keyframes fbg-drift { from { translate: 0 var(--pa, 0px); } to { translate: 0 var(--pb, 0px); } }
+.ph--figbg .mh-fade, .ph--figbg .ph-cc__sky, .ph--figbg .ph-cc__glow { display: none; }
+html:root .ph--figbg #ph-connect::before, html:root .ph--figbg #ph-connect::after { content: none; }
+
+/* ═══ Phones (< 768px), Dec 29: the Work browser keeps its desktop cluster and shrinks to fit
+   the width (--ph-mz from ScaleFit), instead of falling back to a stacked list. The old list
+   rules are parked under .ph-list-mode (unused) so they can come back if wanted. Text inside
+   shrinks with it, below the 14px floor on the narrowest phones. ═══ */
+@media (max-width: 767px) {
+  html:root .ph .ph-projects__main { width: 904px; align-self: center; zoom: var(--ph-mz, 1); }
+}
+
+/* Figma backdrop: sections sit at the artboard's spacing (gaps set by FigmaBackdrop.tsx) */
+html:root .ph--figbg #ph-projects { margin-top: var(--fb-gw, 0px); }
+html:root .ph--figbg #ph-about { margin-top: calc(var(--fb-ga, 0px) + 0px); }
+html:root .ph--figbg #ph-connect { margin-top: var(--fb-gc, 0px); }
+/* each exported SVG stays inside its own box: some carry overflow="visible" with an oversized
+   foreignObject (Figma's angular-gradient strokes), which can paint a dark slab past the shape */
+.fbg div:has(> img) { overflow: clip; }

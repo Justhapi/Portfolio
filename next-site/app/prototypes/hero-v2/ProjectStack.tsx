@@ -168,7 +168,7 @@ function Group({ p, i, open, onEnter, onLeave, setRef }: {
       }
     });
   };
-  const canTilt = () => matchMedia("(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+  const canTilt = () => matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches; // any width: the cluster now keeps its layout on narrow windows too
   const onTiltMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!open || e.pointerType !== "mouse" || !canTilt()) return;
     const r = e.currentTarget.getBoundingClientRect();
