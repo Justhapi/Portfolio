@@ -1,0 +1,16 @@
+/* PROTOTYPE — review markers + layout helpers for /prototypes/case-v2. */
+.cv2-review { display: inline-flex; align-items: baseline; gap: 6px; margin-left: 10px; vertical-align: middle; font-family: inherit; }
+.cv2-review__tag { font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: 0; padding: 4px 7px; border-radius: 4px; background: #f3d9a8; color: #4a3410; white-space: nowrap; }
+.cv2-review__was { font-size: 14px; font-weight: 400; color: #7a6f64; }
+h2 .cv2-review, h3 .cv2-review, h4 .cv2-review { display: flex; margin: 6px 0 0; }
+.cv2-key { font-size: 14px; color: #5c5248; background: #fbf3e2; border: 1px dashed #d8b878; border-radius: 8px; padding: 12px 14px; max-width: 760px; margin: 24px auto 0; }
+.cv2-note { font-size: 14px; color: #7a6f64; margin-top: 8px; }
+.cv2-img { margin: 20px 0; }
+.cv2-row { display: grid; gap: 16px; margin: 20px 0; }
+.cv2-row--2 { grid-template-columns: 1fr 1fr; }
+.cv2-row--3 { grid-template-columns: repeat(3, 1fr); }
+.cv2-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+.cv2-pair > figcaption { grid-column: 1 / -1; font-size: 14px; color: #7a6f64; }
+.cv2-quote { font-size: 20px; line-height: 1.45; border-left: 0; margin: 24px 0; padding: 18px 22px; border-radius: 10px; background: rgba(0,0,0,.04); }
+.cv2-todo { font-size: 14px; padding: 18px; border: 1px dashed #bbb; border-radius: 8px; color: #666; }
+@media (max-width: 720px) { .cv2-row--2, .cv2-row--3, .cv2-pair { grid-template-columns: 1fr; } }

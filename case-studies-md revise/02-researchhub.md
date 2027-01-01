@@ -1,4 +1,6 @@
-<!-- Source: next-site/app/projects/researchhub/page.tsx · converted 2026-12-21 · ~1460 words of page text (images shown as [Image: alt text]) -->
+<!-- Source: next-site/app/projects/researchhub/page.tsx · converted 2026-12-21 · revised 2027-01-01: text cut, visuals noted · restructured 2027-01-01: impact-first, claim headings, decisions (review tags) -->
+
+> **Review key:** anything tagged **[to review]** is a suggested change from Claude: a heading reworded as a takeaway, a section moved or merged, or a new visual note. The original heading is kept after "was". Untagged text is yours, unchanged.
 
 # Expanding Upon a Research Platform Connecting Students with Faculty Research
 
@@ -6,215 +8,148 @@
 
 A redesigned student–faculty research platform for a campus research community
 
-## Outcome
+## Planned to ship fall 2026 for Purdue's students and faculty [to review · was "Outcome"]
 
 **Planned to ship fall 2026**, so the redesign and expansion would go live for the fall semester’s cohort of Purdue students and faculty.
 
 Spring 2026 · Purdue Stack · design + build → fall ship
 
-The 6-week project delivered a redesign and expansion of ResearchHub, a Purdue-specific research collaboration platform, addressing its lack of a design system and improving usability for Purdue students and staff. Some features were requested directly by our client, Professor Reese of the statistics department. Others were built around communication and project maintenance, student-side needs surfaced through my own research.
+*[Image: impact strip: 6-week redesign and expansion · 4 student interviews · 5 dashboard sections (Figma: Impact-first › ResearchHub · Impact)]* **[to review: new stat row]**
 
-## Overview
+> **Visual text (as live):**
+> Numbers: 6 wk redesign and expansion · 4 student interviews · 5 dashboard sections
 
-ResearchHub is an AI-assisted platform that streamlines Purdue students’ ability to discover and contribute to research projects, while helping professors find and onboard the right students. Rather than replacing cold emails and departmental postings, it consolidates them into one system where both parties see the same information. Prior work on the platform focused solely on delivering functionality: logins, postings, applications. It left a working base with no coherent design system and few of the features its users needed.
+A 6-week redesign and expansion of ResearchHub, adding a design system and features requested by our client, Professor Reese, plus student needs from my own research.
 
-### The Problem
-
-Research opportunities at Purdue are plentiful but scattered across department pages, faculty sites, listings, and word-of-mouth, so students have no centralized place to discover projects. Professors have no shared workspace to coordinate project workload, so there is no common view of responsibilities, blocked tasks, or items needing follow-up, and progression stalls.
-
-### My Role
-
-I was the sole UI designer, later also Design Engineer, on a 6-person Purdue Stack team with 5 full-stack developers. I determined all UX and UI decisions and contributed front-end React. I held weekly discussions with my teammates to keep conceptualized features aligned and feasible.
-
-## Researching
-
-### Auditing the Platform and Its Two User Groups
-
-My teammates needed to begin development on schedule, so understanding the platform and its two user groups had to fit one quick sprint.
-
-In a 1.5-week research sprint, I audited both roles end-to-end (student & professor) and ran 4 student interviews.
-
-### The Platform Audit
-
-The core features worked, but the UI was visually basic and obviously AI-generated. I walked each role’s flow end-to-end, logging friction rather than bugs, and the issues clustered into three categories:
-
-*[Image: Platform audit board — walking through student and professor flows end-to-end, logging redundancies, broken trust moments, and opportunity gaps.]*
-
-- **Redundancy & technical issues**Duplicate affordances on one page; some edits not saved.
-
-- **Hinted-at, unfulfilled features**Profiles, listings and communication existed in name only.
-
-- **Design system components needed**Buttons, cards and navigation labels.
-
-### Understanding User Needs
-
-Professor needs were expected from upcoming client meetings, so I interviewed 4 students on their research experience across:
-
-- Discovering projects
-
-- Applying
-
-- Progress meeting logistics
-
-- Research deliverables
-
-- Current state views
-
-Affinity diagramming clustered what they said into three themes:
-
-**Communication**
-
-- Professor–student interaction style
-
-- Meeting frequency & format
-
-- Method of communication
-
-**Maintenance**
-
-- Documentation tools
-
-- Method of organization
-
-- Method of progress tracking
-
-**Project information needs**
-
-- Student background
-
-- Research project topic
-
-- Team structure
-
-- Method of project discovery
-
-- Involvement amount
-
-See the affinity board
-
-*[Image: Cross-interview affinity diagram clustering 4 student interviews into Communication, Maintenance, and Project Information Needs.]*
-
-Main student needs → Communication with professors File organization
-
-When Professor Reese’s schedule prevented an in-depth meeting, I based professor needs on his earlier feature requests and prioritized them by how often students would interact with each.
-
-### The Core Features Professor Reese Requested
-
-- **Individual project workspace**Details, team, progress, timeline and milestones in one place. The interface students return to most.
-
-- **AI review tests**Verify students read assigned documents. Met once per document.
-
-- **Finalizing projects**Close a project and check who wants referral letters. Only triggers at the end.
-
-## Designing
-
-### From Existing Base to Handoff-Ready Prototypes
-
-The design process ran in three stages:
-
-- **Identifying UI patterns from familiar platforms**
-
-- **Refining UI around Purdue identity**
-
-- **Wireframing for development handoff**
-
-### Referencing UI Patterns from Familiar Platforms
-
-Students frequently named the Microsoft suite, Outlook, and Gmail as the tools they already used with professors, so I referenced those same platforms when designing ResearchHub’s UI. Their interaction patterns became the base for the platform’s components, modified to fit ResearchHub’s organization by project rather than by individual.
-
-*[Image: Screenshots of Microsoft Suite, Outlook, and Gmail — the familiar communication platforms students referenced as tools they already used with professors.]*
-
-### Refining UI Around Purdue Identity
-
-I moved on to sketching features and screens to explore possibilities quickly, showing sketches to my teammates to check each page’s development plausibility while gathering outside feedback in parallel.
-
-*[Image: Hand-drawn ResearchHub feature and screen sketches on paper, spanning multiple pages of the student and professor flows.]*
-
-*[Image: ResearchHub color scheme anchored on Purdue University's identity — refined component palette applied across student and professor flows.]*
-
-Shipping next semester was the priority, so I deliberately kept the design system work minimal and let the ship-critical features take precedence.
-
-Instead I refined the existing UI and components to be more reminiscent of Purdue through color and type, reinforcing its identity as a Purdue research platform.
-
-### Prototyping for Developer Handoff
-
-To keep development on schedule, I wireframed in Figma while discussing implementation plausibility with my teammates, gathering outside feedback on both feasibility and usability.
-
-*[Image: Project dashboard modification progression — successive iterations of the ResearchHub project dashboard laid out side-by-side.]*
-
-Because both student and professor flows had to be wireframed in the same window, I used Figma Make to keep shared pages consistent without re-drawing the same components across two flows.
-
-The final prototype showed the redesign as connected flows covering real use cases:
-
-- **Students logging in to just update task progression**
-
-- **Communication between students and professors**
-
-- **Professors maintaining and organizing contents of each project**
-
-#### General Dashboard
-
-The dashboard was designed to centralize a routine day’s needs, whether a student updating task progression or sending a message, or a professor assessing how their students are progressing.
+## Three views carry a routine research day [to review · moved up from "Prototyping for Developer Handoff"]
 
 *[Image: Student home page — a quick log-in landing view for updating ongoing project progress.]*
 
-**Key features:**
+*[Image: Messages page — the shared communication channel that replaces the scattered email, chat, and shared-doc workflow.]*
 
-- Mini Project Dashboard that provides access to tasks and to other projects
+*[Image: Project page — the five-section dashboard (Notifications, Students, Documents, Task Log, Timeline)]*
 
-- Buttons to access specific project dashboards and direct messages within one click.
+**[to review: final screens shown first; each view's description stays in Designing below]**
+
+## Research opportunities are scattered, and professors have no shared workspace [to review · was "Overview" + "The Problem", merged]
+
+ResearchHub is an AI-assisted platform where Purdue students discover research projects and professors find and onboard students. Prior work delivered functionality only, with no design system and few needed features.
+
+Opportunities are scattered across department pages, faculty sites, and word-of-mouth. Professors have no shared workspace, so responsibilities and blocked tasks go unseen and progress stalls.
+
+*[Image: before: cold emails + department postings + word-of-mouth → after: one ResearchHub view both sides share]*
+
+> **Visual text (as live):**
+> **From scattered sources to one shared view**
+> - Column 1: Cold emails | Department postings | Word-of-mouth
+> - Column 2: One ResearchHub view both sides share
+> - Column 3: Students discover and contribute | Professors find and onboard students
+
+**My role:** Sole UI designer, later Design Engineer, on a 6-person Purdue Stack team with 5 full-stack developers. I made all UX and UI decisions, contributed front-end React, and held weekly feasibility check-ins. **[to review: role kept as one line; team diagram and scattered-sources icons cut]**
+
+## Students mainly needed communication with professors and file organization [to review · was "Researching" / "Auditing the Platform and Its Two User Groups"]
+
+*[Image: Platform audit: "What friction does each role hit walking the platform end-to-end?" → redundancy & technical issues, hinted-at unfulfilled features, design system components needed (with my audit board)]* **[to review: question + board + categories merged into one visual (Figma: Skim versions › ResearchHub)]**
+
+> **Visual text (as live):**
+> **What friction does each role hit walking the platform end-to-end?**
+> - Redundancy & technical issues: Duplicate affordances; some edits not saved
+> - Hinted-at, unfulfilled features: Profiles, listings, communication in name only
+> - Design system components needed: Buttons, cards, navigation labels
+
+The core features worked, but the UI was basic and obviously AI-generated. Issues clustered into three categories.
+
+*[Image: Student needs: "What do students need across their research experience?" → Communication, Maintenance, Project information needs (with my affinity diagram)]* **[to review: merged as above]**
+
+> **Visual text (as live):**
+> **What do students need across their research experience?**
+> - Communication: Interaction style · meeting frequency & format · method
+> - Maintenance: Documentation tools · organization · progress tracking
+> - Project information needs: Background · topic · team · discovery · involvement
+
+I interviewed 4 students on discovering, applying, meetings, deliverables, and progress views. Affinity diagramming found three themes.
+
+Main student needs: communication with professors and file organization.
+
+## Key decisions [to review · new section pulling decisions out of Researching and Designing]
+
+### Professor requests were ranked by how often students would use them [to review · was "The Core Features Professor Reese Requested"]
+
+With no in-depth professor meeting possible, I ranked his requests by how often students would use each.
+
+*[Image: 3 requested features ranked by student use frequency: project workspace (most), AI review tests (once per document), finalizing projects (end only)]*
+
+> **Visual text (as live):**
+> **Requested features by student use**
+> - #1 Individual project workspace: Returned to most
+> - #2 AI review tests: Once per document
+> - #3 Finalizing projects: Only at the end
+
+### Messaging builds on tools students already use, organized by project [to review · was "Referencing UI Patterns from Familiar Platforms"]
+
+Students named Microsoft, Outlook, and Gmail as tools they already use with professors, so their patterns became the base, organized by project instead of by person.
+
+*[Image: decision: organized by person vs. familiar patterns organized by project (chosen) (Figma: Impact-first › ResearchHub · Pattern base)]* **[to review: the "organized by person" card's description line was written by Claude; replace or delete it]**
+
+> **Visual text (as live):**
+> **Which patterns should messaging build on?**
+> - Organized by person
+> - [Chosen] Microsoft, Outlook, Gmail patterns, organized by project: Tools students already use with professors
+
+### A minimal design system, because shipping came first [to review · was "Refining UI Around Purdue Identity"]
+
+I sketched screens and checked each with teammates for feasibility.
+
+With shipping the priority, I kept the design system minimal and refined the existing UI with Purdue color and type.
+
+*[Image: ResearchHub color scheme anchored on Purdue University's identity — refined component palette applied across student and professor flows.]*
+
+**[to review: the sketches image is cut]**
+
+### The project dashboard split into five sections so it doesn't overwhelm [to review · was "Project Content Maintenance"]
+
+Professor Reese’s requested dashboard, split into five sections so it doesn’t overwhelm.
+
+*[Image: Project dashboard modification progression — successive iterations of the ResearchHub project dashboard laid out side-by-side.]* **[to review: replaces the five separate Project page version images]**
+
+**Key features:** five-section left navigation · each section serves both roles · AI comprehension quizzes in Documents
+
+## Prototyped for developer handoff [to review · was "Designing" / "Prototyping for Developer Handoff"]
+
+I wireframed in Figma while checking feasibility with teammates, using Figma Make to keep pages shared by both flows consistent.
+
+*[Image: 3 use-case flows: student updating tasks, student–professor messaging, professor maintaining projects]*
+
+> **Visual text (as live):**
+> **3 use-case flows**
+> - Column 1: Student logs in | Professor logs in
+> - Column 2: Updates task progression | Messages professor | Maintains and organizes project content
+
+#### General Dashboard
+
+Centralizes a routine day: updating tasks, messaging, or checking student progress.
+
+**Key features:** mini project dashboard · one-click access to project dashboards and messages
 
 #### Communication
 
-The messages page was designed to provide organization for communication between professors, research assistants, and students, in a structure already familiar to them.
+Organizes professor, assistant, and student messages in a familiar structure.
 
-*[Image: Messages page — the shared communication channel that replaces the scattered email, chat, and shared-doc workflow.]*
+**Key features:** standard file attachments · simplified Kanban / pin board for progress and external links (no extra integrations) · two-level navigation from projects to individuals, like Teams
 
-**Key features:**
+## I coded the front end to ship on time [to review · was "Implementing" / "Stepping In to Ship the Platform on Time"]
 
-- Standard file-attachment feature as the base affordance for familiarity to other platforms
-
-- “Simplified Kanban or pin board” to track progression and links to external resources or tools also spares the development team from additional integrations into the platform.
-
-- Two-level navigation from projects down to individuals similar to Microsoft Teams' organization classes down to specific channels.
-
-#### Project Content Maintenance
-
-The project dashboard was designed to centralize a project’s content without overwhelming the viewer, segmenting it into five sections via left-side navigation. It began as Professor Reese’s request for a project-maintenance dashboard.
-
-- alt: Project page — version 1.
-
-- alt: Project page — version 2.
-
-- alt: Project page — version 3.
-
-- alt: Project page — version 4.
-
-- alt: Project page — version 5.
-
-**Key features:**
-
-- Left-side navigation splits content into five sections (Notifications, Students, Documents, Task Log, and Timeline) to avoid overwhelming the viewer.
-
-- Each section serves both roles simultaneously, so professors manage the content while students engage with it in parallel.
-
-- The Documents section includes AI-generated comprehension quizzes to verify students have read the assigned materials, addressing one of Professor Reese’s core-feature requests.
-
-## Implementing
-
-### Stepping In to Ship the Platform on Time
-
-As the wireframes were finalized, I began contributing code, specifically front-end React. I took the more mundane, tedious parts so my code-savvier teammates could focus on the platform’s complex areas, keeping progression efficient by playing to our individual strengths. I also had to expand my own designs as I moved onto new pages, accounting for feature reactivity across any browser size.
+Once wireframes were final, I coded front-end React, taking the tedious parts so teammates could focus on complex areas, and extended my designs to every browser size.
 
 ## Takeaways
 
 ### Design With the Cost of Building in Mind
 
-Directly building my own ideas significantly modified how I factor in limitations. Sometimes I would code while thinking, half-annoyed, “Jeez, who is the designer who designed and requested all of these details”. Working as both designer and engineer emphasized the need to ideate as a *development partner* rather than an *ideater.* From this project, I better understood that a design’s demands include the building cost, and that a designer who accounts for the cost is able to ensure a well-designed handoff would be fully utilized.
+Building my own designs (“who designed all of these details?”) taught me to ideate as a development partner, accounting for build cost so a handoff gets fully used.
 
 ### Adapting to Uneven User-Group Access
 
-Due to needing conceptualization finalized in the project’s first weeks, I was unable to conduct user research on professors as in-depth as I did with students, since the two user groups offered very different levels of access. I had only one professor (our client) available and an entire campus of students readily available. As a result of the contrasting amount of specific user feedback, I prioritized the features Professor Reese had requested by how frequently students would interact with each, so the highest-student-impact professor-requested features would ship first. From adapting to this obstacle, I now recognize that working with uneven user-group research requires sequencing the less-accessible group’s requests by how frequently the more-accessible group would interact with each, so I can prioritize the applicable ideas ahead of the impractical ones.
+With one professor and a whole campus of students, I ranked the professor’s requests by how often students would use them, so the highest-impact features shipped first.
 
 Began after constructing **Kiosk Design Guidelines**
 

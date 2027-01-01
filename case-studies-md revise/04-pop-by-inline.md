@@ -1,4 +1,6 @@
-<!-- Source: next-site/app/projects/inline/page.tsx · converted 2026-12-21 · ~741 words of page text (images shown as [Image: alt text]) -->
+<!-- Source: next-site/app/projects/inline/page.tsx · converted 2026-12-21 · restructured 2027-01-01: impact-first, claim headings, decisions (review tags) -->
+
+> **Review key:** anything tagged **[to review]** is a suggested change from Claude: a heading reworded as a takeaway, a section moved or merged, or a new visual note. The original heading is kept after "was". Untagged text is yours, unchanged.
 
 # Designing Features For A B2B2C Consumer App
 
@@ -8,90 +10,105 @@ A B2B2C Consumer App with Features Built Upon Identified Competitor Gaps and Sta
 
 > **NDA:** This case study covers sponsor work protected by a non-disclosure agreement, specifically **product features, competitor names, and internal artifacts are excluded or blurred.**
 
-## Outcome
+## Must-have features handed off to inline's CEO and development team [to review · was "Outcome"]
 
 **Presented and handed off a set of must-have features to inline's CEO and development team** in a written product direction report.
 
 Summer 2026 · 10 weeks inline internship → Handoff
 
+*[Image: impact strip: 8 usability sessions · 10 feature iterations · 3 of 4 features deemed pivotal (Figma: Impact-first › Pop by inline · Impact)]* **[to review: new stat row]**
+
+> **Visual text (as live):**
+> Numbers: 8 usability sessions · 10 feature iterations · 3 of 4 features deemed pivotal
+
 The handed off report bundled a competitive audit, gap analysis, and interactive prototype focused on one use case with particular factors cemented, describing the must-have features to support a unique app market position.
 
-## Overview
+*[Image: Final prototype, blurred for NDA]* **[to review: new note; the current site already has Final_Prototype, so the final design shows near the top]**
+
+## inline's step from B2B into B2B2C [to review · was "Overview" + "Company Context", merged]
 
 The project marks inline's step from pure B2B into B2B2C through an early-stage consumer product exploration for an app currently in development.
 
-**[Image : Before B2B, now B2B2C]**
-
-## Company Context
-
 inline is a Taipei B2B company whose reservation, waitlist, and table-management platforms serve thousands of restaurants across Asia-Pacific.
 
-**[Image : icons of reservation, waitlist, and table-management]**
+**[Image : Before B2B, now B2B2C]**
 
-### My Role
+> **Visual text (as live):**
+> **inline's step from B2B into B2B2C**
+> - Column 1: Before: B2B: reservation, waitlist, and table-management platforms for restaurants
+> - Column 2: Now: B2B2C: an early-stage consumer app
 
-I worked remotely with inline’s Product team in Taiwan as the sole researcher and designer on one branch, alongside a parallel branch.
-
-My focus was bringing a market perspective through competitive research, gap analysis, concept design, and usability testing.
+**My role:** I worked remotely with inline’s Product team in Taiwan as the sole researcher and designer on one branch, alongside a parallel branch. My focus was bringing a market perspective through competitive research, gap analysis, concept design, and usability testing. **[to review: role kept as one line; the services icons are cut]**
 
 **[Image : 2 branches of work with workload differing from other branch]**
 
-## Researching
+> **Visual text (as live):**
+> **My work as sole researcher & designer**
+> - Column 1: Competitive research
+> - Column 2: Gap analysis
+> - Column 3: Concept design
+> - Column 4: Usability testing
 
-### Mapping the Competitive Landscape
+## Weaknesses still left open became the opportunity gaps [to review · was "Researching"]
 
 I applied a competitive-analysis framework across three competitor apps, auditing the core flows.
 
-**[Image : How does the app's feature flows assist or impede the users progression of their goals while utilizing the app]**
-
-
-### Gap Analysis with Category Discipline
-
 I cross-referenced each competitor’s weaknesses against the parallel branch’s proposed features. Weaknesses still left completely open became my opportunity gaps to focus on for the app's core features direction.
 
-**[Image : 
-- rmr to maintain / refine 
-- Already addressed 
+*[Image: Gap analysis: "How do the app's feature flows assist or impede the user's progression toward their goals?" → already addressed · maintain / refine · partially addressed · left open → opportunity gap (Figma: Skim versions › Pop · Gap analysis)]* **[to review: question image + categories image merged]**
 
-- Partially addressed
+> **Visual text (as live):**
+> **How do the app's feature flows assist or impede the user's progression toward their goals?**
+> - Column 1: Competitor audit
+> - Column 2: Pain point assessment: In regards to features ideated by the parallel branch
+> - Column 3: Already addressed | Maintain / refine | Partially addressed | Left open → opportunity gap: Became the focus of the app's core features direction
 
-- Left open → opportunity gap highlighted
+## Key decisions [to review · new section pulling decisions out of Designing and Testing]
 
-]**
-
-## Designing
-
-### Ideating Scenario
+### One scenario kept feedback focused [to review · was "Ideating Scenario"]
 
 To keep feedback focused, the user scenario centered on coordinating an event under uncertainty. From it, I ideated the user flow and decided how each feature would be integrated into the prototype and the user flow.
 
-Base user flow **+ 4** features mapped onto the coordination scenario
+*[Image: User flow: base user flow + 4 features mapped onto the coordination scenario (with the blurred flow board) (Figma: Skim versions › Pop · User flow)]*
 
-### Prototyping
+> **Visual text (as live):**
+> **Base user flow + 4 features mapped onto the coordination scenario**
+> - Scenario: Coordinating an event under uncertainty
+> - Base user flow + 4 features
+> - 3 of the 4 features deemed pivotal: For the app's unique position within the market
 
-I built the app prototype, starting in Figma Make, then moving to Google AI Studio, as its daily credit limits better suited needed pace of iterating between test rounds.
+### The prototype moved tools twice, each for a reason [to review · was "Prototyping"]
 
-Once testing was done, I adapted the prototype back into Figma so access to my materials was centralized with the parallel branch’s, where the rest of the team’s work already lived.
+I built the app prototype, starting in Figma Make, then moving to Google AI Studio, as its daily credit limits better suited needed pace of iterating between test rounds. Once testing was done, I adapted the prototype back into Figma so access to my materials was centralized with the parallel branch’s, where the rest of the team’s work already lived.
 
-*[Image: Diagram of the prototype moving from Figma Make to Google AI Studio for iteration credits, then back into Figma to centralize access with the parallel branch.]*
+*[Image: decision: Figma Make → Google AI Studio (credit limits suited the iteration pace) → Figma (centralized with the parallel branch) (Figma: Impact-first › Pop · Prototyping tools)]* **[to review: replaces the earlier tool-diagram note; the "Testing" tag on the AI Studio card is Claude's label]**
 
-I Need More Credit To Iterate Upon the Prototype MoreI Need to Centralize Access to My Materials with the Teams’
+> **Visual text (as live):**
+> **Where the prototype lived, and why it moved**
+> - Figma Make: Starting point
+> - Google AI Studio: Daily credit limits suited the pace of iterating between test rounds
+> - Figma: Centralized access with the parallel branch
 
-## Testing
+### Three of four features were pivotal to the app's market position [to review · was part of "Addressing Insights and Feedback with Iterations"]
 
-### Facilitating Usability Testing
+Of the four features carried into the initial prototype, **I deemed three pivotal** for directly contributing to the app’s unique position within the market.
 
-I facilitated 8 usability sessions across 3 sprints of 2–3 participants each, with 10 feature iterations between sprints.
+## Every sprint tested a prototype that answered the last [to review · was "Testing"]
 
-Each session opened with warm-up questions, walked the tester through the prototype’s flows, then probed for feedback on each flow.
+I facilitated 8 usability sessions across 3 sprints of 2–3 participants each, with 10 feature iterations between sprints. Each session opened with warm-up questions, walked the tester through the prototype’s flows, then probed for feedback on each flow.
 
-### Addressing Insights and Feedback with Iterations
+*[Image: Usability testing: 8 sessions · 3 sprints · 10 feature iterations (with blurred prototype iterations) (Figma: Skim versions › Pop · Usability testing)]*
+
+> **Visual text (as live):**
+> **8 sessions · 3 sprints · 10 feature iterations**
+> - Warm-up questions
+> - Walkthrough of the prototype's flows
+> - Feedback probes on each flow
+> - Final rounds: From flow efficiency to how features work together for retention
 
 After each sprint, I implemented iterations, so every sprint tested a prototype that answered the last. In the final rounds, I shifted from refining flow efficiency to how features work together for retention.
 
 ** [Image: UI feedback → Feature expansion for flexibility in other user scenarios and continued usage] **
-
-Of the four features carried into the initial prototype, **I deemed three pivotal** for directly contributing to the app’s unique position within the market.
 
 ## Takeaways
 

@@ -1,4 +1,6 @@
-<!-- Source: next-site/app/projects/frogslayer/page.tsx · converted 2026-12-21 · ~1600 words of page text (images shown as [Image: alt text]) -->
+<!-- Source: next-site/app/projects/frogslayer/page.tsx · converted 2026-12-21 · revised 2027-01-01: text cut, visuals noted · restructured 2027-01-01: impact-first, claim headings, decisions (review tags) -->
+
+> **Review key:** anything tagged **[to review]** is a suggested change from Claude: a heading reworded as a takeaway, a section moved or merged, or a new visual note. The original heading is kept after "was". Untagged text is yours, unchanged.
 
 # Kiosk Interface Design Guidelines
 
@@ -6,229 +8,185 @@
 
 A cross-industry kiosk design reference for a consultancy’s client engagements
 
-> **NDA:** This case study covers sponsor work protected by a non-disclosure agreement, specifically the **the company name, the analyzed competitors, and the AI product specifics are excluded or generalized.**
+> **NDA:** This case study covers sponsor work protected by a non-disclosure agreement, specifically **the company name, the analyzed competitors, and the AI product specifics are excluded or generalized.**
 
-## Outcome
+## Frogslayer extended the partnership past our handoff [to review · was "Outcome"]
 
 **Frogslayer extended the partnership** with the Purdue UXD Experience Studio to expand the guideline set past our initial handoff.
 
 Fall 2025 · Purdue UXD Experience Studio → Handoff · Continued partnership
 
-We handed off a validated set of best-practice design guidelines for entertainment and hospitality kiosk interfaces, alongside a journey map exemplifying the findings and recommended next steps for continuing the guidelines.
+*[Image: impact strip: 19 test sessions · 3 rounds of moderated testing · 6 iterations between rounds (Figma: Impact-first › Frogslayer · Impact)]* **[to review: stat row moved up from Verifying]**
+
+> **Visual text (as live):**
+> Numbers: 19 test sessions · 3 rounds of moderated testing · 6 iterations between rounds
+
+We handed off validated kiosk design guidelines for entertainment and hospitality, with a journey map of the findings and next steps.
+
+
+
+## The final flow: four screens, three rounds of testing [to review · moved up from the end of Verifying]
+
+
+*[Image: The final user flow prototype after three rounds of usability testing.]*
+
+## Kiosks frustrate users because they have no shared design framework [to review · was "Sponsor Context" + "Problem Space", merged]
+
+Frogslayer is a custom software firm building guest-facing products for food and entertainment brands.
+
+Kiosks are increasingly common, yet their design consistently causes user frustration, because there is no standard design framework. We were asked to construct evidence-based kiosk design guidelines.
+
+*[Image: kiosk pain points vs. no shared design framework (mobile and web have one, kiosks don't)]*
+
+> **Visual text (as live):**
+> **Kiosks lack a shared framework**
+> - Mobile & web: Shared design frameworks; Known patterns users trust
+> - Kiosks: No standard design framework; Same usability pain points recur
+> - Between: vs
+
+**My role:** As UX Designer & Researcher, I researched kiosk design, built the base user flow and testing prototype, and iterated across three testing rounds. I was also the primary contact with Frogslayer’s product team and co-led internal planning. **[to review: role kept as one line; the role icon image is cut]**
+
+## A vague request became four focuses and two perspectives [to review · was "Researching" / "Clarifying Scope with the Sponsor"]
+
+The request arrived vague: “design kiosk interface guidelines.” Auditing Frogslayer’s existing prototype with their product team, we settled on four focuses: internal ergonomics, hospitality & entertainment, loyalty programs, and external environmental factors. **[to review: focus icons image cut, focuses written into the sentence]**
+
+We covered two perspectives: how businesses build kiosks, and how users experience them.
+
+*[Image: producer side (2 questions) → consumer side (2 questions) research map]*
+
+> **Visual text (as live):**
+> **Two perspectives: how businesses build kiosks, and how users experience them**
+> - Column 1: Producer side: What makes up a kiosk interface? | How are companies designing kiosk interfaces today?
+> - Column 2: Consumer side: How do users currently interact with kiosks? | How do users actually behave on kiosks in context?
+
+### What the research surfaced [to review · was "Establishing the Evidence Base" + "Gathering Firsthand User Insight", merged]
+
+Each method gets one visual: its question, a thumbnail of the board, and its findings. **[to review: each question image + findings image + board image merged into one visual (Figma: Skim versions › Frogslayer)]**
+
+*[Image: Secondary research: "What makes up a kiosk interface?" → usability challenges, design pitfalls, function over discoverability (with my secondary-research board)]*
+
+> **Visual text (as live):**
+> **What makes up a kiosk interface?**
+> - Usability challenges: Slow tasks, noise, unclear affordances
+> - Design pitfalls: Inconsistent targets, low contrast, inaccessible heights
+> - Function over discoverability: Built for transactions, not exploration
+
+*[Image: Competitive analysis: "How are companies designing kiosk interfaces today?" → purpose labelled at the top, elements clustered center-screen, edges left empty as the opportunity gap (with my competitive-analysis board)]*
+
+> **Visual text (as live):**
+> **How are companies designing kiosk interfaces today?**
+> - Purpose labelled at the top of each screen
+> - Elements clustered center-screen, named in one or two words
+> - Opportunity gap: the edges are left empty
+
+*[Image: Interviews & survey: "How do users currently interact with kiosks?" → confidence from familiarity, confusion from overwhelming options, loyalty programs rarely used (with my interview notes)]*
+
+> **Visual text (as live):**
+> **How do users currently interact with kiosks?**
+> - Confidence from familiarity: Kiosks read as familiar touch-screen patterns
+> - Confusion from overwhelming options: Too many or poorly labelled choices
+> - Loyalty programs rarely used: Not worth it, annoying sign-up, forgotten
+
+*[Image: Field observations: "How do users actually behave on kiosks in context?" → payment confusion, lag and wasted screen space, countdown sounds (with the journey map from my session)]*
+
+> **Visual text (as live):**
+> **How do users actually behave on kiosks in context?**
+> - Payment confusion: Tap vs. swipe vs. insert, and which reader
+> - Lag & wasted screen space: Disrupted flow, hid key information
+> - Countdown sounds: Abrupt audio lowered confidence
+
+We reviewed literature on interface elements, consumer psychology, loyalty programs, and physical constraints. We audited kiosk-industry sites, reviews, and imagery for shared conventions and gaps. Interviews gave firsthand stories; a survey with the same questions reached more users. We observed 4 participants at an indoor entertainment center buying a play card and reloading a balance, mapping each session as a journey map.
+
+## The observed arcade flow became the test prototype [to review · was "Ideating"]
+
+We each sketched arcade kiosk flows, then voted on which features to test.
+
+*[Image: pain points from field observations → selected feature themes (onboarding assistance, clear affordances through consistent UI)]*
+
+> **Visual text (as live):**
+> **Field-observation pain points → feature themes to test**
+> - Column 1: Pain points: Payment interactions with text-only instructions | Auditory countdown cues threatening a restart
+> - Column 2: Feature themes: Onboarding assistance | Clear affordances through consistent UI
+
+We reused the observed arcade flow as the base, so the wireframe became a testable prototype quickly.
+
+*[Image: Wireframed user flow addressing the significant pain points from user observations.]*
+
+**[to review: cut the sketch and whiteboard images to keep one visual here]**
+
+## Key decisions [to review · new section pulling the decisions out of Verifying]
+
+### Upsells won over tiers for hesitant users [to review]
+
+Most Round 1 users skipped the member button, so membership became a pop-up used to A/B test two loyalty models. Upsells engaged hesitant users, but “might be a catch” mistrust surfaced, so I chose upsells and clarified prices and deals.
+
+*[Image: decision: tier-based (upgrade for perks) vs. upsell-based (spend $20, play with $25, chosen) + why (Figma: Impact-first › Frogslayer · Loyalty decision)]*
+
+> **Visual text (as live):**
+> **Which loyalty model gets hesitant users to join?**
+> - [Round 2 · A] Tier-based: Upgrade for perks
+> - [Chosen] Upsell-based: Spend $20, play with $25
+
+*[Image: Before and after of the loyalty pop-up — original tiers A/B with unclear pricing on the left, upsells-only version with clarified prices on the right.]*
+
+The loyalty program changed most across rounds, to counter users’ suspicion that membership costs money.
+
+### An unused reset button became sign-in [to review]
+
+The reset button went unused in every session, so it was replaced with a sign-in button.
+
+*[Image: Before and after of the interface — original screen with the unused reset button on the left, the same screen with a sign-in button in its place on the right.]*
+
+## The prototype was a research instrument, changed between rounds [to review · was "Verifying" / "Validating and Retesting with User Insights"]
+
+The prototype was a research instrument, changed between rounds to probe specific findings.
+
+#### Round 1 (7 users)
+
+Checked that the PMU felt like a busy arcade, and watched first interactions.
+
+- **Card-Loading Page**: cognitive overload → simplified to match the rest of the flow
+- **Loyalty Pop-up**: resistance to signup, confusion about an entry fee → pop-up comparing member tiers and deals
+- **Ending Page**: orientation broke consistency → flipped from vertical to horizontal
+- **Payment Buttons**: read as different elements → matched to the button system
+
+*[Image: Before and after of the card-loading selection page — original crowded layout on the left, simplified version on the right.]*
+
+*[Image: Before and after of the loyalty-program introduction — original in-flow prompt on the left, the new pop-up with tiers and deals on the right.]*
+
+**[to review: the end-page and payment-button before/afters are cut; both fixes stay as bullets]**
+
+#### Round 2 (7 users · A/B test)
+
+Loyalty upsells and the reset button, covered in Key decisions above. **[to review: details moved to Key decisions]**
+
+#### Round 3 (5 users · final validation)
+
+Round 2’s iterations held, so findings went straight into the guidelines.
+
+*[Image: 4 findings → guideline table: one-at-a-time instructions felt intuitive; "Join for Free" missed while skimming → key info at the top; memberships rejected as costly → cost transparency; colors guided the flow]*
+
+> **Visual text (as live):**
+> **Round 3 findings → guideline**
+> - FINDING → GUIDELINE
+> - One-at-a-time instructions felt intuitive → Give one instruction at a time
+> - “Join for Free” missed while skimming → Put key information at the top of membership prompts
+> - Memberships rejected as costly → Show cost transparently on membership prompts
+> - Colors guided users through the flow → Use contrast to guide the flow
 
 *[Image: A set of kiosk design guidelines for hospitality and entertainment kiosks, formatted after NN/g's heuristics.]*
 
 *[Image: A journey map of the project's final validated user flow, capturing emotion dips and reference insights.]*
 
-## Sponsor Context
-
-The sponsor was Frogslayer, a custom software development firm partnering with food and entertainment brands to build guest-facing digital products.
-
-*[Image: Frogslayer icon + food / entertainment examples]*
-
-### Problem Space
-
-Kiosks are increasingly common across industries, yet their design consistently cause user frustration. This is due to the lack of a standard design framework. We were asked to construct a standardized set of evidence-based kiosk design guidelines that would help future kiosk related projects avoid usability pitfalls.
-
-### My Role
-
-I worked as a UX Designer & Researcher, researching the current state of kiosk design, building the base user flow, constructing the usability-testing prototype, and iterating on insights across three rounds of testing. I was also the team’s primary point of contact with Frogslayer’s product team, maintaining both sides’ understanding of the project’s progression, and co-led internal planning toward the project’s goal.
-
-## Researching
-
-### Clarifying Scope with the Sponsor
-
-The request arrived vague, as “design kiosk interface guidelines”. We audited the existing Figma prototype from Frogslayer’s prior internal research with their product team and settled on four scope focuses:
-
-- Internal ergonomics
-
-- Hospitality & entertainment industry
-
-- Loyalty programs
-
-- External environmental factors
-
-### Establishing the Evidence Base
-
-We built the foundation on two stakeholder perspectives: the producer side and the consumer side: how businesses build kiosks, and how users experience them. Starting with the producer side, we focused on two questions:
-
-- **What makes up a kiosk interface?**
-
-- **How are companies designing kiosk interfaces today?**
-
-Secondary Research
-
-#### “What makes up a kiosk interface?”
-
-We reviewed articles, journals, and literature across the four dimensions a kiosk interface has to account for: interface elements, consumer psychology, loyalty programs, and physical kiosk constraints.
-
-**The recurring gaps we surfaced:**
-
-- Usability challenges: slow task completion, environmental noise, unclear affordances
-
-- Design pitfalls: inconsistent touch targets, low contrast, inaccessible screen heights
-
-- Function-first over discoverability: interfaces optimize for transactions, not exploration
-
-*[Image: My portion of the team's secondary-research board on kiosk interface design.]*
-
-Competitive Analysis
-
-#### “How are companies designing kiosk interfaces today?”
-
-We audited kiosk-industry sites, reviews, and product imagery to map the design conventions incumbents currently share and the opportunity gaps our guidelines could target.
-
-**What we found:**
-
-- Consistent labeling of each screen’s purpose at the top
-
-- Interactive elements clustered center-screen, with names kept to one or two words
-
-- Opportunity gap: little use of space outside the center, with edges left empty to avoid cognitive overload
-
-*[Image: My contribution to the team's competitive analysis of kiosk-industry companies.]*
-
-### Gathering Firsthand User Insight
-
-After understanding the producer's side, we shifted to the consumer's perspective to answer the following questions:
-
-- **How do users currently interact with kiosks?**
-
-- **How do users actually behave on kiosks in context?**
-
-Interviews & Survey
-
-#### “How do users currently interact with kiosks?”
-
-We interviewed users for firsthand stories and ran a companion survey with the same guiding questions to reach a broader audience. Together they surfaced how users currently perceive, navigate, and disengage from kiosk flows.
-
-**What we found:**
-
-- Confidence stems from familiarity: users treated kiosks as an extension of touch-screen patterns they already know
-
-- Confusion arises when options become overwhelming or poorly labeled
-
-- Loyalty programs are rarely used, cited as not worth the effort, annoying sign-up, or simply forgotten
-
-*[Image: The interview protocol questions and notes from an interview session I conducted.]*
-
-Field Observations
-
-#### “How do users actually behave on kiosks in context?”
-
-We observed four participants at a partner indoor entertainment center completing two real tasks (buying a play card and checking / reloading balance), converting each session into a user journey map to surface friction that self-report couldn’t catch.
-
-**What we found:**
-
-- Payment transactions were the biggest point of confusion: tap vs. swipe vs. insert, and which reader to use
-
-- Kiosk lag and inefficient screen-space use disrupted flow and hid important information
-
-- Countdown sounds and abrupt auditory feedback reduced user confidence mid-task
-
-*[Image: Journey map from one field observation session I was involved in at a partner indoor entertainment center.]*
-
-## Ideating
-
-### From Individual Sketching to a Testable User Flow
-
-We developed the user flow in two passes, individual sketching and feature selection, then wireframing, so usability tests could apply our findings to an interactive flow.
-
-### Individual Sketching & Feature Selection
-
-To ideate in extensive detail, we first individually brainstormed through quick sketching arcade kiosk user flows before reconvening. After discussing and assessing each other’s individual feature ideas, we voted on each other's works to decide which features to include in the usability test flow.
-
-Pain points from field observations
-
-- Payment interactions with text-only instructions
-
-- Auditory countdown cues threatening a return to the start of the flow
-
-→ Feature themes we selected
-
-- Onboarding assistance
-
-- Clear affordances through consistent UI, to reduce hesitation
-
-*[Image: My ideated arcade kiosk user flow sketch.]*
-
-### Wireframing on the Observed Base Flow
-
-To focus more on the features’ implementation, we imported a base kiosk arcade user flow based on the one utilized during user observations to quickly expand the wireframe into an interactive prototype ready for use.
-
-*[Image: Whiteboarding of the field-observation arcade kiosk flow.]*
-
-→
-
-*[Image: Wireframed user flow addressing the significant pain points from user observations.]*
-
-## Verifying
-
-### Validating and Retesting with User Insights
-
-We ran 19 test sessions across 3 rounds of moderated testing at the busy Purdue Memorial Union, making 6 iterations between rounds.
-
-The prototype was a research instrument, iterated between rounds to address recorded friction points and modified to assess user feedback on specific findings.
-
-*[Image: The initial user flow prototype utilized during Round 1 testing.]*
-
-#### Round 1 (7 users)
-
-**Round 1 focus:** Verify that the PMU testing environment was representative of a busy arcade, and observe how users interacted with the initial prototype for the first time
-
-- **Card-Loading Page**: “Cognitive overload on the card-loading selection page” → *Change:* Simplified the card-loading page to match the rest of the flow  
-  *[Image: Before and after of the card-loading selection page — original crowded layout on the left, simplified version on the right.]*
-
-- **Loyalty Pop-up**: “Consistent resistance to signup, plus confusion that loyalty required an entry fee” → *Change:* Loyalty pop-up with a clear comparison of member tiers and deals to compel interaction  
-  *[Image: Before and after of the loyalty-program introduction — original in-flow prompt on the left, the new pop-up with tiers and deals on the right.]*
-
-- **Ending Page**: “Ending-page orientation broke layout consistency” → *Change:* Flipped the end page from vertical to horizontal  
-  *[Image: Before and after of the end page — original vertical button placement on the left, horizontal on the right.]*
-
-- **Payment Buttons**: “Payment buttons read as different elements from the rest of the screens” → *Change:* Redesigned payment buttons to match the site’s button system  
-  *[Image: Before and after of the payment buttons — original inconsistent style on the left, unified style matching other buttons on the right.]*
-
-#### Round 2 (7 users · A/B test)
-
-**Round 2 focus:** Because most Round 1 users didn’t attempt to click the sign-up-as-member button, we surfaced membership as a pop-up to force interaction with it, then ran an A/B test through the pop-up to gauge two candidate loyalty-program models, tier-based (upgrade for perks) vs. upsell-based (spend $20, play with $25), in the context of the entertainment industry
-
-- **Loyalty Upsells**: Upsells engaged even hesitant users, but a recurring “might be a catch” mistrust surfaced around unclear deals and member pricing → *Change:* Selected upsells over tiers as the loyalty model, then modified upsell prices and deals for clarity to build trust  
-  *[Image: Before and after of the loyalty pop-up — original tiers A/B with unclear pricing on the left, upsells-only version with clarified prices on the right.]*
-
-- **Reset Button**: “Reset button unused in every observed session” → *Change:* Replaced the unused reset button with a sign-in button  
-  *[Image: Before and after of the interface — original screen with the unused reset button on the left, the same screen with a sign-in button in its place on the right.]*
-
-#### Round 3 (5 users · final validation)
-
-**Round 3 focus:** Verify the validity of the iterations we made after Round 2 using an improved prototype. Because Round 2’s iterations tested well, we did not iterate on the prototype further after this round, and instead applied the findings directly into the deliverable guideline.
-
-Round 3 confirmed that the Round 2 iterations were effective, so instead of another prototype pass, we recorded the findings from this round directly into the deliverable guideline:
-
-- **Users found the interface intuitive** due to the one-at-a-time instructions that prevented them from feeling overwhelmed.
-
-- **Users often missed “Join for Free” while skimming**, even though joining being free was the biggest conversion driver. As a result, we recommended in the guideline to place key information at the top of any membership prompt.
-
-- **Users habitually rejected memberships** because they assumed the membership required cost or commitment. To combat this, the guideline recommends prominent cost transparency on any membership prompt.
-
-- **Colors were well-liked** as they are utilized to guide the user throughout the user flow through contrast.
-
-Across all three rounds, the feature that received the most changes was the loyalty program, specifically iterations for clarity of its labelling of the “Join for Free” upsell with pricing, as we needed to actively combat users’ habitual suspicion of the membership requiring monetary cost.
-
-**Final key screens:** 01 Start · 02 Member upsell (labelled with pricing to combat the suspicion that membership costs money) · 03 Payment · 04 Dispensing
-
-See the full flow (all screens)
-
-*[Image: The final user flow prototype after three rounds of usability testing.]*
-
 ## Takeaways
 
 ### Prototype as Research Instrument
 
-Designing a prototype as a tool and not as a product heavily differed from my previous projects, where the end goal was to construct a prototype for developers to implement. As a result, I prioritized research verification over design aesthetics when designing the prototype.
+Designing a prototype as a research tool, not a product, meant prioritizing verification over aesthetics.
 
 ### Environment as Design Material
 
-Due to the project's scope being primarily the entertainment industry, the team and I needed to consider the appropriate environment for testing, leading us to use a nearby campus building known for its consistently busy atmosphere. From this project, I find that it is important to heavily assess user feedback in the context of the environment as a factor of a user's experience with a product.
+Testing in a consistently busy campus building showed me that user feedback has to be read in the context of its environment.
 
 Recently worked on integrating a **B2B2C product** into an existing market
 
