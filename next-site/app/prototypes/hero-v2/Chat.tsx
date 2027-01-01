@@ -186,7 +186,7 @@ export default function Chat({ delay = 0 }: { delay?: number }) {
         <div key="m-tag" data-k="msg" data-side="me">
           <div className="ph-msg ph-msg--me">
             <Tail side="me" />
-            <p>I design moments worth lingering on within my products!</p>
+            <p>I design moments worth lingering on within existing or about to exist products!</p>
             {voice === "none" ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img className="ph-msg__waves" src={waves.src} alt="" />

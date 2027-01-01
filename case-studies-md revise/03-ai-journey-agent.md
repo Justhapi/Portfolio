@@ -10,23 +10,31 @@ An agentic AI concept for keeping customer journey maps accurate over time
 
 ## Outcome
 
-After the concept was successfully prototyped and tested, the sponsor's product team then **moved the AI maintenance agent concept into beta a month after handoff.**
+After the concept was handed off, the sponsor's product team then **moved the AI maintenance agent concept into beta a month after.**
 
 Spring 2026 · Sponsor platform → Concept Prototype · Beta Development
 
-We delivered a high-fidelity prototype and design-principle documentation to the sponsor’s leadership, conceptualizing an AI maintenance agent that keeps customer journey maps consistently accurate and trustworthy over time.
+We delivered a high-fidelity prototype and design-principle documentation to the sponsor’s leadership for an AI agent that keeps journey maps accurate and trustworthy.
 
-## Overview
+## Company Context
 
-The sponsor operates a B22B customer journey management platform that assists teams in understanding their customers’ experience. We were asked to explore and conceptualize how an AI maintenance agent would be implemented to keep journey maps accurate.
+The sponsor operates a B2B customer journey management platform. We were asked to conceptualize an AI agent that keeps its journey maps accurate.
 
 ### The Problem
 
-The platform’s users (CX strategists, designers, and product teams) are typically the sole individuals managing customer journey maps along with their other duties. However, without a system for flagging staleness, they often rely on manual and potentially inaccurate review cadences. As a result, a map’s value will degrade as maintenance workload grows with the volume of content.
+The platform’s users are typically individuals tasked with managing customer journey maps along with other duties. 
+
+*[Image: icons w text of users of CX strategists, designers, and product teams ]*
+
+However, without a system for flagging staleness, maintenance would rely on manual and potentially inaccurate review cadences. As a result, a map’s value will inevitably degrade as maintenance workload grows proportionally to journey map content.
+
+*[Image: graph of maintenance workload to journey map size]*
 
 ### My Role
 
-During this project, I worked as a UX Designer & Researcher, leading concept ideation and exploration and contributing to research synthesis, wireframing, high-fidelity prototyping, and usability testing. I also managed communication between the team, sponsor leads, and platform users through update meetings, update emails, and interviews, and mentored the junior designers on Figma onboarding and studio deliverable expectations.
+As UX Designer & Researcher, I **led concept ideation** and contributed to synthesis, wireframing, hi-fi prototyping, and testing. I also ran communication with sponsor leads and platform users, and mentored junior designers on Figma and studio deliverables.
+
+*[Image: icons of my actions]*
 
 ## Researching
 
@@ -40,7 +48,9 @@ To cover each focus within a tight time frame, we split into two sub-teams acros
 
 *(My part)*
 
-I audited the platform as a user, exploring its features regarding functionality and placement to determine the agent would accessed and integrate with other features.
+I audited the platform as a user, assessing functionality and placement to answer the overarching question.
+
+*[Image: "How would the maintenance agent exist within the platform in context of what currently exists?"]* 
 
 *[Image: My platform audit board of sticky notes on blurred platform screenshots, color-coded by category.]*
 
@@ -49,8 +59,6 @@ I audited the platform as a user, exploring its features regarding functionality
 *(Partner team’s part)*
 
 The partner team surveyed the AI components a maintenance agent would require: types of AI, categories of monitoring, and user trust.
-
-*[Image: The agent-components synthesis the partner team authored, categorized into five focuses.]*
 
 ### Industry & Interaction Patterns
 
@@ -62,6 +70,8 @@ We then ran competitive analysis across direct competitors and analogous AI-driv
 
 I audited one of the four direct competitors, focusing on three aspects of its AI agent: user interactions, reach within the platform, and user flow pain points.
 
+*[Image: "How does this particular competitor bring value to their customers through specifically the agent?]*
+
 *[Image: My direct-competitor analysis of one of the four direct competitors.]*
 
 ### 3 Analogous AI-driven SaaS Platforms
@@ -70,9 +80,10 @@ I audited one of the four direct competitors, focusing on three aspects of its A
 
 The partner team audited platforms that utilize AI to analyze data for feedback and insights.
 
-*[Image: The partner team's indirect-competitor analysis of analogous AI-driven SaaS platforms.]*
 
 We then examined interaction patterns within knowledge-verification platforms to identify patterns within every information verification flow.
+
+*[Image: "What would the user flow of the agent need to include to be usable?"]*
 
 *[Image: My interaction-pattern synthesis through a Nielsen 10-heuristic evaluation of the platform's AI features.]*
 
@@ -80,6 +91,7 @@ We then examined interaction patterns within knowledge-verification platforms to
 
 Out of the 6 interview sessions with current platform users, I ran 3 as interviewer or note-taker. Through affinity diagramming, we surfaced 8 themes the agent had to address.
 
+*[Image: icons of the following themes
 - Triggers for maintenance / updates
 
 - Concerns of AI use safety
@@ -95,6 +107,7 @@ Out of the 6 interview sessions with current platform users, I ran 3 as intervie
 - Typical reactions to journey map maintenance gaps
 
 - Current manual processes in typical workflow
+]*
 
 ## Ideating
 
@@ -109,6 +122,8 @@ We individually ideated in a Crazy 8’s sprint before walking through each idea
 *[Image: My Crazy 8's sketches of my AI agent concept features.]*
 
 During the walkthroughs I pitched a direction built on our recurring theme of user inputs, and went on to lead a rule-based approach to the concept.
+
+*[Image: "Agents like Claude have memory or parameters that tailor their work to a specific user, why not add some subjectivity within the objectivity?"]*
 
 *[Image: A whiteboarding session I led on a rules-based direction that was not selected as the final concept.]*
 
@@ -128,17 +143,21 @@ With two concepts approved, we split the team evenly to develop both concurrentl
 
 I led the team sketching variations of Concept A, following the sponsor platform’s UI patterns as I provided sketches to refine organization of the concept's features through partner-team and sponsor feedback.
 
+*[Image: Wireframe -> Design system -> Prototyping process]*
+
 *[Image: Timeline of the Concept A's refinement]*
 
 ### Concept B
 
 *(Partner team’s part)*
 
-The partner team constructed Concept B’s wireframes. As I didn’t contribute to its ideation or construction, images aren’t shown.
+The partner team constructed Concept B’s wireframes.
 
 ### Eventual Merging of Wireframes into One System
 
 Due to wireframing revelaing heavy overlap, we decided to merged them into a single agentic system.
+
+*[Image: Highlight the high information retrieval / usage overlap.]*
 
 ## Verifying
 
@@ -153,6 +172,8 @@ We built an interactive Figma prototype comprising of the unified concept flows.
 ### Usability Testing
 
 To avoid setting false expectations about features that might not ship, the sponsor asked us instead each to recruit a UX Design classmate who is familiar with journey mapping as substitute testers.
+
+*[Image: UX majors, not users]*
 
 **3** tasks + a reflection round per session
 

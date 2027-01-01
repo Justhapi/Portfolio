@@ -10,13 +10,23 @@ import { useEffect, useRef, useState, useId } from "react";
 import body from "./assets/doodles/wave-body.webp";
 import hand from "./assets/doodles/wave-hand.webp";
 import lines from "./assets/doodles/wave-lines.webp";
-import thinking from "./assets/doodles/thinking.webp";
-import ideating from "./assets/doodles/ideating.webp";
-import research from "./assets/doodles/research.webp";
-import wipSign from "./assets/doodles/wip-sign.webp";
-import hammer from "./assets/doodles/hammer.webp";
+// Figma "Side panel" states (3022:21369 default, 3022:21453 ideating): five layer sheets of her drawing,
+// each cropped by the frame exactly as in the design, plus the ideating panel backdrop
+import sheetIdea from "./assets/side/1a8693cc19bf7fef.png";   // image 178 — head, sparkle eyes
+import sheetThink from "./assets/side/93d2a3be0fc2f151.png";  // image 177 — head
+import sheetSign from "./assets/side/5320a9d0d604aca9.png";   // image 176 — plank
+import sheetHammer from "./assets/side/8857c01e4ab11c2e.png"; // image 175 — hammer hand
+import sheetList from "./assets/side/e1aeb8b6ec9ea964.png";   // image 174 — list hand
 
 /* eslint-disable @next/next/no-img-element */
+/** One layer of the side-panel drawing: the Figma crop of a full sheet (percentages from the frame). */
+const Sheet = ({ src, className, box = [0, 100], at }: { src: string; className: string; box?: [number, number]; at: [number, number, number] }) => (
+  <span className={`ph-dl ph-sheet ${className}`} style={{ top: `${box[0]}%`, height: `${box[1]}%`, bottom: "auto" }}>
+    <img src={src} alt="" draggable={false} decoding="async" loading="lazy"
+      style={{ left: `${at[0]}%`, top: `${at[1]}%`, height: `${at[2]}%`, width: "1007.51%" }} />
+  </span>
+);
+
 const L = ({ src, className = "", lazy = false }: { src: string; className?: string; lazy?: boolean }) =>
   <img className={`ph-dl ${className}`} src={src} alt="" draggable={false} decoding="async" loading={lazy ? "lazy" : undefined} />;
 
@@ -95,6 +105,32 @@ function ThoughtBubbles() {
   );
 }
 
+/** The ideating panel (Frame 34280), drawn inline so its pieces can move: the lilac wash fades in, the pale
+    dome swells up behind her and the five dashed rays shoot out of the doodle, each as one line, with a small
+    rebound; when she goes back to thinking they spring back into her the same way. */
+function IdeaPanel() {
+  return (
+    <span className="ph-process__bg" aria-hidden="true">
+      <svg className="pb" viewBox="0 0 444.188 1017.75" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <radialGradient id="pb-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(222 784.5) rotate(-90) scale(543 891.48)">
+            <stop stopColor="#000CFF" stopOpacity="0.46" /><stop offset="1" stopColor="#918CE1" />
+          </radialGradient>
+        </defs>
+        <g className="pb-wash"><rect width="444.188" height="1017.75" fill="#B3B5DE" /><rect width="444.188" height="1017.75" fill="url(#pb-glow)" /></g>
+        <path className="pb-dome" d="M0 451.089C0 451.089 26 404 217 404C414.016 404 447 451.089 447 451.089V1218H0V451.089Z" fill="#D6DFFF" />
+        <g className="pb-rays" stroke="white" strokeWidth="6" strokeLinecap="round">
+        <g className="pb-ray" style={{["--r" as string]: 2}}><line x1="85.3518" y1="394.829" x2="80.5966" y2="381.423" style={{["--i" as string]: 0}} /><line x1="72.7317" y1="359.698" x2="53.743" y2="306.165" style={{["--i" as string]: 1}} /><line x1="45.9299" y1="286.358" x2="41.1747" y2="272.952" style={{["--i" as string]: 2}} /><line x1="33.6917" y1="253.19" x2="14.703" y2="199.657" style={{["--i" as string]: 3}} /><line x1="8.44504" y1="182.604" x2="3.68986" y2="169.198" style={{["--i" as string]: 4}} /><line x1="-3.60219" y1="150.418" x2="-22.5909" y2="96.8846" style={{["--i" as string]: 5}} /><line x1="-28.8525" y1="79.8326" x2="-33.6077" y2="66.4273" style={{["--i" as string]: 6}} /><line x1="-38.9626" y1="52.3636" x2="-57.9513" y2="-1.1697" style={{["--i" as string]: 7}} /></g>  {/* Frame 34288 */}
+        <g className="pb-ray" style={{["--r" as string]: 1}}><line x1="138.833" y1="384.407" x2="137.215" y2="370.275" style={{["--i" as string]: 0}} /><line x1="134.439" y1="347.338" x2="127.979" y2="290.905" style={{["--i" as string]: 1}} /><line x1="124.822" y1="269.848" x2="123.204" y2="255.717" style={{["--i" as string]: 2}} /><line x1="120.359" y1="234.778" x2="113.899" y2="178.345" style={{["--i" as string]: 3}} /><line x1="111.638" y1="160.321" x2="110.02" y2="146.19" style={{["--i" as string]: 4}} /><line x1="107.139" y1="126.25" x2="100.68" y2="69.8172" style={{["--i" as string]: 5}} /><line x1="98.4144" y1="51.7938" x2="96.7966" y2="37.6623" style={{["--i" as string]: 6}} /><line x1="94.7426" y1="22.7545" x2="88.2829" y2="-33.6783" style={{["--i" as string]: 7}} /></g>  {/* Frame 34285 */}
+        <g className="pb-ray" style={{["--r" as string]: 0}}><line x1="211.212" y1="379.104" x2="211.329" y2="364.881" style={{["--i" as string]: 0}} /><line x1="211.368" y1="341.776" x2="211.834" y2="284.977" style={{["--i" as string]: 1}} /><line x1="211.267" y1="263.692" x2="211.383" y2="249.469" style={{["--i" as string]: 2}} /><line x1="211.111" y1="228.339" x2="211.577" y2="171.54" style={{["--i" as string]: 3}} /><line x1="211.529" y1="153.375" x2="211.645" y2="139.151" style={{["--i" as string]: 4}} /><line x1="211.216" y1="119.009" x2="211.682" y2="62.2101" style={{["--i" as string]: 5}} /><line x1="211.63" y1="44.0449" x2="211.747" y2="29.8216" style={{["--i" as string]: 6}} /><line x1="211.525" y1="14.7746" x2="211.991" y2="-42.0248" style={{["--i" as string]: 7}} /></g>  {/* Frame 34284 */}
+        <g className="pb-ray" style={{["--r" as string]: 1}}><line x1="288.516" y1="383.593" x2="290.365" y2="369.49" style={{["--i" as string]: 0}} /><line x1="293.221" y1="346.562" x2="300.605" y2="290.243" style={{["--i" as string]: 1}} /><line x1="302.636" y1="269.048" x2="304.485" y2="254.945" style={{["--i" as string]: 2}} /><line x1="306.789" y1="233.939" x2="314.174" y2="177.62" style={{["--i" as string]: 3}} /><line x1="316.34" y1="159.584" x2="318.189" y2="145.481" style={{["--i" as string]: 4}} /><line x1="320.218" y1="125.437" x2="327.602" y2="69.1181" style={{["--i" as string]: 5}} /><line x1="329.765" y1="51.0819" x2="331.614" y2="36.9789" style={{["--i" as string]: 6}} /><line x1="333.227" y1="22.017" x2="340.612" y2="-34.3022" style={{["--i" as string]: 7}} /></g>  {/* Frame 34286 */}
+        <g className="pb-ray" style={{["--r" as string]: 2}}><line x1="356.334" y1="391.545" x2="361.308" y2="378.219" style={{["--i" as string]: 0}} /><line x1="369.248" y1="356.521" x2="389.112" y2="303.307" style={{["--i" as string]: 1}} /><line x1="395.859" y1="283.112" x2="400.833" y2="269.786" style={{["--i" as string]: 2}} /><line x1="407.803" y1="249.837" x2="427.668" y2="196.623" style={{["--i" as string]: 3}} /><line x1="433.835" y1="179.537" x2="438.81" y2="166.211" style={{["--i" as string]: 4}} /><line x1="445.295" y1="147.137" x2="465.16" y2="93.9224" style={{["--i" as string]: 5}} /><line x1="471.324" y1="76.835" x2="476.298" y2="63.5093" style={{["--i" as string]: 6}} /><line x1="481.236" y1="49.2938" x2="501.1" y2="-3.92077" style={{["--i" as string]: 7}} /></g>  {/* Frame 34287 */}
+        </g>
+      </svg>
+    </span>
+  );
+}
+
 /** My Work side panel: Thinking is the resting pose; she lights up (Ideating,
     sparkly eyes) for a moment each time a project folder opens
     (ProjectStack sets [data-idea] on .ph-projects). The hammer hand sits
@@ -122,19 +158,19 @@ export function ProcessDoodle() {
   return (
     <div className="ph-process" ref={root} data-in={shown || undefined} aria-hidden="true">
       {/* thought bubbles for elaborating on her thinking (placeholder text for now) */}
+      {/* the ideating panel (Frame 34280) fades in over the default navy panel */}
+      <IdeaPanel />
       <ThoughtBubbles />
       <div className="ph-process__art">
         {/* body + plank tilt together; the hands tilt later and less, so they trail */}
         <div className="ph-process__layer ph-process__lean">
-          <L src={thinking.src} className="ph-process__think" lazy />
-          <L src={ideating.src} className="ph-process__idea" lazy />
+          <Sheet src={sheetThink.src} className="ph-process__think" at={[-464.74, -139.67, 1467.39]} />
+          <Sheet src={sheetIdea.src} className="ph-process__idea" box={[1.087, 98.913]} at={[-464.74, -31.32, 1483.52]} />
+          <Sheet src={sheetSign.src} className="ph-process__sign" at={[-459.54, -146.74, 1467.39]} />
         </div>
         <div className="ph-process__layer ph-process__hands">
-          <L src={hammer.src} className="ph-process__hammer" lazy />
-          <L src={research.src} className="ph-process__list" lazy />
-        </div>
-        <div className="ph-process__layer ph-process__lean">
-          <L src={wipSign.src} className="ph-process__sign" lazy />
+          <Sheet src={sheetHammer.src} className="ph-process__hammer" at={[-464.74, -140.22, 1467.39]} />
+          <Sheet src={sheetList.src} className="ph-process__list" at={[-463.58, -139.67, 1467.39]} />
         </div>
       </div>
     </div>

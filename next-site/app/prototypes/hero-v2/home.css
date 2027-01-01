@@ -1887,3 +1887,245 @@ html:root .ph--figbg #ph-connect { margin-top: var(--fb-gc, 0px); }
 /* each exported SVG stays inside its own box: some carry overflow="visible" with an oversized
    foreignObject (Figma's angular-gradient strokes), which can paint a dark slab past the shape */
 .fbg div:has(> img) { overflow: clip; }
+
+/* ═══ Side panel from Figma (Dec 30): "Side panel" default (3022:21369) is a flat navy panel;
+   while a project is open she is ideating (3022:21453) and the panel lights up — lavender,
+   white speed lines and a pale dome behind her head (Frame 34280), drawn from the bottom up
+   so the dome always sits behind her. The drawing is her five layer sheets, cropped exactly
+   as in the frame. ═══ */
+html:root .ph-art-ph.ph-process-wrap { background: #363666; }
+.ph-sheet { overflow: hidden; }
+.ph-sheet img { position: absolute; display: block; max-width: none; user-select: none; pointer-events: none; }
+.ph-process__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: #918CE1 no-repeat center bottom / 100% auto; transition: opacity 320ms cubic-bezier(0.25, 1, 0.5, 1); }
+.ph-projects[data-idea] .ph-process__bg { opacity: 1; }
+.ph-process__art { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .ph-process__bg { transition: none; } }
+
+/* ── Figma backdrop view: light→dark cloud dissolve + window depth + idle life ── */
+.fbg__cloud { pointer-events: none; }
+.fbg__cloud img { position: absolute; top: 0; left: -1%; width: 102%; height: 100%; display: block; max-width: none; user-select: none; }
+.fbg__cloud-edge { } /* static: drifting a 1440×550 layer cost frames */
+@keyframes fbg-cloud { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+
+/* windows: an outlined back plate (stacked-panel depth), a lit top edge, a soft ambient pool */
+html:root .ph--figbg .ph-win {
+  box-shadow: 9px 11px 0 -2.3px #F6F5FF, 9px 11px 0 0 var(--ph-border), 0 34px 60px -26px rgb(40 44 150 / 0.45); }
+html:root .ph--figbg .ph-wt::before { box-shadow: none; }
+html:root .ph--figbg .ph-wt::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; translate: 11px 13px;
+  background: #DCDDFB; border: 2.5px solid var(--ph-border); border-radius: 14px;
+  -webkit-mask: linear-gradient(#000 calc(100% - 320px), transparent 100%); mask: linear-gradient(#000 calc(100% - 320px), transparent 100%); }
+html:root .ph--figbg .ph-wt__bar { box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.6); }
+html:root .ph--figbg .ph-win__bar { box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.75); }
+
+/* section labels: panel tab + the same stacked plate, and a slow idle bob */
+html:root .ph--figbg .ph-yellow {
+  box-shadow: 6px 7px 0 -2px #F6F5FF, 6px 7px 0 0 var(--ph-border), 0 18px 34px -18px rgb(40 44 150 / 0.4); }
+html:root .ph--figbg .ph-yellow::after { content: ""; position: absolute; left: 14px; top: -7px; width: 12px; height: 12px;
+  background: var(--ph-yellow); border: 2px solid var(--ph-border); border-radius: 2px; rotate: 8deg; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root .ph--figbg .ph-yellow { animation: fbg-bob 6.5s ease-in-out infinite; }
+  html:root .ph--figbg #ph-about .ph-yellow { animation-delay: -2.2s; }
+  html:root .ph--figbg #ph-connect .ph-yellow { animation-delay: -4.1s; }
+}
+@keyframes fbg-bob { 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .fbg__cloud-edge { animation: none; }
+}
+
+/* side panel centred on the browser height: the label leaves the flow (pinned at the top),
+   so the process panel's auto margins centre it in the full pinned column, not the space under the label */
+@media (min-width: 768px) {
+  html:root .ph--tools-side .ph-projects__sticky > :first-child { position: absolute; top: 75px; left: 0; }
+  html:root .ph--tools-side .ph-projects__sticky > .ph-process-wrap { margin-top: 0; margin-bottom: 0; translate: 0 -12px; } /* -12: half the offset frame below, so panel + frame read as centred */
+  /* two equal spacers centre the panel; the top one never shrinks past the label, so short windows push the panel down instead of under it */
+  html:root .ph--tools-side .ph-projects__sticky::before, html:root .ph--tools-side .ph-projects__sticky::after { content: ""; flex: 1 1 0; }
+  html:root .ph--tools-side .ph-projects__sticky::before { min-height: 140px; }
+  html:root .ph--tools-side .ph-projects__sticky { gap: 0; }
+}
+.fbg__cloud--hero img { scale: 1 -1; } /* flipped: night above, the clouds settle into the light Work field below (as in the Figma) */
+/* the night above the hero→Work clouds is the hero's own blue (same as its top band) */
+.fbg__cloud--hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 14%;
+  background: linear-gradient(180deg, transparent 30%, rgb(4 10 48 / 0.45)), linear-gradient(100deg, #3F4A80 0%, #22328A 42%, #0B1550 100%); }
+/* the hero's bottom letterbox band gives way to the cloud dissolve in this view (hard dark strip otherwise) */
+/* the hero has no bottom band of its own: its white strip stops where that band was, and the hero→Work fade
+   shows through there instead, so the fade itself is the hero's footer (visible on arrival) */
+html:root .ph--figbg .mh-band--bot { background: none; border-top-color: transparent; }
+html:root .ph--figbg .mh-hero { background: linear-gradient(#fff, #fff) top / 100% calc(100% - (50% - 341px * var(--mh-z, 1) - var(--mh-grow))) no-repeat; }
+
+.w3d { position: absolute; inset: 0; z-index: 4; pointer-events: none; } /* over the sections, under the nav (50) */
+.w3d__c { position: sticky; top: 0; display: block; width: 100%; height: 100vh; } /* sticky in a full-height box, not fixed: an ancestor's transform would pin a fixed canvas to the page top */
+
+/* 3D elements view: the HTML stays for layout, clicks and screen readers; its paint is hidden while three.js draws it */
+html:root .o3d-on [data-o3d="box"], html:root .o3d-on [data-o3d="box"] * { color: transparent !important; background-color: transparent !important; border-color: transparent !important; box-shadow: none !important; text-shadow: none !important; }
+html:root .o3d-on [data-o3d="box"] :is(img, svg) { opacity: 0 !important; }
+html:root .o3d-on [data-o3d="box"]::before, html:root .o3d-on [data-o3d="box"]::after { display: none !important; }
+html:root .o3d-on [data-o3d="art"] { background: transparent !important; box-shadow: none !important; }
+html:root .o3d-on [data-o3d="art"]::before, html:root .o3d-on [data-o3d="art"]::after { display: none !important; }
+html:root .o3d-on [data-o3d="art"] :is(.ph-sheet img, .ph-process__bg) { opacity: 0 !important; }
+html:root .o3d-on [data-o3d="icon"] { clip-path: inset(50%) !important; } /* hidden without touching opacity, which the 3D copy reads */
+html:root .ph--obj3d .ph-yellow { animation: none !important; } /* the 3D copy does its own bob */
+html:root .o3d-on [data-o3d="bubble"] { clip-path: inset(50%) !important; }
+/* only the toolkit reacts to the pointer in this view: the boxes and the panel drop their proximity drift */
+html:root .o3d-on :is([data-o3d="box"], [data-o3d="art"]) { translate: 0 0 !important; }
+html:root .o3d-on [data-o3d="raster"] { filter: opacity(0) !important; } /* hidden paint, but still hoverable and its opacity still readable */
+/* the crowd panel's top edge read as a hard cut across the night sky: feather it */
+.fbg [data-node-id="3066:22617"] { -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); }
+/* layering: hexagons float in front of the cloud dissolves, everything else stays behind them */
+.fbg > .fbg__l:has(> .fbg__cloud) { z-index: 1; }
+.fbg > .fbg__l:has(.fbg__hex) { z-index: 2; }
+html:root .ph--figbg .ph-art-ph.ph-process-wrap::after { content: none; } /* the pale rectangle behind the drawing, removed */
+/* Connect: no ground line; the walkers stand on the footer's top edge */
+html:root .ph--figbg .ph-cc__ground { display: none; }
+html:root .ph--figbg .ph-cc__strip { translate: 0 8px; }
+.fbg[data-on] .fbg__hex { animation-range: 0px var(--fb-max, 100%); }
+/* everything you can press shares the "Leave a note" look: butter fill, ink border, offset cyan plate, lift on hover */
+html:root .ph--figbg .ph-cc__foot nav { display: flex; gap: 14px; align-items: center; }
+html:root .ph--figbg :is(.ph-cc__foot nav a, .ph-opts button) {
+  border: 2.5px solid var(--ph-border); border-radius: 12px; background: var(--ph-yellow); color: var(--ph-ink-text);
+  box-shadow: 4px 5px 0 rgb(0 212 245 / 0.45); background-image: none; text-decoration: none;
+  transition: transform 160ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 160ms cubic-bezier(0.25, 1, 0.5, 1); }
+html:root .ph--figbg .ph-cc__foot nav a { display: inline-flex; align-items: center; height: 46px; padding: 0 22px; font: 700 var(--t-heading)/1 var(--ff-display); }
+html:root .ph--figbg .ph-opts button { height: auto; min-height: 34px; padding: 6px 12px; border-width: 2px; border-radius: 10px; box-shadow: 3px 4px 0 rgb(0 212 245 / 0.45); }
+html:root .ph--figbg :is(.ph-cc__foot nav a, .ph-opts button):hover { transform: translateY(-2px); box-shadow: 5px 7px 0 rgb(0 212 245 / 0.45); background: var(--ph-yellow); }
+html:root .ph--figbg :is(.ph-cc__foot nav a, .ph-opts button):active { transform: translateY(1px); box-shadow: 2px 3px 0 rgb(0 212 245 / 0.45); }
+@media (prefers-reduced-motion: reduce) { html:root .ph--figbg :is(.ph-cc__foot nav a, .ph-opts button) { transition: none; } }
+
+/* Dec 30: thought bubbles sit 28px lower, so the near bubble clears the "My Work!" label by about the
+   gap it used to leave above (the dot still lands left of the toolkit and above the head) */
+@media (min-width: 768px) {
+  html:root .ph .ph-think { translate: calc(179px / var(--z, 1) - 160.5px) calc(-60px / var(--z, 1) + 4px); } /* 24px higher again (Dec 31), over the larger doodle */
+}
+@media (min-width: 768px) and (max-width: 1279px) { html:root .ph .ph-think { translate: 18.5px -68px; } }
+
+/* Dec 30: the toolkit palette gets its own parallax: while the Work section scrolls past, it drifts
+   from 40px low to 40px high against the side panel, which holds still. Scroll-linked, so it moves
+   in the same frame as the scroll; off for reduced motion and on phones. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .ph--figbg .ph-projects { view-timeline-name: --work; }
+    .ph--figbg.ph--tools-palette .ph-tk { animation: tk-par linear both; animation-timeline: --work; animation-range: contain 0% contain 100%; will-change: translate; }
+  }
+}
+@keyframes tk-par { from { translate: 0 40px; } to { translate: 0 -40px; } }
+
+/* ═══ Dec 30: section fades after Kathleen's concept (replaces the procedural cloud dissolve + bokeh).
+   A smooth gradient whose edge rises to the right, her Cloud haze along that edge, her particle scattered over it. ═══ */
+.fbg__fade { pointer-events: none; }
+.fbg__fade::before { content: ""; position: absolute; inset: 0; }
+.fbg__fade--hero::before { background: linear-gradient(165deg, #010623 0%, #01082E 13%, #05135A 25%, #071E7E 35%, #1C37AA 45%, #3150D8 54%, #536FEA 63%, #91A8EE 74%, rgb(218 225 255 / 0.6) 86%, transparent 100%); } /* Kathleen's concept palette: deep saturated navy into royal blue */
+.fbg__fade--connect::before { background: linear-gradient(165deg, transparent 0%, rgb(218 225 255 / 0.5) 9%, #91A8EE 18%, #536FEA 27%, #3150D8 35%, #1C37AA 43%, #071E7E 52%, #05135A 60%, #01082E 68%, #010623 76%, #010623 100%); }
+.fbg__haze { position: absolute; display: block; max-width: none; rotate: 76deg; opacity: 0.6; user-select: none;
+  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent); mask: radial-gradient(closest-side, #000 55%, transparent); } /* the export cuts the blur at its frame: feathered */
+.fbg__fade--connect .fbg__haze { opacity: 0.55; }
+.fbg__pt { position: absolute; display: block; }
+.fbg__pt img { position: absolute; inset: -104.4%; width: 308.8%; height: 308.8%; max-width: none; display: block; user-select: none; }
+.fbg > .fbg__l:has(> .fbg__fade) { z-index: 1; }
+/* the slanted gradient reaches the box's far corners early: feather the open edge so no straight line shows */
+.fbg__fade--hero { -webkit-mask: linear-gradient(to top, transparent, #000 22%); mask: linear-gradient(to top, transparent, #000 22%); }
+.fbg__fade--connect { -webkit-mask: linear-gradient(to bottom, transparent, #000 20%); mask: linear-gradient(to bottom, transparent, #000 20%); }
+
+/* particles come alive like the walking crowd, minus the walk: each one stays in place, floats gently up and
+   down (about 10px on a 1440 screen) and fades in and out, on its own clock. transform/opacity only.
+   Reduced motion: still, fully lit. */
+@media (prefers-reduced-motion: no-preference) {
+  .fbg__pt { opacity: 0; animation: fbg-rise var(--pl, 12s) ease-in-out var(--pd, 0s) infinite; will-change: transform, opacity; }
+  .fbg__pt img { animation: fbg-sway var(--sw, 3.6s) ease-in-out var(--pd, 0s) infinite alternate; }
+}
+@keyframes fbg-rise { /* in place now: fades in, hovers, fades out (the up-and-down float is the inner bob) */
+  0% { opacity: 0; transform: scale(0.9); }
+  22% { opacity: 1; transform: scale(1); }
+  74% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.94); }
+}
+@keyframes fbg-sway { from { translate: 0 calc(var(--sx, 1) * 20px); } to { translate: 0 calc(var(--sx, 1) * -20px); } } /* gentle up-and-down float, no drift */
+/* the same life for Kathleen's particles already placed in the Work band (hero → Work and the Work field) */
+@media (prefers-reduced-motion: no-preference) {
+  .fbg__fl { animation: fbg-rise var(--pl, 12s) ease-in-out var(--pd, 0s) infinite; will-change: transform, opacity; }
+  .fbg__fl-in { animation: fbg-sway var(--sw, 3.6s) ease-in-out var(--pd, 0s) infinite alternate; }
+}
+
+/* ═══ Dec 30: ideating panel drawn inline (Doodles.tsx IdeaPanel). When a folder opens she lights up: the lilac
+   wash fades in, the pale dome swells up behind her, and the five dashed rays shoot out of the doodle, each as
+   one line, centre ray first, with a small rebound. Going back to thinking, they spring back into her (a
+   little pull outward, then in), outer rays first, before the wash and dome settle. transform/opacity only. ═══ */
+html:root .ph-process__bg { opacity: 1; background: none; overflow: hidden; transition: none; }
+.ph-process__bg::before { content: ""; position: absolute; inset: 0; background: #918CE1; opacity: 0; transition: opacity 300ms cubic-bezier(0.25, 1, 0.5, 1) 160ms; }
+.pb { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; overflow: visible; }
+.pb-wash { opacity: 0; transition: opacity 300ms cubic-bezier(0.25, 1, 0.5, 1) 160ms; }
+.pb-dome { transform-box: view-box; transform-origin: 222px 1017px; transform: translateY(240px) scaleX(0.82); opacity: 0;
+  transition: transform 380ms cubic-bezier(0.55, -0.35, 0.75, 0.5) 140ms, opacity 200ms ease-in 300ms; }
+.pb-ray { transform-box: view-box; transform-origin: 217px 440px; transform: scale(0); opacity: 0;
+  transition: transform 340ms cubic-bezier(0.5, -0.45, 0.75, 0.55) calc((2 - var(--r)) * 30ms),
+              opacity 120ms ease-in calc((2 - var(--r)) * 30ms + 220ms); } /* each ray moves as one line */
+.ph-projects[data-idea] .ph-process__bg::before, .ph-projects[data-idea] .pb-wash { opacity: 1; transition-delay: 0ms; }
+.ph-projects[data-idea] .pb-dome { transform: none; opacity: 1;
+  transition: transform 560ms cubic-bezier(0.34, 1.45, 0.5, 1) 40ms, opacity 160ms ease-out 40ms; }
+.ph-projects[data-idea] .pb-ray { transform: none; opacity: 1;
+  transition: transform 520ms cubic-bezier(0.34, 1.5, 0.55, 1) calc(120ms + var(--r) * 40ms),
+              opacity 140ms ease-out calc(120ms + var(--r) * 40ms); }
+@media (prefers-reduced-motion: reduce) {
+  .ph-process__bg::before, .pb-wash, .pb-dome, .pb-ray,
+  .ph-projects[data-idea] :is(.pb-wash, .pb-dome, .pb-ray), .ph-projects[data-idea] .ph-process__bg::before { transition: opacity 200ms ease-out !important; transform: none !important; }
+}
+
+/* hexagons fade out and back in again (as in the earlier hero field), each on its own 12–19s clock and
+   offset so the cluster never empties at once; on the child, so the scroll drift on .fbg__hex is untouched */
+@media (prefers-reduced-motion: no-preference) {
+  .fbg__hex > div { animation: fbg-hexfade var(--hd, 15s) ease-in-out var(--hl, 0s) infinite; }
+}
+@keyframes fbg-hexfade { 0% { opacity: 0; scale: 0.94; } 18% { opacity: 1; scale: 1; } 66% { opacity: 1; scale: 1; } 86%, 100% { opacity: 0; scale: 0.97; } }
+
+/* Dec 30: the doodle sits a little below the panel's bottom edge and that edge now clips it (overflow hidden
+   at the bottom only), so the hop between thinking and ideating never shows where the drawing ends */
+@media (min-width: 768px) {
+  .ph-process { clip-path: inset(-400px -400px 0 -400px); }
+  .ph-process__art { margin-bottom: -2px; } /* plank top up at the line Kathleen marked, +10px */
+}
+/* Dec 30: the two bubbles spread apart, the near one 30px right, the far one 30px left and 10px up (margins, since the float uses translate) */
+@media (min-width: 768px) {
+  html:root .ph .ph-think__part--b { margin-left: 30px; }
+  html:root .ph .ph-think__part--a { margin-left: -35px; margin-top: -15px; } /* was -5px / -5px: 30px left, 10px up */
+}
+@media (min-width: 768px) and (max-width: 1407px) {
+  html:root .ph .ph-think__part--b { margin-left: 2px; } /* narrower screens: the browser window sits right beside it, so it shifts less */
+}
+/* the project browser sits about 24px further right, giving the near bubble room beside it (the side column stays put) */
+@media (min-width: 768px) {
+  html:root .ph--tools-side .ph-projects__main { translate: 34px 0; } /* lands ~24px on screen (the browser is zoomed) */
+}
+/* the Hero→Work placeholder wash from the Figma (3056:21841) is retired: the hero→Work fade replaces it, and it
+   showed as a stray light band under the hero whenever the night below started late */
+.fbg [data-node-id="3056:21841"], .fbg__placeholder { display: none; }
+
+/* Dec 31: everything floating in the backdrop a size down, each around its own centre so the layout holds:
+   hexagons to 75%, particles to 70%, the three ribbon lines 85% as wide */
+.fbg__hex { scale: 0.75; }
+.fbg__pt, .fbg__fl { scale: 0.7; }
+/* ribbons: slimmer across the page (the sweep's width) but still full length, so their ends never come into view */
+.fbg :is([data-node-id="3061:22596"], [data-node-id="3061:22600"], [data-node-id="3061:22598"]) > div > div { scale: 1 0.85; }
+
+/* Dec 31: the visual panel ~15% shorter than it was, taken off its empty top; ≥768 */
+@media (min-width: 768px) {
+  html:root .ph-projects__sticky > .ph-process-wrap { min-height: calc(180px + 330px / min(1, var(--z, 1))); }
+  /* the panel keeps its old bottom edge (it shrinks from the top), so the doodle, bubbles and toolkit stay where they were */
+  html:root .ph--tools-side .ph-projects__sticky > .ph-process-wrap { translate: 0 calc(-12px + 20px + 25px / min(1, var(--z, 1)) + 64px); } /* +64px (Dec 31): the whole panel group sits lower, clear of "My Work!" */
+}
+/* the doodle 12% larger, grown from its bottom centre, so she fills about the lower half of the shorter panel */
+@media (min-width: 768px) {
+  html:root .ph--figbg .ph-process__art { scale: 1.12; transform-origin: 50% 100%; }
+}
+/* the dome and rays sit higher, clear above the larger doodle (the dome's fill runs 200 units deeper in
+   Doodles.tsx so nothing opens up at the panel's foot) */
+@media (min-width: 768px) {
+  html:root .ph--figbg :is(.pb-dome, .pb-rays) { translate: 0 -160px; }
+}
+@media (min-width: 768px) { html:root .ph .ph-think__part--dot { margin-top: -14px; } } /* the trail's dot clears the plank */
+@media (min-width: 768px) and (max-width: 1407px) {
+  html:root .ph .ph-think { translate: calc(179px / var(--z, 1) - 160.5px) calc(-60px / var(--z, 1) + 30px); } /* narrower: the label sits closer, so the bubbles lift less */
+  html:root .ph--figbg .ph-process__art { scale: 1.06; } /* and the doodle grows less */
+  html:root .ph .ph-think__part--dot { margin-top: -14px; }
+}
+@media (min-width: 1600px) {
+  html:root .ph .ph-think { translate: calc(179px / var(--z, 1) - 160.5px) calc(-60px / var(--z, 1) - 26px); } /* wide: more room under the label, the doodle is bigger */
+}

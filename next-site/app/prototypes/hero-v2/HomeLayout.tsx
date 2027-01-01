@@ -52,10 +52,10 @@ function Divider({ seed }: { seed: number }) {
   );
 }
 
-export default function HomeLayout({ sky = false, manhua = false, cardMinis = false, fix = false, tools, figmaBg = false }: { sky?: boolean; manhua?: boolean; cardMinis?: boolean; fix?: boolean; tools?: "palette" | "tabs" | "strip"; figmaBg?: boolean }) {
+export default function HomeLayout({ sky = false, manhua = false, cardMinis = false, fix = false, tools, figmaBg = false, obj3d = false }: { sky?: boolean; manhua?: boolean; cardMinis?: boolean; fix?: boolean; tools?: "palette" | "tabs" | "strip"; figmaBg?: boolean; obj3d?: boolean }) {
   return (
-    <div className={`ph${sky ? " ph--sky" : ""}${manhua ? " ph--manhua" : ""}${cardMinis ? " ph--card-minis" : ""}${fix ? " ph--fix" : ""}${tools ? ` ph--tools-side ph--tools-${tools}` : ""}${figmaBg ? " ph--figbg" : ""}`}>
-      {figmaBg ? <FigmaBackdrop /> : <PageFlow />}
+    <div className={`ph${sky ? " ph--sky" : ""}${manhua ? " ph--manhua" : ""}${cardMinis ? " ph--card-minis" : ""}${fix ? " ph--fix" : ""}${tools ? ` ph--tools-side ph--tools-${tools}` : ""}${figmaBg ? " ph--figbg" : ""}${obj3d ? " ph--obj3d" : ""}`}>
+      {figmaBg ? <FigmaBackdrop obj3d={obj3d} /> : <PageFlow />}
       <ScaleFit />
       <TopNav />
       <SectionReveal />

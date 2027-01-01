@@ -10,47 +10,66 @@ A B2B2C Consumer App with Features Built Upon Identified Competitor Gaps and Sta
 
 ## Outcome
 
-**Handed off a set of must-have features to inline's development team,** alongside research findings for justification, in a written product direction report.
+**Presented and handed off a set of must-have features to inline's CEO and development team** in a written product direction report.
 
 Summer 2026 · 10 weeks inline internship → Handoff
 
-The report bundled a competitive audit, gap analysis, and interactive prototype focused on one use case, describing the must-have features that support Pop’s market position.
+The handed off report bundled a competitive audit, gap analysis, and interactive prototype focused on one use case with particular factors cemented, describing the must-have features to support a unique app market position.
 
 ## Overview
 
-inline's current project is an early-stage consumer product exploration from inline, a Taipei restaurant-technology company whose core business is a B2B reservation, waitlist, and table-management platform serving thousands of restaurants across Asia-Pacific. This project marks inline's step from pure B2B into B2B2C.
+The project marks inline's step from pure B2B into B2B2C through an early-stage consumer product exploration for an app currently in development.
+
+**[Image : Before B2B, now B2B2C]**
+
+## Company Context
+
+inline is a Taipei B2B company whose reservation, waitlist, and table-management platforms serve thousands of restaurants across Asia-Pacific.
+
+**[Image : icons of reservation, waitlist, and table-management]**
 
 ### My Role
 
-I worked remotely with inline’s Product team in Taiwan as the sole designer on one branch, alongside a parallel branch of the internship. My focus was bringing an outside perspective on the market through competitive research, gap analysis, concept design, and usability testing, ideating features for the product to succeed within the existing market.
+I worked remotely with inline’s Product team in Taiwan as the sole researcher and designer on one branch, alongside a parallel branch.
+
+My focus was bringing a market perspective through competitive research, gap analysis, concept design, and usability testing.
+
+**[Image : 2 branches of work with workload differing from other branch]**
 
 ## Researching
 
 ### Mapping the Competitive Landscape
 
-I applied one competitive-analysis framework across three competitor apps, auditing the flows.
+I applied a competitive-analysis framework across three competitor apps, auditing the core flows.
+
+**[Image : How does the app's feature flows assist or impede the users progression of their goals while utilizing the app]**
+
 
 ### Gap Analysis with Category Discipline
 
-I cross-referenced each competitor’s weaknesses against the parallel branch’s proposed features. Weaknesses still left open became the opportunity gaps for Pop’s features to build upon.
+I cross-referenced each competitor’s weaknesses against the parallel branch’s proposed features. Weaknesses still left completely open became my opportunity gaps to focus on for the app's core features direction.
 
-- Already addressed
+**[Image : 
+- rmr to maintain / refine 
+- Already addressed 
 
 - Partially addressed
 
-- Left open → opportunity gap
+- Left open → opportunity gap highlighted
+
+]**
 
 ## Designing
 
 ### Ideating Scenario
 
-To keep feedback focused, the user scenario centered on coordinating an event under uncertainty. From it I ideated the user flow and decided how each feature would be integrated into the prototype.
+To keep feedback focused, the user scenario centered on coordinating an event under uncertainty. From it, I ideated the user flow and decided how each feature would be integrated into the prototype and the user flow.
 
 Base user flow **+ 4** features mapped onto the coordination scenario
 
 ### Prototyping
 
-With a small window before testing, I built the flow’s core interactivity with AI-assisted prototyping tools, starting in Figma Make, then moving to Google AI Studio, whose daily credit limits better suited the pace of iterating between test rounds.
+I built the app prototype, starting in Figma Make, then moving to Google AI Studio, as its daily credit limits better suited needed pace of iterating between test rounds.
 
 Once testing was done, I adapted the prototype back into Figma so access to my materials was centralized with the parallel branch’s, where the rest of the team’s work already lived.
 
@@ -68,9 +87,9 @@ Each session opened with warm-up questions, walked the tester through the protot
 
 ### Addressing Insights and Feedback with Iterations
 
-After each sprint I identified iterations to implement and tweaked the protocol to probe them, so every sprint tested a prototype that had already answered the last one.
+After each sprint, I implemented iterations, so every sprint tested a prototype that answered the last. In the final rounds, I shifted from refining flow efficiency to how features work together for retention.
 
-UI feedback → Feature expansion for flexibility in other user scenarios and continued usage
+** [Image: UI feedback → Feature expansion for flexibility in other user scenarios and continued usage] **
 
 Of the four features carried into the initial prototype, **I deemed three pivotal** for directly contributing to the app’s unique position within the market.
 
@@ -78,7 +97,7 @@ Of the four features carried into the initial prototype, **I deemed three pivota
 
 ### Distinguishing Categories of Competitors
 
-During the project’s research phase, I recognized that a rigorous gap analysis requires determination of the scope’s limitations. While conducting the competitive audit, I realized that some of the audited competitors had differing overlaps of identity compared to Pop. As a result, I had to distinguish the scope of direct competitors in context to Pop’s focus before building the gap analysis, so a gap of a competitor would not automatically be counted as a gap for Pop if it were to be an outside-of-scope gap.
+During the project’s research phase, I recognized that a rigorous gap analysis requires determination of the scope’s limitations. While conducting the competitive audit, I realized that some of the audited competitors had differing overlaps of identity compared to the app. As a result, I had to distinguish the scope of direct competitors in context to the app’s focus before building the gap analysis, so a gap of a competitor would not automatically be counted as a gap for the app if it were to be an outside-of-scope gap.
 
 ### Priorities in Implementation with AI
 
