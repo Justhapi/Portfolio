@@ -1,8 +1,7 @@
 /* Case study content — generated from case-studies-md revise/04-pop-by-inline.md. Do not hand-edit; regenerate. */
-import i0 from "./images/Final_Prototype.webp";
-import i1 from "./images/v2/pop-flow.webp";
-import i2 from "./images/Pop_Test_Initial.webp";
-import i3 from "./images/Pop_Test_Final.webp";
+import i0 from "./images/v2/pop-flow.webp";
+import i1 from "./images/Pop_Test_Initial.webp";
+import i2 from "./images/Pop_Test_Final.webp";
 
 const data = {
  "slug": "inline",
@@ -28,16 +27,16 @@ const data = {
     "outcome": "Presented and handed off a set of must-have features to inline's CEO and development team.",
     "stats": [
      [
+      "3",
+      "Analyzed Competitors"
+     ],
+     [
       "8",
       "Usability Sessions"
      ],
      [
-      "3",
-      "Competitors Analyzed"
-     ],
-     [
-      "3 of 4",
-      "Features Deemed Pivotal"
+      "4",
+      "Features Handed Off"
      ]
     ]
    }
@@ -48,7 +47,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "The presentation was elaborated upon a report bundling my competitor research and prototype used to identify the must-have features for an app to succeed among competitors with a unique market position."
+   "h": "The presentation was built on a report combining my competitor research with the prototype I tested with potential users to identify which features the app needed to stand out among competitors."
   },
   {
    "t": "img",
@@ -56,7 +55,7 @@ const data = {
    "kind": "viz",
    "viz": {
     "kind": "flow",
-    "title": "",
+    "title": "Project process",
     "cols": [
      {
       "items": [
@@ -82,17 +81,6 @@ const data = {
    }
   },
   {
-   "t": "img",
-   "note": "Final prototype, blurred for NDA",
-   "kind": "site",
-   "src": [
-    i0
-   ],
-   "alt": [
-    "Final prototype, blurred for NDA"
-   ]
-  },
-  {
    "t": "h2",
    "h": "Context about inline",
    "id": "context-about-inline",
@@ -107,38 +95,12 @@ const data = {
    "h": "The project marked inline's step from pure B2B into B2B2C through an early-stage consumer product exploration for an app currently in development, focusing on a singular yet highly common scenario with particular factors cemented."
   },
   {
-   "t": "img",
-   "note": "diagram",
-   "kind": "viz",
-   "viz": {
-    "kind": "flow",
-    "title": "",
-    "cols": [
-     {
-      "items": [
-       "Early App Development"
-      ]
-     },
-     {
-      "items": [
-       "Determined Scenario with Concrete Factors"
-      ]
-     },
-     {
-      "items": [
-       "Consumer Facing"
-      ]
-     }
-    ]
-   }
+   "t": "p",
+   "h": "<strong>My role:</strong> From May to July, I joined inline’s Product team on an ongoing project as the sole researcher and designer of one branch, working alongside a parallel branch."
   },
   {
    "t": "p",
-   "h": "<strong>My role:</strong> From May to July, I joined inline’s Product team, specifically in an on-going project as the sole researcher and designer with one branch while communicating with a parallel branch."
-  },
-  {
-   "t": "p",
-   "h": "My focus was applying an existing market understanding to determine features for the app to succeed within the existing market."
+   "h": "My focus was identifying how current competitors succeed within the market to decide which features would help inline's app succeed in it."
   },
   {
    "t": "h2",
@@ -153,10 +115,16 @@ const data = {
   {
    "t": "img",
    "note": "\"How does the app provide value for its users and stakeholders in effectiveness and reusage?\"",
+   "kind": "quote",
+   "q": "How does the app provide value for its users and stakeholders in effectiveness and reusage?"
+  },
+  {
+   "t": "img",
+   "note": "diagram",
    "kind": "viz",
    "viz": {
     "kind": "flow",
-    "title": "How does the app provide value for its users and stakeholders in effectiveness and reusage?",
+    "title": "",
     "cols": [
      {
       "items": [
@@ -192,11 +160,17 @@ const data = {
   },
   {
    "t": "img",
+   "note": "\"How do the app's feature flows assist or impede the user's progression toward their goals?\"",
+   "kind": "quote",
+   "q": "How do the app's feature flows assist or impede the user's progression toward their goals?"
+  },
+  {
+   "t": "img",
    "note": "Gap analysis: \"How do the app's feature flows assist or impede the user's progression toward their goals?\" → already addressed · maintain / refine · partially addressed · left open → opportunity gap",
    "kind": "viz",
    "viz": {
     "kind": "flow",
-    "title": "How do the app's feature flows assist or impede the user's progression toward their goals?",
+    "title": "",
     "cols": [
      {
       "items": [
@@ -254,7 +228,7 @@ const data = {
     "blurred": true,
     "items": []
    },
-   "img": i1
+   "img": i0
   },
   {
    "t": "h3",
@@ -310,42 +284,12 @@ const data = {
    "h": "I facilitated 8 usability sessions across 3 sprints of 2–3 participants each, with 10 feature iterations between sprints. Each session opened with warm-up questions, walked the tester through the prototype’s flows, then probed for feedback on each flow."
   },
   {
-   "t": "row",
-   "items": [
-    {
-     "t": "img",
-     "note": "Initial prototype, blurred for NDA",
-     "kind": "site",
-     "src": [
-      i2
-     ],
-     "alt": [
-      "Initial prototype, blurred for NDA"
-     ],
-     "label": "Initial"
-    },
-    {
-     "t": "img",
-     "note": "Finalized prototype, blurred for NDA",
-     "kind": "site",
-     "src": [
-      i3
-     ],
-     "alt": [
-      "Finalized prototype, blurred for NDA"
-     ],
-     "label": "Finalized"
-    }
-   ],
-   "seq": true
-  },
-  {
    "t": "img",
    "note": "diagram",
    "kind": "viz",
    "viz": {
     "kind": "flow",
-    "title": "",
+    "title": "Usability test protocol",
     "cols": [
      {
       "items": [
@@ -377,28 +321,38 @@ const data = {
   },
   {
    "t": "p",
-   "h": "After every 3-4 sprints, I implemented the core iterations needed. Nearing the last few rounds of testing, I went from refining the flow for user efficency to identifying how features could better flow with each other particularly in user retention."
+   "h": "After every 3-4 sprints, I implemented the core iterations needed. Nearing the last few rounds of testing, I went from refining the flow for user efficiency to identifying how features could better flow with each other particularly in user retention."
   },
   {
-   "t": "img",
-   "note": "diagram",
-   "kind": "viz",
-   "viz": {
-    "kind": "flow",
-    "title": "",
-    "cols": [
-     {
-      "items": [
-       "User Flow Refinement"
-      ]
-     },
-     {
-      "items": [
-       "Feature Expansions"
-      ]
-     }
-    ]
-   }
+   "t": "row",
+   "items": [
+    {
+     "t": "img",
+     "note": "Initial prototype, blurred for NDA",
+     "kind": "site",
+     "src": [
+      i1
+     ],
+     "alt": [
+      "Initial prototype, blurred for NDA"
+     ],
+     "label": "Initial"
+    },
+    {
+     "t": "img",
+     "note": "Finalized prototype, blurred for NDA",
+     "kind": "site",
+     "src": [
+      i2
+     ],
+     "alt": [
+      "Finalized prototype, blurred for NDA"
+     ],
+     "label": "Finalized"
+    }
+   ],
+   "seq": true,
+   "title": "Prototype before and after"
   },
   {
    "t": "h2",
@@ -415,10 +369,6 @@ const data = {
    "h": "Of the four features carried into the initial prototype, <strong>I deemed three as pivotal</strong> for directly contributing to the app’s unique position within the market."
   },
   {
-   "t": "p",
-   "h": "This was due to all but one being able to assist with user retention of app in addition to the core focus of accomplishing in navigating the main scenario"
-  },
-  {
    "t": "h2",
    "h": "Takeaways",
    "id": "takeaways",
@@ -430,7 +380,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "During the project’s research phase, I recognized that a rigorous gap analysis requires determination of the scope’s limitations. While conducting the competitive audit, I realized that some of the audited competitors had differing overlaps of identity compared to Pop. As a result, I had to distinguish the scope of direct competitors in context to Pop’s focus before building the gap analysis, so a gap of a competitor would not automatically be counted as a gap for Pop if it were to be an outside-of-scope gap."
+   "h": "During the project’s research phase, I recognized that a rigorous gap analysis requires determination of the scope’s limitations. While conducting the competitive audit, I realized that some of the audited competitors had differing overlaps of identity compared to the app. As a result, I had to distinguish the scope of direct competitors in context to the app’s focus before building the gap analysis, so a gap of a competitor would not automatically be counted as a gap for the app if it were to be an outside-of-scope gap."
   },
   {
    "t": "h3",

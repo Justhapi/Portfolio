@@ -17,7 +17,7 @@ type Block =
   | { t: "p"; h: string }
   | { t: "h2" | "h3" | "h4"; h: string; rv?: string; id?: string; nav?: string }
   | { t: "ul"; items: string[] }
-  | { t: "row"; items: ImgBlock[]; seq?: boolean }
+  | { t: "row"; items: ImgBlock[]; seq?: boolean; title?: string }
   | ImgBlock;
 export type CaseData = { slug: string; title: string; meta: string; sub: string; nda: string | null; cover: string | null; blocks: Block[] };
 
@@ -93,6 +93,8 @@ export default function Case({ data, current, next }: { data: CaseData; current?
               })}</div>;
             })()
           : <div key={key} className={`case-image-row cv2-row cv2-row--${Math.min(b.items.length, 4)}`}>{b.items.map(cell)}</div>;
+        // A titled row gets the same header and rule as the diagrams.
+        if (b.title) node = <div key={key} className="viz viz-card cv2-row-card"><p className="viz-title" dangerouslySetInnerHTML={{ __html: arr(b.title) }} />{node}</div>;
         break;
       }
       case "img": {

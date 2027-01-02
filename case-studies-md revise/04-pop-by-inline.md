@@ -15,21 +15,21 @@ A B2B2C Consumer App with Features Built Upon Identified Competitor Gaps and Sta
 *[Image: impact strip]*
 
 > **Visual text (as live):**
+> - **3** Analyzed Competitors
 > - **8** Usability Sessions
-> - **3** Competitors Analyzed
-> - **3 of 4** Features Deemed Pivotal
+> - **4** Features Handed Off
 
 At the end of the internship, I **presented and handed off a set of must-have features to inline's development team and CEO.** 
 
-The presentation was elaborated upon a report bundling my competitor research and prototype used to identify the must-have features for an app to succeed among competitors with a unique market position.
+The presentation was built on a report combining my competitor research with the prototype I tested with potential users to identify which features the app needed to stand out among competitors. **[to review: Claude rewrite]**
 
 > **Visual text (as live):**
+> **Project process**
 > - Column 1: Competitive research
 > - Column 2: Gap analysis
 > - Column 3: Concept design
 > - Column 4: Usability testing
 
-*[Image: Final prototype, blurred for NDA]*
 
 ## Context about inline [nav: Overview]
 
@@ -37,13 +37,9 @@ inline is known as a B2B technology company that assists restaurants primarily w
 
 The project marked inline's step from pure B2B into B2B2C through an early-stage consumer product exploration for an app currently in development, focusing on a singular yet highly common scenario with particular factors cemented.
 
-> - Column 1: Early App Development
-> - Column 2: Determined Scenario with Concrete Factors
-> - Column 3: Consumer Facing
+**My role:** From May to July, I joined inline’s Product team on an ongoing project as the sole researcher and designer of one branch, working alongside a parallel branch. **[to review: Claude rewrite]**
 
-**My role:** From May to July, I joined inline’s Product team, specifically in an on-going project as the sole researcher and designer with one branch while communicating with a parallel branch. 
-
-My focus was applying an existing market understanding to determine features for the app to succeed within the existing market.
+My focus was identifying how current competitors succeed within the market to decide which features would help inline's app succeed in it. **[to review: Claude rewrite]**
 
 ## Weaknesses still left open became the opportunity gaps [nav: Researching]
 
@@ -61,10 +57,11 @@ After the audit, I cross-referenced each competitor’s strengths and weaknesses
 
 Weaknesses still left completely open became my opportunity gaps to focus on for the app's core features direction.
 
+*[Image: "How do the app's feature flows assist or impede the user's progression toward their goals?"]*
+
 *[Image: Gap analysis: "How do the app's feature flows assist or impede the user's progression toward their goals?" → already addressed · maintain / refine · partially addressed · left open → opportunity gap]*
 
 > **Visual text (as live):**
-> **How do the app's feature flows assist or impede the user's progression toward their goals?**
 > - Column 1: Competitor audit
 > - Column 2: Pain point assessment: In regards to features ideated by the parallel branch
 > - Column 3: Already addressed | Maintain / refine | Partially addressed | Left open → opportunity gap: Became the focus of the app's core features direction
@@ -98,35 +95,33 @@ Once testing was done, I adapted the prototype back into Figma so access to my m
 
 I facilitated 8 usability sessions across 3 sprints of 2–3 participants each, with 10 feature iterations between sprints. Each session opened with warm-up questions, walked the tester through the prototype’s flows, then probed for feedback on each flow.
 
-- *[Image: Pop_Test_Initial.webp · Initial prototype, blurred for NDA]*
-> **Label:** Initial
-- *[Image: Pop_Test_Final.webp · Finalized prototype, blurred for NDA]*
-> **Label:** Finalized
-> **Row:** sequence
-
+> **Visual text (as live):**
+> **Usability test protocol**
 > - Column 1: User Screening
 > - Column 2: User Flow A Walkthrough
 > - Column 3: User Flow A Feedback
 > - Column 4: User Flow B Walkthrough
 > - Column 5: User Flow B Feedback
 
-After every 3-4 sprints, I implemented the core iterations needed. Nearing the last few rounds of testing, I went from refining the flow for user efficency to identifying how features could better flow with each other particularly in user retention.
+After every 3-4 sprints, I implemented the core iterations needed. Nearing the last few rounds of testing, I went from refining the flow for user efficiency to identifying how features could better flow with each other particularly in user retention.
 
-> - Column 1: User Flow Refinement
-> - Column 2: Feature Expansions
+- *[Image: Pop_Test_Initial.webp · Initial prototype, blurred for NDA]*
+> **Label:** Initial
+- *[Image: Pop_Test_Final.webp · Finalized prototype, blurred for NDA]*
+> **Label:** Finalized
+> **Row:** sequence
+> **Title:** Prototype before and after
 
 ## Report Centralization
 ### Three of four features were pivotal to the app's market position
 
-Of the four features carried into the initial prototype, **I deemed three as pivotal** for directly contributing to the app’s unique position within the market. 
-
-This was due to all but one being able to assist with user retention of app in addition to the core focus of accomplishing in navigating the main scenario
+Of the four features carried into the initial prototype, **I deemed three as pivotal** for directly contributing to the app’s unique position within the market.
 
 ## Takeaways
 
 ### Distinguishing Categories of Competitors
 
-During the project’s research phase, I recognized that a rigorous gap analysis requires determination of the scope’s limitations. While conducting the competitive audit, I realized that some of the audited competitors had differing overlaps of identity compared to Pop. As a result, I had to distinguish the scope of direct competitors in context to Pop’s focus before building the gap analysis, so a gap of a competitor would not automatically be counted as a gap for Pop if it were to be an outside-of-scope gap.
+During the project’s research phase, I recognized that a rigorous gap analysis requires determination of the scope’s limitations. While conducting the competitive audit, I realized that some of the audited competitors had differing overlaps of identity compared to the app. As a result, I had to distinguish the scope of direct competitors in context to the app’s focus before building the gap analysis, so a gap of a competitor would not automatically be counted as a gap for the app if it were to be an outside-of-scope gap.
 
 ### Priorities in Implementation with AI
 
