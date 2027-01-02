@@ -25,7 +25,7 @@ const data = {
   },
   {
    "t": "img",
-   "note": "After the concept was handed off, the sponsor's product team then moved the AI maintenance agent concept into beta a month after. Spring 2026 · Sponsor platform → Concept Prototype · Beta Development 6 user interviews · 8 themes the agent had to address · 6 concepts → 1 agentic system",
+   "note": "impact strip",
    "kind": "viz",
    "viz": {
     "kind": "impact",

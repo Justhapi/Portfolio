@@ -1,20 +1,19 @@
 /* Case study content — generated from case-studies-md revise/01-frogslayer-kiosk-guidelines.md. Do not hand-edit; regenerate. */
-import i0 from "./images/Guidelines.webp";
-import i1 from "./images/Journey_Map.webp";
-import i2 from "./images/Final_Prototype.webp";
-import i3 from "./images/v2/fs-desk.webp";
-import i4 from "./images/v2/fs-comp.webp";
-import i5 from "./images/v2/fs-int.webp";
-import i6 from "./images/v2/fs-obs.webp";
-import i7 from "./images/Base_Wireframes.webp";
-import i8 from "./images/Upsell_Iteration.webp";
-import i9 from "./images/Reset_Iteration.webp";
-import i10 from "./images/Card_Load_Iteration.webp";
-import i11 from "./images/Loyalty_Round_1_Iteration.webp";
-import i12 from "./images/Final_Start.webp";
-import i13 from "./images/Final_Member.webp";
-import i14 from "./images/Final_Pay.webp";
-import i15 from "./images/Final_Dispensing.webp";
+import i0 from "./images/Final_Start.webp";
+import i1 from "./images/Final_Member.webp";
+import i2 from "./images/Final_Pay.webp";
+import i3 from "./images/Final_Dispensing.webp";
+import i4 from "./images/v2/fs-desk.webp";
+import i5 from "./images/v2/fs-comp.webp";
+import i6 from "./images/v2/fs-int.webp";
+import i7 from "./images/v2/fs-obs.webp";
+import i8 from "./images/Base_Wireframes.webp";
+import i9 from "./images/Upsell_Iteration.webp";
+import i10 from "./images/Reset_Iteration.webp";
+import i11 from "./images/Card_Load_Iteration.webp";
+import i12 from "./images/Loyalty_Round_1_Iteration.webp";
+import i13 from "./images/Guidelines.webp";
+import i14 from "./images/Journey_Map.webp";
 
 const data = {
  "slug": "frogslayer",
@@ -32,7 +31,7 @@ const data = {
   },
   {
    "t": "img",
-   "note": "Frogslayer extended the partnership with the Purdue UXD Experience Studio to expand the guideline set past our initial handoff. Fall 2025 · Purdue UXD Experience Studio → Handoff · Continued partnership 19 test sessions · 3 rounds of moderated testing · 6 iterations between rounds",
+   "note": "impact strip",
    "kind": "viz",
    "viz": {
     "kind": "impact",
@@ -67,10 +66,10 @@ const data = {
    "items": [
     {
      "t": "img",
+     "note": "Final flow screen 01 Start",
      "kind": "site",
-     "note": "01 Start",
      "src": [
-      i12
+      i0
      ],
      "alt": [
       "Final flow screen 01 Start"
@@ -79,10 +78,10 @@ const data = {
     },
     {
      "t": "img",
+     "note": "Final flow screen 02 Member upsell",
      "kind": "site",
-     "note": "02 Member upsell",
      "src": [
-      i13
+      i1
      ],
      "alt": [
       "Final flow screen 02 Member upsell"
@@ -91,10 +90,10 @@ const data = {
     },
     {
      "t": "img",
+     "note": "Final flow screen 03 Payment",
      "kind": "site",
-     "note": "03 Payment",
      "src": [
-      i14
+      i2
      ],
      "alt": [
       "Final flow screen 03 Payment"
@@ -103,10 +102,10 @@ const data = {
     },
     {
      "t": "img",
+     "note": "Final flow screen 04 Dispensing",
      "kind": "site",
-     "note": "04 Dispensing",
      "src": [
-      i15
+      i3
      ],
      "alt": [
       "Final flow screen 04 Dispensing"
@@ -230,7 +229,7 @@ const data = {
      ]
     ]
    },
-   "img": i3
+   "img": i4
   },
   {
    "t": "img",
@@ -256,7 +255,7 @@ const data = {
      ]
     ]
    },
-   "img": i4
+   "img": i5
   },
   {
    "t": "img",
@@ -282,7 +281,7 @@ const data = {
      ]
     ]
    },
-   "img": i5
+   "img": i6
   },
   {
    "t": "img",
@@ -308,7 +307,7 @@ const data = {
      ]
     ]
    },
-   "img": i6
+   "img": i7
   },
   {
    "t": "p",
@@ -358,7 +357,7 @@ const data = {
    "note": "Wireframed user flow addressing the significant pain points from user observations.",
    "kind": "site",
    "src": [
-    i7
+    i8
    ],
    "alt": [
     "Wireframed user flow addressing the significant pain points from user observations."
@@ -409,7 +408,7 @@ const data = {
    "note": "Before and after of the loyalty pop-up — original tiers A/B with unclear pricing on the left, upsells-only version with clarified prices on the right.",
    "kind": "site",
    "src": [
-    i8
+    i9
    ],
    "alt": [
     "Before and after of the loyalty pop-up — original tiers A/B with unclear pricing on the left, upsells-only version with clarified prices on the right."
@@ -432,7 +431,7 @@ const data = {
    "note": "Before and after of the interface — original screen with the unused reset button on the left, the same screen with a sign-in button in its place on the right.",
    "kind": "site",
    "src": [
-    i9
+    i10
    ],
    "alt": [
     "Before and after of the interface — original screen with the unused reset button on the left, the same screen with a sign-in button in its place on the right."
@@ -470,7 +469,7 @@ const data = {
    "note": "Before and after of the card-loading selection page — original crowded layout on the left, simplified version on the right.",
    "kind": "site",
    "src": [
-    i10
+    i11
    ],
    "alt": [
     "Before and after of the card-loading selection page — original crowded layout on the left, simplified version on the right."
@@ -481,7 +480,7 @@ const data = {
    "note": "Before and after of the loyalty-program introduction — original in-flow prompt on the left, the new pop-up with tiers and deals on the right.",
    "kind": "site",
    "src": [
-    i11
+    i12
    ],
    "alt": [
     "Before and after of the loyalty-program introduction — original in-flow prompt on the left, the new pop-up with tiers and deals on the right."
@@ -516,20 +515,20 @@ const data = {
     ],
     "items": [
      {
-      "to": "Give one instruction at a time",
-      "from": "One-at-a-time instructions felt intuitive"
+      "from": "One-at-a-time instructions felt intuitive",
+      "to": "Give one instruction at a time"
      },
      {
-      "to": "Put key information at the top of membership prompts",
-      "from": "“Join for Free” missed while skimming"
+      "from": "“Join for Free” missed while skimming",
+      "to": "Put key information at the top of membership prompts"
      },
      {
-      "to": "Show cost transparently on membership prompts",
-      "from": "Memberships rejected as costly"
+      "from": "Memberships rejected as costly",
+      "to": "Show cost transparently on membership prompts"
      },
      {
-      "to": "Use contrast to guide the flow",
-      "from": "Colors guided users through the flow"
+      "from": "Colors guided users through the flow",
+      "to": "Use contrast to guide the flow"
      }
     ]
    }
@@ -539,7 +538,7 @@ const data = {
    "note": "A set of kiosk design guidelines for hospitality and entertainment kiosks, formatted after NN/g's heuristics.",
    "kind": "site",
    "src": [
-    i0
+    i13
    ],
    "alt": [
     "A set of kiosk design guidelines for hospitality and entertainment kiosks, formatted after NN/g's heuristics."
@@ -550,7 +549,7 @@ const data = {
    "note": "A journey map of the project's final validated user flow, capturing emotion dips and reference insights.",
    "kind": "site",
    "src": [
-    i1
+    i14
    ],
    "alt": [
     "A journey map of the project's final validated user flow, capturing emotion dips and reference insights."

@@ -19,7 +19,7 @@ const data = {
   },
   {
    "t": "img",
-   "note": "Presented and handed off a set of must-have features to inline's CEO and development team in a written product direction report. Summer 2026 · 10 weeks inline internship → Handoff 8 usability sessions · 10 feature iterations · 3 of 4 features deemed pivotal",
+   "note": "impact strip",
    "kind": "viz",
    "viz": {
     "kind": "impact",
@@ -43,7 +43,11 @@ const data = {
   },
   {
    "t": "p",
-   "h": "The handed off report bundled a competitive audit, gap analysis, and interactive prototype focused on one use case with particular factors cemented, describing the must-have features to support a unique app market position."
+   "h": "<strong>Presented and handed off a set of must-have features to inline's development team and CEO,</strong> written product direction report, for unique app usage direction for success within existing market"
+  },
+  {
+   "t": "p",
+   "h": "My handed off report bundled a competitive audit, oppurtunity gap analysis, and interactive prototype, identifying must-have features for an app to succeed among competitors with a unique market position."
   },
   {
    "t": "img",
@@ -64,11 +68,11 @@ const data = {
   },
   {
    "t": "p",
-   "h": "The project marks inline's step from pure B2B into B2B2C through an early-stage consumer product exploration for an app currently in development."
+   "h": "The project marks inline's step from pure B2B into B2B2C through an early-stage consumer product exploration for an app currently in development,focusing on a singular yet highly common scenario with particular factors cemented."
   },
   {
    "t": "p",
-   "h": "inline is a Taipei B2B company whose reservation, waitlist, and table-management platforms serve thousands of restaurants across Asia-Pacific."
+   "h": "inline is known as a B2B technology company that assists restaurants primarily within Asia-Pacific with service management through platforms."
   },
   {
    "t": "img",
@@ -95,7 +99,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "<strong>My role:</strong> I worked remotely with inline’s Product team in Taiwan as the sole researcher and designer on one branch, alongside a parallel branch. My focus was bringing a market perspective through competitive research, gap analysis, concept design, and usability testing."
+   "h": "<strong>My role:</strong> From May to July, I worked with inline’s Product team in Taiwan as the sole researcher and designer on one branch while communicating with a parallel branch of the internship. My focus was bringing an existing market perspective on the market through competitive research, gap analysis, concept design, and usability testing, ideating features for the product to succeed within the existing market."
   },
   {
    "t": "img",
@@ -266,7 +270,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "Of the four features carried into the initial prototype, <strong>I deemed three pivotal</strong> for directly contributing to the app’s unique position within the market."
+   "h": "Of the four features carried into the initial prototype, <strong>I deemed three as pivotal</strong> for directly contributing to the app’s unique position within the market."
   },
   {
    "t": "h2",
@@ -310,7 +314,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "After each sprint, I implemented iterations, so every sprint tested a prototype that answered the last. In the final rounds, I shifted from refining flow efficiency to how features work together for retention."
+   "h": "After every 3-4 sprints, I implemented the core iterations needed. Nearing the last few roudns of testing, I went from refining the flow for user efficency to identifying how features could better flow with each other particularly in user retention."
   },
   {
    "t": "p",
@@ -328,7 +332,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "During the project’s research phase, I recognized that a rigorous gap analysis requires determination of the scope’s limitations. While conducting the competitive audit, I realized that some of the audited competitors had differing overlaps of identity compared to the app. As a result, I had to distinguish the scope of direct competitors in context to the app’s focus before building the gap analysis, so a gap of a competitor would not automatically be counted as a gap for the app if it were to be an outside-of-scope gap."
+   "h": "During the project’s research phase, I recognized that a rigorous gap analysis requires determination of the scope’s limitations. While conducting the competitive audit, I realized that some of the audited competitors had differing overlaps of identity compared to Pop. As a result, I had to distinguish the scope of direct competitors in context to Pop’s focus before building the gap analysis, so a gap of a competitor would not automatically be counted as a gap for Pop if it were to be an outside-of-scope gap."
   },
   {
    "t": "h3",

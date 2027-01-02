@@ -23,7 +23,7 @@ const data = {
   },
   {
    "t": "img",
-   "note": "Planned to ship fall 2026, so the redesign and expansion would go live for the fall semester’s cohort of Purdue students and faculty. Spring 2026 · Purdue Stack · design + build → fall ship 6-week redesign and expansion · 4 student interviews · 5 dashboard sections",
+   "note": "impact strip",
    "kind": "viz",
    "viz": {
     "kind": "impact",

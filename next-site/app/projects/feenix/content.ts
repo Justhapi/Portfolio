@@ -53,7 +53,7 @@ const data = {
   },
   {
    "t": "img",
-   "note": "The sponsor’s Phase 1 goal is a working platform where users can securely register, create a Minecraft server, have it set up automatically, and manage it through the web app. Phase 1 MVP · 2026–27 · in progress 17 competitor features → 6 maintenance sections · 2 competitors audited · 6 test tasks",
+   "note": "impact strip",
    "kind": "viz",
    "viz": {
     "kind": "impact",
@@ -354,12 +354,12 @@ const data = {
     ],
     "items": [
      {
-      "to": "Username and password requirements",
-      "from": "“The standard username and password requirement is 4 and 8 characters”"
+      "from": "“The standard username and password requirement is 4 and 8 characters”",
+      "to": "Username and password requirements"
      },
      {
-      "to": "Captcha against bots",
-      "from": "“We need to ensure bots are not able to make accounts”"
+      "from": "“We need to ensure bots are not able to make accounts”",
+      "to": "Captcha against bots"
      }
     ]
    }
@@ -898,20 +898,20 @@ const data = {
     ],
     "items": [
      {
-      "to": "One creation button",
-      "from": "“Creation buttons were too far apart”"
+      "from": "“Creation buttons were too far apart”",
+      "to": "One creation button"
      },
      {
-      "to": "Both blueprint types: biomes and custom buildings",
-      "from": "“What if I want a specific biome AND building?”"
+      "from": "“What if I want a specific biome AND building?”",
+      "to": "Both blueprint types: biomes and custom buildings"
      },
      {
-      "to": "Plain-language server errors",
-      "from": "“I fear moments where I don't understand the server issue”"
+      "from": "“I fear moments where I don't understand the server issue”",
+      "to": "Plain-language server errors"
      },
      {
-      "to": "More visible creation and run buttons",
-      "from": "“I almost didn't notice the create server button”"
+      "from": "“I almost didn't notice the create server button”",
+      "to": "More visible creation and run buttons"
      }
     ]
    }
@@ -929,16 +929,16 @@ const data = {
     ],
     "items": [
      {
-      "to": "Platform-server communication",
-      "from": "“The console already logs events, so it could send commands too”"
+      "from": "“The console already logs events, so it could send commands too”",
+      "to": "Platform-server communication"
      },
      {
-      "to": "Manual Google Drive connecting",
-      "from": "“What if the user uses different Google accounts?”"
+      "from": "“What if the user uses different Google accounts?”",
+      "to": "Manual Google Drive connecting"
      },
      {
-      "to": "Import option in World Setup",
-      "from": "“We could also allow importing existing server files”"
+      "from": "“We could also allow importing existing server files”",
+      "to": "Import option in World Setup"
      }
     ]
    }
