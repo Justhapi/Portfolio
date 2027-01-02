@@ -116,7 +116,7 @@ function Flow({ title, cols, groups, children }: { title: string; cols: Col[]; g
   let gc = 1;
   (groups ?? []).forEach(([g, n], k) => { kids.push(<p key={`g${k}`} className="viz-group" style={{ gridColumn: `${gc} / ${gc + 2 * n - 1}`, gridRow: 1 }}>{g}</p>); gc += 2 * n; });
   return (
-    <div className="viz viz-card">
+    <div className={`viz viz-card${title ? "" : " viz-card--bare"}`}>
       {title ? <p className="viz-title"><T s={title} /></p> : null}
       <div className="viz-flow2" style={{ gridTemplateColumns: tpl, gridTemplateRows: `${labels ? "auto " : ""}repeat(${N}, 1fr)` }}>{kids}</div>
       {children}

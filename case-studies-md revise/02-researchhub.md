@@ -2,6 +2,8 @@
 
 > **Review key:** anything tagged **[to review]** is a suggested change from Claude: a heading reworded as a takeaway, a section moved or merged, or a new visual note. The original heading is kept after "was". Untagged text is yours, unchanged.
 
+> **Editing visuals:** each "Visual text (as live)" block is the wording on the page. Keep the line shapes: **Title** on its own line · flow diagrams: "- Column 1: box | box" (a box's sub-lines after ": ", split with ";") and "- Headers: Sprint 1 (columns 1–2) | …" · numbers: "- **6** label" · decisions: "- [Tag] Title — line; line" · lists: "- Item — detail" · tables: "- Finding → Change". Adding or removing a line adds or removes that box/row.
+
 # Expanding Upon a Research Platform Connecting Students with Faculty Research
 
 *Spring 2026 · 6 weeks · Design Engineer*
@@ -17,7 +19,10 @@ Spring 2026 · Purdue Stack · design + build → fall ship
 *[Image: impact strip: 6-week redesign and expansion · 4 student interviews · 5 dashboard sections (Figma: Impact-first › ResearchHub · Impact)]* **[to review: new stat row]**
 
 > **Visual text (as live):**
-> Numbers: 6 wk redesign and expansion · 4 student interviews · 5 dashboard sections
+> - **6 wk** redesign and expansion
+> - **4** student interviews
+> - **5** dashboard sections
+
 
 A 6-week redesign and expansion of ResearchHub, adding a design system and features requested by our client, Professor Reese, plus student needs from my own research.
 
@@ -45,6 +50,7 @@ Opportunities are scattered across department pages, faculty sites, and word-of-
 > - Column 2: One ResearchHub view both sides share
 > - Column 3: Students discover and contribute | Professors find and onboard students
 
+
 **My role:** Sole UI designer, later Design Engineer, on a 6-person Purdue Stack team with 5 full-stack developers. I made all UX and UI decisions, contributed front-end React, and held weekly feasibility check-ins. **[to review: role kept as one line; team diagram and scattered-sources icons cut]**
 
 ## Students mainly needed communication with professors and file organization [to review · was "Researching" / "Auditing the Platform and Its Two User Groups"]
@@ -53,9 +59,10 @@ Opportunities are scattered across department pages, faculty sites, and word-of-
 
 > **Visual text (as live):**
 > **What friction does each role hit walking the platform end-to-end?**
-> - Redundancy & technical issues: Duplicate affordances; some edits not saved
-> - Hinted-at, unfulfilled features: Profiles, listings, communication in name only
-> - Design system components needed: Buttons, cards, navigation labels
+> - Redundancy & technical issues — Duplicate affordances; some edits not saved
+> - Hinted-at, unfulfilled features — Profiles, listings, communication in name only
+> - Design system components needed — Buttons, cards, navigation labels
+
 
 The core features worked, but the UI was basic and obviously AI-generated. Issues clustered into three categories.
 
@@ -63,9 +70,10 @@ The core features worked, but the UI was basic and obviously AI-generated. Issue
 
 > **Visual text (as live):**
 > **What do students need across their research experience?**
-> - Communication: Interaction style · meeting frequency & format · method
-> - Maintenance: Documentation tools · organization · progress tracking
-> - Project information needs: Background · topic · team · discovery · involvement
+> - Communication — Interaction style · meeting frequency & format · method
+> - Maintenance — Documentation tools · organization · progress tracking
+> - Project information needs — Background · topic · team · discovery · involvement
+
 
 I interviewed 4 students on discovering, applying, meetings, deliverables, and progress views. Affinity diagramming found three themes.
 
@@ -85,6 +93,7 @@ With no in-depth professor meeting possible, I ranked his requests by how often 
 > - #2 AI review tests: Once per document
 > - #3 Finalizing projects: Only at the end
 
+
 ### Messaging builds on tools students already use, organized by project [to review · was "Referencing UI Patterns from Familiar Platforms"]
 
 Students named Microsoft, Outlook, and Gmail as tools they already use with professors, so their patterns became the base, organized by project instead of by person.
@@ -94,7 +103,8 @@ Students named Microsoft, Outlook, and Gmail as tools they already use with prof
 > **Visual text (as live):**
 > **Which patterns should messaging build on?**
 > - Organized by person
-> - [Chosen] Microsoft, Outlook, Gmail patterns, organized by project: Tools students already use with professors
+> - [Chosen] Microsoft, Outlook, Gmail patterns, organized by project — Tools students already use with professors
+
 
 ### A minimal design system, because shipping came first [to review · was "Refining UI Around Purdue Identity"]
 
@@ -124,6 +134,7 @@ I wireframed in Figma while checking feasibility with teammates, using Figma Mak
 > **3 use-case flows**
 > - Column 1: Student logs in | Professor logs in
 > - Column 2: Updates task progression | Messages professor | Maintains and organizes project content
+
 
 #### General Dashboard
 

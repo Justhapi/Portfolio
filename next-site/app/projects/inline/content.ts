@@ -103,7 +103,7 @@ const data = {
    "kind": "viz",
    "viz": {
     "kind": "flow",
-    "title": "My work as sole researcher & designer",
+    "title": "",
     "cols": [
      {
       "items": [

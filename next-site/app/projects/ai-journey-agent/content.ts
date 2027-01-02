@@ -1,10 +1,13 @@
 /* Case study content — generated from case-studies-md revise/03-ai-journey-agent.md. Do not hand-edit; regenerate. */
-import i0 from "./images/v2/ai-audit.webp";
-import i1 from "./images/v2/ai-direct.webp";
-import i2 from "./images/v2/ai-inter.webp";
-import i3 from "./images/v2/ai-themes.webp";
-import i4 from "./images/Whiteboard_Concept.webp";
-import i5 from "./images/Concept_A_Refinement.webp";
+import i0 from "./images/Final_Agent.webp";
+import i1 from "./images/v2/ai-audit.webp";
+import i2 from "./images/v2/ai-direct.webp";
+import i3 from "./images/v2/ai-inter.webp";
+import i4 from "./images/v2/ai-themes.webp";
+import i5 from "./images/Whiteboard_Concept.webp";
+import i6 from "./images/Concept_A_Sketch.webp";
+import i7 from "./images/Concept_A_Wireframe.webp";
+import i8 from "./images/Concept_A_Design_System.webp";
 
 const data = {
  "slug": "ai-journey-agent",
@@ -49,6 +52,18 @@ const data = {
    "h": "We delivered a high-fidelity prototype and design-principle documentation to the sponsor’s leadership for an AI agent that keeps their journey maps accurate and trustworthy."
   },
   {
+   "t": "img",
+   "note": "Final design: agent suggestions beside the journey map, blurred for NDA",
+   "kind": "site",
+   "src": [
+    i0
+   ],
+   "alt": [
+    "Final design: agent suggestions beside the journey map, blurred for NDA"
+   ],
+   "cap": "Hues removed to help anonymize the company."
+  },
+  {
    "t": "h3",
    "h": "From wireframe to prototype"
   },
@@ -83,7 +98,7 @@ const data = {
    "t": "h2",
    "h": "Journey maps lose value as their maintenance grows",
    "id": "journey-maps-lose-value-as-their-mainten",
-   "nav": "Company Context"
+   "nav": "Problem"
   },
   {
    "t": "p",
@@ -91,7 +106,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "The platform’s users are typically <strong>singular individuals</strong> such as CX strategists or designers given the supplemtnal task of customer journey map management in addition to their main duties."
+   "h": "The platform’s users are typically <strong>singular individuals</strong> such as CX strategists or designers given the supplemental task of customer journey map management in addition to their main duties."
   },
   {
    "t": "p",
@@ -99,7 +114,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "We were asked to conceptualize an AI agent to be integrated to keeps its journey maps accurate."
+   "h": "We were asked to conceptualize an AI agent, integrated into the platform, that keeps its journey maps accurate."
   },
   {
    "t": "img",
@@ -182,7 +197,7 @@ const data = {
   },
   {
    "t": "img",
-   "note": "Platform audit: \"How would the maintenance agent integrated within the platform\" → agent needs, current state of insights, tutorials and AI generation, concept ideas (with my blurred audit board)",
+   "note": "Platform audit: \"How would the maintenance agent be integrated within the platform\" → agent needs, current state of insights, tutorials and AI generation, concept ideas (with my blurred audit board)",
    "kind": "viz",
    "viz": {
     "kind": "finding",
@@ -205,7 +220,7 @@ const data = {
     ],
     "lh": "Learnings from audit"
    },
-   "img": i0
+   "img": i1
   },
   {
    "t": "p",
@@ -244,7 +259,7 @@ const data = {
     ],
     "lh": "Learnings from competitors"
    },
-   "img": i1
+   "img": i2
   },
   {
    "t": "p",
@@ -273,10 +288,10 @@ const data = {
       ""
      ]
     ],
-    "method": "Structure of platform and agent interaction pattern was done Nielsen 10-heuristic evaluation of the platform's AI features",
+    "method": "Evaluated the platform's AI features and interaction patterns with Nielsen's 10 heuristics",
     "lh": "Learnings from competitors"
    },
-   "img": i2
+   "img": i3
   },
   {
    "t": "p",
@@ -292,11 +307,11 @@ const data = {
   },
   {
    "t": "h3",
-   "h": "6 interviews for 8 themes"
+   "h": "6 interviews, 8 user needs"
   },
   {
    "t": "p",
-   "h": "Out of the 6 interview sessions with current platform users, I participated in 3 as either interviewer or note-taker. Through affinity diagramming of all the interviews, we surfaced 8 themes the agent had to address."
+   "h": "Out of the 6 interview sessions with current platform users, I participated in 3 as either interviewer or note-taker. Through affinity diagramming of all the interviews, we surfaced 8 user needs the agent had to address."
   },
   {
    "t": "img",
@@ -304,7 +319,7 @@ const data = {
    "kind": "viz",
    "viz": {
     "kind": "finding",
-    "q": "6 interviews → 8 themes the agent had to address",
+    "q": "6 interviews → 8 user needs the agent had to address",
     "board": "ai-themes",
     "blurred": true,
     "items": [
@@ -342,7 +357,38 @@ const data = {
      ]
     ]
    },
-   "img": i3
+   "img": i4
+  },
+  {
+   "t": "img",
+   "note": "research → design links",
+   "kind": "viz",
+   "viz": {
+    "kind": "rows",
+    "title": "What the research carried into the design",
+    "head": [
+     "Research",
+     "Design"
+    ],
+    "items": [
+     {
+      "from": "Tools anchor trust to “last verified” timestamps",
+      "to": "Every suggestion shows when it was created"
+     },
+     {
+      "from": "Users want AI output they can verify",
+      "to": "Every suggestion cites evidence quotes from the user’s own documents"
+     },
+     {
+      "from": "Competitors flag staleness on a schedule, not by context",
+      "to": "The agent flags content proactively from connected data"
+     },
+     {
+      "from": "Users personalize maintenance AI with rules",
+      "to": "Preference settings for user-defined guidelines"
+     }
+    ]
+   }
   },
   {
    "t": "h2",
@@ -377,7 +423,7 @@ const data = {
    "note": "A whiteboarding session I led on a rules-based direction that was not selected as the final concept.",
    "kind": "site",
    "src": [
-    i4
+    i5
    ],
    "alt": [
     "A whiteboarding session I led on a rules-based direction that was not selected as the final concept."
@@ -393,7 +439,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "While my direction was not selected, components of it was to be accounted for within the two concepts selected."
+   "h": "While my direction was not selected, the sponsor asked us to carry its goal and user-defined guidelines into the final agent. They became the agent’s preference settings, where users set how the AI responds and how often it suggests changes."
   },
   {
    "t": "img",
@@ -401,7 +447,7 @@ const data = {
    "kind": "viz",
    "viz": {
     "kind": "decision",
-    "q": "From six proposals to one system",
+    "q": "From six proposals to two directions",
     "seq": true,
     "opts": [
      {
@@ -421,7 +467,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "We then split the team evenly to develop both concurrently. However, due to wireframing revealing heavy overlap, we decided to merge them into a single agentic system."
+   "h": "We then split the team evenly to develop both concurrently. When we presented the wireframes, the sponsor and we agreed the two overlapped heavily, so we merged them into one panel that holds both the proactive suggestions and the chat agent."
   },
   {
    "t": "img",
@@ -459,41 +505,47 @@ const data = {
    "h": "I led the team sketching variations of Concept A, following the sponsor platform’s UI patterns as I provided sketches to refine organization of the concept's features through partner-team and sponsor feedback. The partner team constructed Concept B’s wireframes."
   },
   {
-   "t": "img",
-   "note": "Wireframe -> Design system -> Prototyping process",
-   "kind": "viz",
-   "viz": {
-    "kind": "flow",
-    "title": "Concept A: from wireframe to prototype",
-    "cols": [
-     {
-      "items": [
-       "Wireframe & Design System"
-      ]
-     },
-     {
-      "items": [
-       "Prototype"
-      ]
-     },
-     {
-      "items": [
-       "Iterations"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "t": "img",
-   "note": "Timeline of the Concept A's refinement",
-   "kind": "site",
-   "src": [
-    i5
+   "t": "row",
+   "items": [
+    {
+     "t": "img",
+     "note": "Concept A sketch",
+     "kind": "site",
+     "src": [
+      i6
+     ],
+     "alt": [
+      "Concept A sketch"
+     ],
+     "label": "Sketch"
+    },
+    {
+     "t": "img",
+     "note": "Concept A wireframe",
+     "kind": "site",
+     "src": [
+      i7
+     ],
+     "alt": [
+      "Concept A wireframe"
+     ],
+     "label": "Wireframe"
+    },
+    {
+     "t": "img",
+     "note": "Concept A design system",
+     "kind": "site",
+     "src": [
+      i8
+     ],
+     "alt": [
+      "Concept A design system"
+     ],
+     "label": "Design system",
+     "cap": "Hues removed to help anonymize the company."
+    }
    ],
-   "alt": [
-    "Timeline of the Concept A's refinement"
-   ]
+   "seq": true
   },
   {
    "t": "h2",
@@ -512,6 +564,10 @@ const data = {
   {
    "t": "p",
    "h": "To avoid setting false expectations about features that might not ship, the sponsor asked us instead each to recruit a UX Design classmate who is familiar with journey mapping as substitute testers."
+  },
+  {
+   "t": "p",
+   "h": "We also compared two entry points: a button on the map and a button in the top navigation."
   },
   {
    "t": "img",
@@ -566,7 +622,38 @@ const data = {
   },
   {
    "t": "p",
-   "h": "From the feedback, we identified key agent access · information organization · flow simplification"
+   "h": "Testers rated task difficulty 3 out of 10 on average, valued seeing each suggestion’s source evidence, and found the walkthrough cut clicks."
+  },
+  {
+   "t": "img",
+   "note": "testing findings → changes",
+   "kind": "viz",
+   "viz": {
+    "kind": "rows",
+    "title": "What testing changed",
+    "head": [
+     "Finding",
+     "Change"
+    ],
+    "items": [
+     {
+      "from": "Evidence links weren’t obvious",
+      "to": "Styled them like the platform’s other clickable elements"
+     },
+     {
+      "from": "Suggestion cards were text-heavy and small",
+      "to": "More spacing and contrast between types of text"
+     },
+     {
+      "from": "Testers mixed up the maintenance agent with the platform’s other AI feature",
+      "to": "Placed the agent inside the existing AI chat entry point"
+     },
+     {
+      "from": "Checking a suggestion, then asking the chat about it, took too many steps",
+      "to": "Fewer actions between the agent’s features"
+     }
+    ]
+   }
   },
   {
    "t": "h2",

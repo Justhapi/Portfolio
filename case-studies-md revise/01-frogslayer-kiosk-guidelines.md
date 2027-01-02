@@ -2,6 +2,8 @@
 
 > **Review key:** anything tagged **[to review]** is a suggested change from Claude: a heading reworded as a takeaway, a section moved or merged, or a new visual note. The original heading is kept after "was". Untagged text is yours, unchanged.
 
+> **Editing visuals:** each "Visual text (as live)" block is the wording on the page. Keep the line shapes: **Title** on its own line · flow diagrams: "- Column 1: box | box" (a box's sub-lines after ": ", split with ";") and "- Headers: Sprint 1 (columns 1–2) | …" · numbers: "- **6** label" · decisions: "- [Tag] Title — line; line" · lists: "- Item — detail" · tables: "- Finding → Change". Adding or removing a line adds or removes that box/row.
+
 # Kiosk Interface Design Guidelines
 
 *Fall 2025 · 8 weeks · UX Designer & Researcher*
@@ -19,7 +21,10 @@ Fall 2025 · Purdue UXD Experience Studio → Handoff · Continued partnership
 *[Image: impact strip: 19 test sessions · 3 rounds of moderated testing · 6 iterations between rounds (Figma: Impact-first › Frogslayer · Impact)]* **[to review: stat row moved up from Verifying]**
 
 > **Visual text (as live):**
-> Numbers: 19 test sessions · 3 rounds of moderated testing · 6 iterations between rounds
+> - **19** test sessions
+> - **3** rounds of moderated testing
+> - **6** iterations between rounds
+
 
 We handed off validated kiosk design guidelines for entertainment and hospitality, with a journey map of the findings and next steps.
 
@@ -44,6 +49,7 @@ Kiosks are increasingly common, yet their design consistently causes user frustr
 > - Kiosks: No standard design framework; Same usability pain points recur
 > - Between: vs
 
+
 **My role:** As UX Designer & Researcher, I researched kiosk design, built the base user flow and testing prototype, and iterated across three testing rounds. I was also the primary contact with Frogslayer’s product team and co-led internal planning. **[to review: role kept as one line; the role icon image is cut]**
 
 ## A vague request became four focuses and two perspectives [to review · was "Researching" / "Clarifying Scope with the Sponsor"]
@@ -56,8 +62,9 @@ We covered two perspectives: how businesses build kiosks, and how users experien
 
 > **Visual text (as live):**
 > **Two perspectives: how businesses build kiosks, and how users experience them**
-> - Column 1: Producer side: What makes up a kiosk interface? | How are companies designing kiosk interfaces today?
-> - Column 2: Consumer side: How do users currently interact with kiosks? | How do users actually behave on kiosks in context?
+> - Column 1 (Producer side): What makes up a kiosk interface? | How are companies designing kiosk interfaces today?
+> - Column 2 (Consumer side): How do users currently interact with kiosks? | How do users actually behave on kiosks in context?
+
 
 ### What the research surfaced [to review · was "Establishing the Evidence Base" + "Gathering Firsthand User Insight", merged]
 
@@ -67,9 +74,10 @@ Each method gets one visual: its question, a thumbnail of the board, and its fin
 
 > **Visual text (as live):**
 > **What makes up a kiosk interface?**
-> - Usability challenges: Slow tasks, noise, unclear affordances
-> - Design pitfalls: Inconsistent targets, low contrast, inaccessible heights
-> - Function over discoverability: Built for transactions, not exploration
+> - Usability challenges — Slow tasks, noise, unclear affordances
+> - Design pitfalls — Inconsistent targets, low contrast, inaccessible heights
+> - Function over discoverability — Built for transactions, not exploration
+
 
 *[Image: Competitive analysis: "How are companies designing kiosk interfaces today?" → purpose labelled at the top, elements clustered center-screen, edges left empty as the opportunity gap (with my competitive-analysis board)]*
 
@@ -79,21 +87,24 @@ Each method gets one visual: its question, a thumbnail of the board, and its fin
 > - Elements clustered center-screen, named in one or two words
 > - Opportunity gap: the edges are left empty
 
+
 *[Image: Interviews & survey: "How do users currently interact with kiosks?" → confidence from familiarity, confusion from overwhelming options, loyalty programs rarely used (with my interview notes)]*
 
 > **Visual text (as live):**
 > **How do users currently interact with kiosks?**
-> - Confidence from familiarity: Kiosks read as familiar touch-screen patterns
-> - Confusion from overwhelming options: Too many or poorly labelled choices
-> - Loyalty programs rarely used: Not worth it, annoying sign-up, forgotten
+> - Confidence from familiarity — Kiosks read as familiar touch-screen patterns
+> - Confusion from overwhelming options — Too many or poorly labelled choices
+> - Loyalty programs rarely used — Not worth it, annoying sign-up, forgotten
+
 
 *[Image: Field observations: "How do users actually behave on kiosks in context?" → payment confusion, lag and wasted screen space, countdown sounds (with the journey map from my session)]*
 
 > **Visual text (as live):**
 > **How do users actually behave on kiosks in context?**
-> - Payment confusion: Tap vs. swipe vs. insert, and which reader
-> - Lag & wasted screen space: Disrupted flow, hid key information
-> - Countdown sounds: Abrupt audio lowered confidence
+> - Payment confusion — Tap vs. swipe vs. insert, and which reader
+> - Lag & wasted screen space — Disrupted flow, hid key information
+> - Countdown sounds — Abrupt audio lowered confidence
+
 
 We reviewed literature on interface elements, consumer psychology, loyalty programs, and physical constraints. We audited kiosk-industry sites, reviews, and imagery for shared conventions and gaps. Interviews gave firsthand stories; a survey with the same questions reached more users. We observed 4 participants at an indoor entertainment center buying a play card and reloading a balance, mapping each session as a journey map.
 
@@ -105,8 +116,9 @@ We each sketched arcade kiosk flows, then voted on which features to test.
 
 > **Visual text (as live):**
 > **Field-observation pain points → feature themes to test**
-> - Column 1: Pain points: Payment interactions with text-only instructions | Auditory countdown cues threatening a restart
-> - Column 2: Feature themes: Onboarding assistance | Clear affordances through consistent UI
+> - Column 1 (Pain points): Payment interactions with text-only instructions | Auditory countdown cues threatening a restart
+> - Column 2 (Feature themes): Onboarding assistance | Clear affordances through consistent UI
+
 
 We reused the observed arcade flow as the base, so the wireframe became a testable prototype quickly.
 
@@ -124,8 +136,9 @@ Most Round 1 users skipped the member button, so membership became a pop-up used
 
 > **Visual text (as live):**
 > **Which loyalty model gets hesitant users to join?**
-> - [Round 2 · A] Tier-based: Upgrade for perks
-> - [Chosen] Upsell-based: Spend $20, play with $25
+> - [Round 2 · A] Tier-based — Upgrade for perks
+> - [Chosen] Upsell-based — Spend $20, play with $25
+
 
 *[Image: Before and after of the loyalty pop-up — original tiers A/B with unclear pricing on the left, upsells-only version with clarified prices on the right.]*
 
@@ -168,11 +181,12 @@ Round 2’s iterations held, so findings went straight into the guidelines.
 
 > **Visual text (as live):**
 > **Round 3 findings → guideline**
-> - FINDING → GUIDELINE
+> - Header: FINDING → GUIDELINE
 > - One-at-a-time instructions felt intuitive → Give one instruction at a time
 > - “Join for Free” missed while skimming → Put key information at the top of membership prompts
 > - Memberships rejected as costly → Show cost transparently on membership prompts
 > - Colors guided users through the flow → Use contrast to guide the flow
+
 
 *[Image: A set of kiosk design guidelines for hospitality and entertainment kiosks, formatted after NN/g's heuristics.]*
 

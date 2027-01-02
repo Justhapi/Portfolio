@@ -12,12 +12,12 @@ import Research, { type Finding } from "./Research";
 import "./case.css";
 
 type Img = { src: string; width: number; height: number };
-type ImgBlock = { t: "img"; note: string; kind: "viz" | "site" | "quote" | "todo" | "video"; video?: { src: string; poster: string; label: string; cap: string }; viz?: VizData; img?: Img; src?: Img[]; alt?: string[]; cap?: string; q?: string; rv?: string };
+type ImgBlock = { t: "img"; note: string; kind: "viz" | "site" | "quote" | "todo" | "video"; video?: { src: string; poster: string; label: string; cap: string }; viz?: VizData; img?: Img; src?: Img[]; alt?: string[]; cap?: string; label?: string; q?: string; rv?: string };
 type Block =
   | { t: "p"; h: string }
   | { t: "h2" | "h3" | "h4"; h: string; rv?: string; id?: string; nav?: string }
   | { t: "ul"; items: string[] }
-  | { t: "row"; items: ImgBlock[] }
+  | { t: "row"; items: ImgBlock[]; seq?: boolean }
   | ImgBlock;
 export type CaseData = { slug: string; title: string; meta: string; sub: string; nda: string | null; cover: string | null; blocks: Block[] };
 
@@ -71,7 +71,30 @@ export default function Case({ data, current, next }: { data: CaseData; current?
       case "h2": flush(); sec = []; secId = b.id ?? `s${key}`; node = <h2 key={key}><span dangerouslySetInnerHTML={{ __html: arr(b.h) }} /></h2>; break;
       case "h3": case "h4": { const T = b.t; node = <T key={key}><span dangerouslySetInnerHTML={{ __html: arr(b.h) }} /></T>; break; }
       case "ul": node = <ul key={key}>{b.items.map((h, i) => <li key={i} dangerouslySetInnerHTML={{ __html: h }} />)}</ul>; break;
-      case "row": node = <div key={key} className={`case-image-row cv2-row cv2-row--${Math.min(b.items.length, 4)}`}>{b.items.map((x, i) => <div key={i}><Image b={x} /></div>)}</div>; break;
+      case "row": {
+        // Row images: a label sits above (like diagram labels), a caption below. An older-style lone caption acts as the label.
+        const inner = (x: ImgBlock) => {
+          const single = x.kind === "site" && x.src?.length === 1;
+          if (single && x.label) return <><p className="cv2-row__label">{x.label}</p><Image b={x} /></>;
+          if (single && x.cap) return <><p className="cv2-row__label">{x.cap}</p><Image b={{ ...x, cap: undefined }} /></>;
+          return <Image b={x} />;
+        };
+        const cell = (x: ImgBlock, i: number) => <div key={i}>{inner(x)}</div>;
+        // A sequence row (e.g. Sketch → Wireframe → Design system) gets the diagrams' arrow between images.
+        node = b.seq
+          ? (() => {
+              // Each image's share of the width follows its aspect ratio, so all sit at one height and the
+              // arrows land right between them, centred on the images (not on labels or captions).
+              const ar = (x: ImgBlock) => (x.src?.[0] ? x.src[0].width / x.src[0].height : 1);
+              const capSpace = b.items.some(x => x.label && x.cap) ? 34 : 0;
+              return <div key={key} className="case-image-row cv2-row cv2-row--seq">{b.items.flatMap((x, i) => {
+                const c2 = <div key={i} className="cv2-row__cell" style={{ flex: `${ar(x)} 1 0` }}>{inner(x)}</div>;
+                return i ? [<span key={`a${i}`} className="cv2-row__arrow" aria-hidden="true" style={{ paddingBottom: capSpace }}><span className="viz-arr" /></span>, c2] : [c2];
+              })}</div>;
+            })()
+          : <div key={key} className={`case-image-row cv2-row cv2-row--${Math.min(b.items.length, 4)}`}>{b.items.map(cell)}</div>;
+        break;
+      }
       case "img": {
         node = <div key={key} className="cv2-img"><Image b={b} /></div>;
         const tall = (b.kind === "site" && b.src?.length === 1 && b.src[0].height > b.src[0].width * 1.05) || (b.kind === "viz" && b.viz?.kind === "graph");

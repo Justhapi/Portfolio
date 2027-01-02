@@ -2,6 +2,8 @@
 
 > **Review key:** anything tagged **[to review]** is a suggested change from Claude: a heading reworded as a takeaway, a section moved or merged, or a new visual note. The original heading is kept after "was". Untagged text is yours, unchanged.
 
+> **Editing visuals:** each "Visual text (as live)" block is the wording on the page. Keep the line shapes: **Title** on its own line · flow diagrams: "- Column 1: box | box" (a box's sub-lines after ": ", split with ";") and "- Headers: Sprint 1 (columns 1–2) | …" · numbers: "- **6** label" · decisions: "- [Tag] Title — line; line" · lists: "- Item — detail" · tables: "- Finding → Change". Adding or removing a line adds or removes that box/row.
+
 # Designing Features For A B2B2C Consumer App
 
 *Summer 2026 · 10 weeks · Product Design Intern*
@@ -19,7 +21,10 @@ Summer 2026 · 10 weeks inline internship → Handoff
 *[Image: impact strip: 8 usability sessions · 10 feature iterations · 3 of 4 features deemed pivotal (Figma: Impact-first › Pop by inline · Impact)]* **[to review: new stat row]**
 
 > **Visual text (as live):**
-> Numbers: 8 usability sessions · 10 feature iterations · 3 of 4 features deemed pivotal
+> - **8** usability sessions
+> - **10** feature iterations
+> - **3 of 4** features deemed pivotal
+
 
 The handed off report bundled a competitive audit, gap analysis, and interactive prototype focused on one use case with particular factors cemented, describing the must-have features to support a unique app market position.
 
@@ -35,19 +40,20 @@ inline is a Taipei B2B company whose reservation, waitlist, and table-management
 
 > **Visual text (as live):**
 > **inline's step from B2B into B2B2C**
-> - Column 1: Before: B2B: reservation, waitlist, and table-management platforms for restaurants
-> - Column 2: Now: B2B2C: an early-stage consumer app
+> - Column 1 (Before): B2B: reservation, waitlist, and table-management platforms for restaurants
+> - Column 2 (Now): B2B2C: an early-stage consumer app
+
 
 **My role:** I worked remotely with inline’s Product team in Taiwan as the sole researcher and designer on one branch, alongside a parallel branch. My focus was bringing a market perspective through competitive research, gap analysis, concept design, and usability testing. **[to review: role kept as one line; the services icons are cut]**
 
 **[Image : 2 branches of work with workload differing from other branch]**
 
 > **Visual text (as live):**
-> **My work as sole researcher & designer**
 > - Column 1: Competitive research
 > - Column 2: Gap analysis
 > - Column 3: Concept design
 > - Column 4: Usability testing
+
 
 ## Weaknesses still left open became the opportunity gaps [to review · was "Researching"]
 
@@ -63,6 +69,7 @@ I cross-referenced each competitor’s weaknesses against the parallel branch’
 > - Column 2: Pain point assessment: In regards to features ideated by the parallel branch
 > - Column 3: Already addressed | Maintain / refine | Partially addressed | Left open → opportunity gap: Became the focus of the app's core features direction
 
+
 ## Key decisions [to review · new section pulling decisions out of Designing and Testing]
 
 ### One scenario kept feedback focused [to review · was "Ideating Scenario"]
@@ -73,9 +80,10 @@ To keep feedback focused, the user scenario centered on coordinating an event un
 
 > **Visual text (as live):**
 > **Base user flow + 4 features mapped onto the coordination scenario**
-> - Scenario: Coordinating an event under uncertainty
+> - Scenario — Coordinating an event under uncertainty
 > - Base user flow + 4 features
-> - 3 of the 4 features deemed pivotal: For the app's unique position within the market
+> - 3 of the 4 features deemed pivotal — For the app's unique position within the market
+
 
 ### The prototype moved tools twice, each for a reason [to review · was "Prototyping"]
 
@@ -85,9 +93,10 @@ I built the app prototype, starting in Figma Make, then moving to Google AI Stud
 
 > **Visual text (as live):**
 > **Where the prototype lived, and why it moved**
-> - Figma Make: Starting point
-> - Google AI Studio: Daily credit limits suited the pace of iterating between test rounds
-> - Figma: Centralized access with the parallel branch
+> - Figma Make — Starting point
+> - Google AI Studio — Daily credit limits suited the pace of iterating between test rounds
+> - Figma — Centralized access with the parallel branch
+
 
 ### Three of four features were pivotal to the app's market position [to review · was part of "Addressing Insights and Feedback with Iterations"]
 
@@ -104,7 +113,8 @@ I facilitated 8 usability sessions across 3 sprints of 2–3 participants each, 
 > - Warm-up questions
 > - Walkthrough of the prototype's flows
 > - Feedback probes on each flow
-> - Final rounds: From flow efficiency to how features work together for retention
+> - Final rounds — From flow efficiency to how features work together for retention
+
 
 After each sprint, I implemented iterations, so every sprint tested a prototype that answered the last. In the final rounds, I shifted from refining flow efficiency to how features work together for retention.
 

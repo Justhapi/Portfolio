@@ -2,6 +2,8 @@
 
 > **Review key:** anything tagged **[to review]** is a suggested change from Claude: a heading reworded as a takeaway, a section moved or merged, or a new visual note. The original heading is kept after "was". Untagged text is yours, unchanged.
 
+> **Editing visuals:** each "Visual text (as live)" block is the wording on the page. Keep the line shapes: **Title** on its own line · flow diagrams: "- Column 1: box | box" (a box's sub-lines after ": ", split with ";") and "- Headers: Sprint 1 (columns 1–2) | …" · numbers: "- **6** label" · decisions: "- [Tag] Title — line; line" · lists: "- Item — detail" · tables: "- Finding → Change". Adding or removing a line adds or removes that box/row.
+
 # Constructing a Minecraft Server Hosting Platform Applicable To Any Level of Experience
 
 *Feenix Group · 2026–27 · UX Lead, Frontend*
@@ -19,7 +21,10 @@ Phase 1 MVP · 2026–27 · in progress
 *[Image: impact strip: 17 competitor features → 6 maintenance sections · 2 competitors audited · 6 test tasks (Figma: Impact-first › Feenix · Impact)]* **[to review: new stat row]**
 
 > **Visual text (as live):**
-> Numbers: 17 → 6 competitor features to maintenance sections · 2 competitors audited · 6 test tasks
+> - **17 → 6** competitor features to maintenance sections
+> - **2** competitors audited
+> - **6** test tasks
+
 
 ## Where the design landed [to review · new section; final wireframes moved up from Testing]
 
@@ -41,14 +46,16 @@ Minecraft is simple to play, but hosting and managing a server can overwhelm a b
 > - Hosting a server: Setup, settings, players, backups; Can overwhelm a beginner
 > - Between: vs
 
+
 Feenix Group, an international gaming and youth-culture agency known for Roblox projects, partnered with Purdue’s Data Mine to build a scalable Minecraft hosting platform with free and premium hosting, over two phases.
 
 *[Image: Phase 1 MVP (registration, server creation, maintenance, backup, in one accessible dashboard) → Phase 2 (plugins & modpacks, automatic backup, premium & subscriptions, further Discord integration)]*
 
 > **Visual text (as live):**
 > **Two phases**
-> - Column 1: Phase 1 MVP · one accessible dashboard: Registration | Server creation | Maintenance | Backup
-> - Column 2: Phase 2: Plugins & modpacks | Automatic backup | Premium & subscriptions | Further Discord integration
+> - Column 1 (Phase 1 MVP · one accessible dashboard): Registration | Server creation | Maintenance | Backup
+> - Column 2 (Phase 2): Plugins & modpacks | Automatic backup | Premium & subscriptions | Further Discord integration
+
 
 **My role:** As UX designer and frontend developer, I designed the information architecture, flows, and interface, and built the frontend with the data, backend, and infrastructure teams. **[to review: role kept as one line; the logo, project-brief board and team diagram are cut]**
 
@@ -60,9 +67,10 @@ I audited Aternos and Play.Hosting’s sign-in, creation, and management flows a
 
 > **Visual text (as live):**
 > **What does a hosting platform need from a user's account and server setup?**
-> - Sign-in, creation and management flows: Aternos and Play.Hosting, audited against Feenix's requests
+> - Sign-in, creation and management flows — Aternos and Play.Hosting, audited against Feenix's requests
 > - Gap: modifying a server's seed
-> - 17 competitor features → 6 maintenance sections: Console · World · Players · Admin · Backup · Software
+> - 17 competitor features → 6 maintenance sections — Console · World · Players · Admin · Backup · Software
+
 
 *[Image: 10 Aternos + 7 Play.Hosting features + Feenix requests → 6 sections: Console, World, Players, Admin, Backup, Software]*
 
@@ -71,6 +79,7 @@ I audited Aternos and Play.Hosting’s sign-in, creation, and management flows a
 > - Column 1: Aternos, 10 features | Play.Hosting, 7 features | Feenix requests
 > - Column 2: Mapped and condensed
 > - Column 3: Console | World | Players | Admin | Backup | Software
+
 
 - *[Image — Both platforms' Sign-in: Sign-in screens from Aternos and play.hosting side by side.]*
 - *[Image — Maintenance, both platforms: Server maintenance screens captured across both competitors.]*
@@ -91,13 +100,15 @@ I pitched sign-in around accounts gamers already have.
 > - Microsoft: Where Minecraft accounts live
 > - Discord: Where gaming communities are
 
+
 *[Image: cross-team feedback → change: "4 and 8 character minimums" → username/password rules; "stop bots" → Captcha]*
 
 > **Visual text (as live):**
 > **Cross-team auth feedback**
-> - FEEDBACK → CHANGE
+> - Header: FEEDBACK → CHANGE
 > - “The standard username and password requirement is 4 and 8 characters” → Username and password requirements
 > - “We need to ensure bots are not able to make accounts” → Captcha against bots
+
 
 ### Staged creation pages let the world stage wait for Phase 2 [to review · was "Simplifying Server Creation into Staged Pages"]
 
@@ -110,10 +121,11 @@ I condensed competitors’ creation stages and added a world stage (seed or biom
 > - Aternos: Minecraft edition; Server name + message; Blueprint; Backup
 > - Play.hosting: Where to connect the server; Server privacy; Whitelist (optional); Admins (optional); Sub-domain invitation
 > - Feenix: Server name + message; Checker for the most recent Minecraft versions; Backup location; Whitelist / ban list / admin access, maybe after the server is created (Not included: Bedrock / mobile, since the main focus is vanilla)
-> - Idea: world seeds: A user might want to select or tailor the world seed, add their own, and view the spawn point.
+> - Idea: Idea: world seeds: A user might want to select or tailor the world seed, add their own, and view the spawn point.
 > - Stage: General
 > - Stage: World setup: Seed or biome, blueprints, spawn preview · moved to Phase 2
 > - Stage: Backup
+
 
 ### A two-tier sidebar keeps every section one click away [to review · was "A Dashboard for Managing Many Servers"]
 
@@ -123,8 +135,9 @@ I referenced Discord’s two-tier sidebar so maintenance features stay one click
 
 > **Visual text (as live):**
 > **Two strips, one click**
-> - Column 1: Primary strip: Servers you own or admin
-> - Column 2: Secondary strip: The selected server's sections, ordered by use: Console · World · Players · Admin · Backup · Software
+> - Column 1 (Primary strip): Servers you own or admin
+> - Column 2 (Secondary strip): The selected server's sections, ordered by use: Console · World · Players · Admin · Backup · Software
+
 
 - *[Image — First pass: First side navigation sketch.]*
 - *[Image — Final pass: Final side navigation sketch.]*
@@ -139,8 +152,9 @@ Feenix advised not to rush world imports (.zip, .mcworld): secure uploads need t
 
 > **Visual text (as live):**
 > **Should world imports ship in Phase 1?**
-> - [Chosen] Phase 1: seeds only: World configuration + blueprint list
-> - [Deferred] Phase 2: imports & custom builds: .zip / .mcworld imports, biome and custom build tabs
+> - [Chosen] Phase 1: seeds only — World configuration + blueprint list
+> - [Deferred] Phase 2: imports & custom builds — .zip / .mcworld imports, biome and custom build tabs
+
 
 - *[Image — Phase 2 · Imports & custom builds: World setup for Phase 2: an import option, biome and custom build tabs, and a selected-blueprint summary.]*
 
@@ -152,8 +166,9 @@ Software became cards with best-for and limits (plugins first, for premium), ver
 
 > **Visual text (as live):**
 > **Making server settings quicker to scan**
-> - [Before] Plain dropdown: Vanilla, Paper, Fabric, Forge
-> - [After] Cards: Each states what it is best for and its limits
+> - [Before] Plain dropdown — Vanilla, Paper, Fabric, Forge
+> - [After] Cards — Each states what it is best for and its limits
+
 
 - *[Image — Release version: Java version picker listing releases by name. / Release version picker with each release tagged by biome, structure, mob and item changes.]*
 - *[Image — Server log: Previous server sessions, listing several past logs. / A single server run log.]*
@@ -171,6 +186,7 @@ Building the frontend showed what mockups hide: one button rendered at two width
 > - Before: Same button at 316px in one rail; and 380px in another; Back and forward side by side
 > - After: One width, centred in any rail; Back stacked under forward; Field headers no longer match body weight
 > - Between: →
+
 
 ## Sketches to wireframes in Feenix's design system [to review · was part of "Designing the Account Flows" + "Six sections, sketched / resolved"]
 
@@ -211,6 +227,7 @@ Users of varying experience did the same tasks on both competitors and my Figma 
 > - Whitelist friends
 > - Ban a griefer for a week
 
+
 *[Image: prototype vs. competitors: avoided Aternos's overload, Play.Hosting's bottlenecked access, and both's confusing names]*
 
 > **Visual text (as live):**
@@ -218,6 +235,7 @@ Users of varying experience did the same tasks on both competitors and my Figma 
 > - Competitors: Aternos: information overload; Play.Hosting: bottlenecked feature access; Both: confusing feature names
 > - Prototype: Clearest guidance; Clearest navigation; World stage valued for checking the seed
 > - Between: →
+
 
 **[to review: the seven first-pass wireframes are cut here; before/after pairs below carry them]**
 
@@ -227,20 +245,22 @@ Users of varying experience did the same tasks on both competitors and my Figma 
 
 > **Visual text (as live):**
 > **Tester feedback → changes**
-> - TESTER → CHANGE
+> - Header: TESTER → CHANGE
 > - “Creation buttons were too far apart” → One creation button
 > - “What if I want a specific biome AND building?” → Both blueprint types: biomes and custom buildings
 > - “I fear moments where I don't understand the server issue” → Plain-language server errors
 > - “I almost didn't notice the create server button” → More visible creation and run buttons
 
+
 *[Image: technical feedback → changes: console can send commands → platform-server messaging; different Google accounts → manual Drive connect; backups → import existing server files]*
 
 > **Visual text (as live):**
 > **Technical feedback → changes**
-> - TEAM → CHANGE
+> - Header: TEAM → CHANGE
 > - “The console already logs events, so it could send commands too” → Platform-server communication
 > - “What if the user uses different Google accounts?” → Manual Google Drive connecting
 > - “We could also allow importing existing server files” → Import option in World Setup
+
 
 **[to review: consider merging these two tables into one]**
 
@@ -263,6 +283,7 @@ I left Software structured but unbuilt, since mod support belongs to next semest
 > - Forge: Heavy mods
 > - NeoForge: Modern Forge, recent versions
 > - Fabric / Quilt: Lighter, first on new releases
+
 
 ## Takeaways
 
