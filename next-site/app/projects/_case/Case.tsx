@@ -4,6 +4,7 @@
 import CaseCover from "@/components/CaseCover";
 import CaseSectionNav from "@/components/CaseSectionNav";
 import ZoomableImage from "@/components/ZoomableImage";
+import CaseVideo from "@/components/CaseVideo";
 import NextProject from "@/components/NextProject";
 import Viz, { type VizData } from "./Viz";
 import NavTone from "./NavTone";
@@ -11,7 +12,7 @@ import Research, { type Finding } from "./Research";
 import "./case.css";
 
 type Img = { src: string; width: number; height: number };
-type ImgBlock = { t: "img"; note: string; kind: "viz" | "site" | "quote" | "todo"; viz?: VizData; img?: Img; src?: Img[]; alt?: string[]; cap?: string; q?: string; rv?: string };
+type ImgBlock = { t: "img"; note: string; kind: "viz" | "site" | "quote" | "todo" | "video"; video?: { src: string; poster: string; label: string; cap: string }; viz?: VizData; img?: Img; src?: Img[]; alt?: string[]; cap?: string; q?: string; rv?: string };
 type Block =
   | { t: "p"; h: string }
   | { t: "h2" | "h3" | "h4"; h: string; rv?: string; id?: string; nav?: string }
@@ -23,6 +24,7 @@ export type CaseData = { slug: string; title: string; meta: string; sub: string;
 function Image({ b }: { b: ImgBlock }) {
   if (b.kind === "quote") return <blockquote className="cv2-quote">{b.q}</blockquote>;
   if (b.kind === "viz" && b.viz) return <Viz v={b.viz} img={b.img} alt={b.note} />;
+  if (b.kind === "video" && b.video) return <CaseVideo src={b.video.src} poster={b.video.poster} label={b.video.label} caption={<>{b.video.cap}</>} />;
   if (b.kind === "site" && b.src) {
     if (b.src.length === 1) return <ZoomableImage src={b.src[0].src} alt={b.alt?.[0] ?? b.note} aspectRatio={b.src[0].width / b.src[0].height} caption={b.cap} />;
     return (

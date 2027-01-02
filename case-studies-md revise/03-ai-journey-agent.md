@@ -19,83 +19,103 @@ Spring 2026 · Sponsor platform → Concept Prototype · Beta Development
 *[Image: impact strip: 6 user interviews · 8 themes the agent had to address · 6 concepts → 1 agentic system (Figma: Impact-first › AI journey agent · Impact)]* **[to review: new stat row]**
 
 > **Visual text (as live):**
-> Numbers: 6 user interviews · 8 themes the agent had to address · 6 → 1 concepts to one agentic system
+> 6 platform user interviews | 8 user needs accounted for | 6 → 1 concepts to one agentic system
 
-We delivered a high-fidelity prototype and design-principle documentation to the sponsor’s leadership for an AI agent that keeps journey maps accurate and trustworthy.
+We delivered a high-fidelity prototype and design-principle documentation to the sponsor’s leadership for an AI agent that keeps their journey maps accurate and trustworthy.
 
 ## From wireframe to prototype [to review · moved up from "Concept A"]
 
-*[Image: Wireframe -> Design system -> Prototyping process]*
-
-> **Visual text (as live):**
-> **Concept A: from wireframe to prototype**
-> - Column 1: Wireframe
-> - Column 2: Design system
-> - Column 3: Prototyping
-
-*[Image: Timeline of the Concept A's refinement]*
+- *[Image: Prototype demo video: reactive]*
+- *[Image: Prototype demo video: proactive]*
 
 **[to review: the strongest design visuals now come first]**
 
 ## Journey maps lose value as their maintenance grows [to review · was "Company Context" + "The Problem", merged]
 
-The sponsor operates a B2B customer journey management platform. We were asked to conceptualize an AI agent that keeps its journey maps accurate.
+The sponsor operates a B2B customer journey management platform.
 
-The platform’s users are typically individuals tasked with managing customer journey maps along with other duties. However, without a system for flagging staleness, maintenance would rely on manual and potentially inaccurate review cadences. As a result, a map’s value will inevitably degrade as maintenance workload grows proportionally to journey map content.
+The platform’s users are typically **singular individuals** such as CX strategists or designers given the supplemtnal task of customer journey map management in addition to their main duties. 
+
+
+However, without a system for flagging staleness, maintenance would rely on manual and potentially inaccurate review cadences. As a result, a map’s value will inevitably degrade as maintenance workload grows proportionally to journey map content.
+
+We were asked to conceptualize an AI agent to be integrated to keeps its journey maps accurate.
 
 *[Image: graph of maintenance workload to journey map size]*
 
 > **Visual text (as live):**
-> **Maintenance workload grows with journey map size**
+> **Maintenance workload grows with journey map size in a straight line**
 > - Y axis: Maintenance workload · X axis: Journey map size
 
-**My role:** As UX Designer & Researcher, I **led concept ideation** and contributed to synthesis, wireframing, hi-fi prototyping, and testing. I also ran communication with sponsor leads and platform users, and mentored junior designers on Figma and studio deliverables. **[to review: role kept as one line; the platform-users icons and role icons are cut]**
+**My role:** As UX Designer & Researcher, I **led concept ideation** and contributed to synthesis, wireframing, hi-fi prototyping, and testing. I also ran communication with sponsor leads and platform users, and mentored junior designers on Figma and studio deliverables.
 
-## Four research focuses, split across two sub-teams [to review · was "Researching" / "Understanding What Makes an AI Maintenance Agent Effective in Existing Platform"]
+## Four research focuses, split across two sub-teams
 
-We first explored four research focuses: the platform’s state, the agent’s required components, the industry, and user needs. To cover each focus within a tight time frame, we split into two sub-teams across two sprints, reconvening to share findings.
+To cover each focus within a tight time frame, we split into two sub-teams across two sprints, reconvening to share findings over the following research focuses:
 
-**[to review: each of your parts below is one visual: question + board thumbnail + what it covered (Figma: Skim versions › AI journey agent)]**
+*[Image: Research focuses by sprint]*
 
-### My parts
+> **Visual text (as live):**
+> - Headers: Sprint 1 (columns 1–2) | Sprint 2 (columns 3–4)
+> - Column 1: Platform's Current State
+> - Column 2: Agent Required Components
+> - Column 3: Industry Understanding
+> - Column 4: Platform User Needs
 
-*[Image: Platform audit: "How would the maintenance agent exist within the platform in context of what currently exists?" → agent needs, current state of insights, tutorials and AI generation, concept ideas (with my blurred audit board)]*
+I directly contributed to the current state, industry understanding, and platform user needs.
+
+### My part
+
+During my platform audit, I focused on answering the following question:
+
+*[Image: Platform audit: "How would the maintenance agent integrated within the platform" → agent needs, current state of insights, tutorials and AI generation, concept ideas (with my blurred audit board)]*
 
 > **Visual text (as live):**
 > **How would the maintenance agent exist within the platform in context of what currently exists?**
-> - Sponsor platform's agent needs
-> - Current state of insights, tutorials and AI generation
-> - Ideation of concept features to better manage journey maps
-> - Notes for competitive analysis: chat bots and personas
 
-I audited the platform as a user, assessing functionality and placement to answer the overarching question.
+Learnings from audit:
+> - Potential agent platform needs
+> - Current state of platform insights, tutorials and AI generation
+> - Existing features that can be augmented by agent
+
+I audited one of the four direct journey mapping competitors, focusing on three aspects of the information verification flow:
+
+> - User Interactions
+> - Internal Reach (to other features)
+> - User Flow Pain Points
 
 *[Image: Direct competitor: "How does this particular competitor bring value to their customers through specifically the agent?" → agent & user interactions, components within platform, pain points (with my blurred analysis)]*
 
 > **Visual text (as live):**
 > **How does this particular competitor bring value to their customers through specifically the agent?**
+
+Learnings from competitors:
 > - Agent & user interactions
 > - Agent's components within platform
 > - Agent's pain points
 
-I audited one of the four direct competitors, focusing on three aspects of its AI agent: user interactions, reach within the platform, and user flow pain points.
+I then moved onto analyzing indirect competitors of information verification to better understand the process of how an agent is currently processing information relevancy within the industry.
 
 *[Image: Interaction patterns: "What would the user flow of the agent need to include to be usable?" → Nielsen 10-heuristic evaluation, content user flows (with my blurred synthesis)]*
 
 > **Visual text (as live):**
 > **What would the user flow of the agent need to include to be usable?**
-> - Heuristic analysis of competitor platform and agent: Nielsen 10-heuristic evaluation of the platform's AI features
-> - User flows relating to content / information: Content creation · creation with user input · organization · summarization
+> - Structure of platform and agent interaction pattern was done Nielsen 10-heuristic evaluation of the platform's AI features
+
+Learnings from competitors:
+> - Time Trust Anchoring
+> - Ownership System
+> - User Personalization
 
 We then examined interaction patterns within knowledge-verification platforms to identify patterns within every information verification flow.
 
-### Partner team's parts
+### Partner Team's Contributions
 
 The partner team surveyed the AI components a maintenance agent would require: types of AI, categories of monitoring, and user trust. They also audited platforms that utilize AI to analyze data for feedback and insights.
 
-### 6 interviews → 8 themes [to review · was "User Interviews"]
+### 6 interviews for 8 themes 
 
-Out of the 6 interview sessions with current platform users, I ran 3 as interviewer or note-taker. Through affinity diagramming, we surfaced 8 themes the agent had to address.
+Out of the 6 interview sessions with current platform users, I participated in 3 as either interviewer or note-taker. Through affinity diagramming of all the interviews, we surfaced 8 themes the agent had to address.
 
 *[Image: 8 themes with the blurred affinity board: triggers for maintenance / updates, concerns of AI use safety, onboarding & learning patterns, requests of AI automation, AI-feature usage patterns, data-connection patterns, typical reactions to journey map maintenance gaps, current manual processes]*
 
@@ -110,11 +130,27 @@ Out of the 6 interview sessions with current platform users, I ran 3 as intervie
 > - Reactions to maintenance gaps
 > - Current manual processes
 
-## Key decisions [to review · new section pulling decisions out of Ideating and Verifying]
+## Key Concept Determination Decisions [to review · new section pulling decisions out of Ideating and Verifying]
+
+### Ideation of Concepts
+
+We individually ideated in a Crazy 8’s sprint before walking through each idea and combined the most supported features through group whiteboarding. 
+
+### My Rules-based Direction Pitch
+
+During the walkthroughs I pitched a direction built on our recurring theme of user inputs, and went on to lead a rule-based approach to the concept.
+
+*[Image: "Agents like Claude have memory or parameters that tailor their work to a specific user, why not add some subjectivity within the objectivity?"]* **[to review: keep as a pull quote in the text rather than an image]**
+
+*[Image: A whiteboarding session I led on a rules-based direction that was not selected as the final concept.]*
+
+**[to review: the Crazy 8's and whiteboard-sketch images are cut]**
 
 ### Six proposals narrowed to one agentic system [to review · was "Proposing Concepts" + "Eventual Merging of Wireframes into One System"]
 
-We presented six concept proposals to the sponsor cited with research evidence. In the end, the sponsor selected two complementary directions. With two concepts approved, we split the team evenly to develop both concurrently. Due to wireframing revealing heavy overlap, we decided to merge them into a single agentic system.
+We presented six concept proposals to the sponsor, cited with research evidence. In the end, the sponsor selected two complementary directions they believed best complemented the platform within their current development plans. 
+
+While my direction was not selected, components of it was to be accounted for within the two concepts selected.
 
 *[Image: decision funnel: 6 concepts → 2 directions selected by the sponsor → 1 agentic system (Figma: Impact-first › AI agent · Concept funnel)]*
 
@@ -122,7 +158,8 @@ We presented six concept proposals to the sponsor cited with research evidence. 
 > **From six proposals to one system**
 > - 6 concepts: Proposed with research evidence
 > - 2 directions: Selected by the sponsor
-> - [Chosen] 1 agentic system: Merged after wireframing revealed heavy overlap
+
+We then split the team evenly to develop both concurrently. However, due to wireframing revealing heavy overlap, we decided to merge them into a single agentic system.
 
 *[Image: Highlight the high information retrieval / usage overlap.]*
 
@@ -136,17 +173,23 @@ We presented six concept proposals to the sponsor cited with research evidence. 
 
 I led the team sketching variations of Concept A, following the sponsor platform’s UI patterns as I provided sketches to refine organization of the concept's features through partner-team and sponsor feedback. The partner team constructed Concept B’s wireframes.
 
-### My rules-based direction was not selected [to review · was "Sketching Ideas"]
+*[Image: Wireframe -> Design system -> Prototyping process]*
 
-We individually ideated in a Crazy 8’s sprint before walking through each idea and combined the most supported features through group whiteboarding. During the walkthroughs I pitched a direction built on our recurring theme of user inputs, and went on to lead a rule-based approach to the concept.
+> **Visual text (as live):**
+> **Concept A: from wireframe to prototype**
+> - Column 1: Wireframe & Design System
+> - Column 2: Prototype
+> - Column 3: Iterations
 
-*[Image: "Agents like Claude have memory or parameters that tailor their work to a specific user, why not add some subjectivity within the objectivity?"]* **[to review: keep as a pull quote in the text rather than an image]**
+*[Image: Timeline of the Concept A's refinement]*
 
-*[Image: A whiteboarding session I led on a rules-based direction that was not selected as the final concept.]*
 
-**[to review: the Crazy 8's and whiteboard-sketch images are cut]**
 
-### Testers were UX majors, not platform users [to review · was "Usability Testing"]
+## Verifying Prototype with Users [to review · was "Verifying" / "Hi-Fi Prototyping"]
+
+After finalizing the high-fidelity prototyping, we wanted to test the concept with real users.
+
+### Testing with Fellow UX Majors, not Platform Users 
 
 To avoid setting false expectations about features that might not ship, the sponsor asked us instead each to recruit a UX Design classmate who is familiar with journey mapping as substitute testers.
 
@@ -154,16 +197,12 @@ To avoid setting false expectations about features that might not ship, the spon
 
 > **Visual text (as live):**
 > **3 tasks + a reflection round per session**
-> - Column 1: Task 1: Initial navigation to concept
+> - Column 1: Task 1: Initial navigation to agent
 > - Column 2: Task 2: Evidence-driven decision-making
-> - Column 3: Task 3: Additional AI agent interactions
-> - Column 4: Reflections: General thoughts of concept and user flow
+> - Column 3: Task 3: Additional AI agent feature exploration
+> - Column 4: Feedback: General thoughts of concept and user flow
 
-**3** tasks + a reflection round per session → agent access · information organization · flow simplification
-
-## Prototyped as one unified concept [to review · was "Verifying" / "Hi-Fi Prototyping"]
-
-We took the now combined concept into high-fidelity prototyping, usability testing, and iteration. We built an interactive Figma prototype comprising the unified concept flows.
+From the feedback, we identified key agent access · information organization · flow simplification
 
 ## Takeaways
 

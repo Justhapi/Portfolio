@@ -16,14 +16,14 @@ type Col = { label?: string; items: Item[] };
 export type VizData =
   | { kind: "impact"; status: string; outcome: string; stats: [string, string][] }
   | { kind: "decision"; q: string; opts: Opt[]; why?: string; seq?: boolean }
-  | { kind: "flow"; title: string; cols: Col[] }
+  | { kind: "flow"; title: string; cols: Col[]; groups?: [string, number][] }
   | { kind: "finding"; q: string; board: string | null; blurred: boolean; items: [string, string][] }
   | { kind: "compare"; title: string; mid?: string; left: { title: string; icon?: string; items: string[] }; right: { title: string; icon?: string; items: string[] } }
   | { kind: "rows"; title: string; head?: [string, string]; items: { from: string; to: string }[] }
   | { kind: "ranked"; title: string; items: { label: string; meta: string; weight: number }[] }
   | { kind: "lanes"; title: string; lanes: { label: string; sub?: string; me?: boolean; steps: string[] }[] }
   | { kind: "icons"; title: string; items: { icon?: string; logo?: Logo; label: string; sub?: string }[] }
-  | { kind: "graph"; title: string; x: string; y: string }
+  | { kind: "graph"; title: string; x: string; y: string; linear?: boolean }
   | { kind: "creation"; q: string; cols: { label?: string; items: Item[] }[]; idea: { title: string; text: string; pic: Img }; stages: [string, string][]; board: string }
   | { kind: "static"; title?: string };
 
@@ -50,9 +50,9 @@ function rowRanges(cols: Col[]) {
   return { N, ranges, spanned: cols.some(c => c.items.some(t => itemSpan(t) > 1)) };
 }
 
-function Flow({ title, cols, children }: { title: string; cols: Col[]; children?: React.ReactNode }) {
+function Flow({ title, cols, groups, children }: { title: string; cols: Col[]; groups?: [string, number][]; children?: React.ReactNode }) {
   const { N, ranges, spanned } = rowRanges(cols);
-  const labels = cols.some(c => c.label);
+  const labels = cols.some(c => c.label) || !!groups;
   const off = labels ? 1 : 0;
   const tpl = cols.map((_, i) => (i ? "56px minmax(0, 1fr)" : "minmax(0, 1fr)")).join(" ");
   const kids: React.ReactNode[] = [];
@@ -99,7 +99,7 @@ function Flow({ title, cols, children }: { title: string; cols: Col[]; children?
         </div>
       );
     }
-    if (labels) kids.push(<p key={`l${i}`} className="viz-label" style={{ gridColumn: colNo, gridRow: 1 }}>{c.label ?? ""}</p>);
+    if (labels && !groups) kids.push(<p key={`l${i}`} className="viz-label" style={{ gridColumn: colNo, gridRow: 1 }}>{c.label ?? ""}</p>);
     c.items.forEach((t, j) => { const [r0, r1] = ranges[i][j]; const row = `${off + 1 + r0} / span ${r1 - r0}`; kids.push(
       itemList(t) ? (
         <div key={`b${i}-${j}`} className="viz-box viz-box--list" style={{ gridColumn: colNo, gridRow: row }}>
@@ -112,9 +112,12 @@ function Flow({ title, cols, children }: { title: string; cols: Col[]; children?
       )
     ); });
   });
+  // Group headers span their columns, e.g. "Sprint 1" over columns 1–2.
+  let gc = 1;
+  (groups ?? []).forEach(([g, n], k) => { kids.push(<p key={`g${k}`} className="viz-group" style={{ gridColumn: `${gc} / ${gc + 2 * n - 1}`, gridRow: 1 }}>{g}</p>); gc += 2 * n; });
   return (
     <div className="viz viz-card">
-      <p className="viz-title"><T s={title} /></p>
+      {title ? <p className="viz-title"><T s={title} /></p> : null}
       <div className="viz-flow2" style={{ gridTemplateColumns: tpl, gridTemplateRows: `${labels ? "auto " : ""}repeat(${N}, 1fr)` }}>{kids}</div>
       {children}
     </div>
@@ -162,7 +165,7 @@ export default function Viz({ v, img, alt }: { v: VizData; img?: Img; alt: strin
         </div>
       );
     case "flow":
-      return <Flow title={v.title} cols={v.cols} />;
+      return <Flow title={v.title} cols={v.cols} groups={v.groups} />;
     case "graph":
       return (
         <div className="viz viz-card">
@@ -171,7 +174,7 @@ export default function Viz({ v, img, alt }: { v: VizData; img?: Img; alt: strin
             <span className="viz-graph__y">{v.y}</span>
             <svg className="viz-graph__plot" viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-label={`${v.y} rising with ${v.x}`}>
               <path className="viz-graph__axis" d="M1 0 V239 H600" vectorEffect="non-scaling-stroke" />
-              <path className="viz-graph__line" d="M4 234 C210 226 330 132 420 84 S552 14 596 8" vectorEffect="non-scaling-stroke" />
+              <path className="viz-graph__line" d={v.linear ? "M4 234 L596 8" : "M4 234 C210 226 330 132 420 84 S552 14 596 8"} vectorEffect="non-scaling-stroke" />
             </svg>
             <span className="viz-graph__x">{v.x}</span>
           </div>

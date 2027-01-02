@@ -1,10 +1,10 @@
 /* Case study content — generated from case-studies-md revise/03-ai-journey-agent.md. Do not hand-edit; regenerate. */
-import i0 from "./images/Concept_A_Refinement.webp";
-import i1 from "./images/v2/ai-audit.webp";
-import i2 from "./images/v2/ai-direct.webp";
-import i3 from "./images/v2/ai-inter.webp";
-import i4 from "./images/v2/ai-themes.webp";
-import i5 from "./images/Whiteboard_Concept.webp";
+import i0 from "./images/v2/ai-audit.webp";
+import i1 from "./images/v2/ai-direct.webp";
+import i2 from "./images/v2/ai-inter.webp";
+import i3 from "./images/v2/ai-themes.webp";
+import i4 from "./images/Whiteboard_Concept.webp";
+import i5 from "./images/Concept_A_Refinement.webp";
 
 const data = {
  "slug": "ai-journey-agent",
@@ -31,11 +31,11 @@ const data = {
     "stats": [
      [
       "6",
-      "user interviews"
+      "platform user interviews"
      ],
      [
       "8",
-      "themes the agent had to address"
+      "user needs accounted for"
      ],
      [
       "6 → 1",
@@ -46,47 +46,37 @@ const data = {
   },
   {
    "t": "p",
-   "h": "We delivered a high-fidelity prototype and design-principle documentation to the sponsor’s leadership for an AI agent that keeps journey maps accurate and trustworthy."
+   "h": "We delivered a high-fidelity prototype and design-principle documentation to the sponsor’s leadership for an AI agent that keeps their journey maps accurate and trustworthy."
   },
   {
    "t": "h3",
    "h": "From wireframe to prototype"
   },
   {
-   "t": "img",
-   "note": "Wireframe -> Design system -> Prototyping process",
-   "kind": "viz",
-   "viz": {
-    "kind": "flow",
-    "title": "Concept A: from wireframe to prototype",
-    "cols": [
-     {
-      "items": [
-       "Wireframe"
-      ]
-     },
-     {
-      "items": [
-       "Design system"
-      ]
-     },
-     {
-      "items": [
-       "Prototyping"
-      ]
+   "t": "row",
+   "items": [
+    {
+     "t": "img",
+     "note": "Prototype demo video: reactive",
+     "kind": "video",
+     "video": {
+      "src": "/img/proto/reactive.mp4",
+      "poster": "/img/proto/reactive-poster.webp",
+      "label": "Wireframe walkthrough of the agent's reactive flow.",
+      "cap": "Demo of Agent features responding to user requests."
      }
-    ]
-   }
-  },
-  {
-   "t": "img",
-   "note": "Timeline of the Concept A's refinement",
-   "kind": "site",
-   "src": [
-    i0
-   ],
-   "alt": [
-    "Timeline of the Concept A's refinement"
+    },
+    {
+     "t": "img",
+     "note": "Prototype demo video: proactive",
+     "kind": "video",
+     "video": {
+      "src": "/img/proto/proactive.mp4",
+      "poster": "/img/proto/proactive-poster.webp",
+      "label": "Wireframe walkthrough of the agent's proactive flow.",
+      "cap": "Demo of Agent features surfacing issues to the user."
+     }
+    }
    ]
   },
   {
@@ -97,11 +87,19 @@ const data = {
   },
   {
    "t": "p",
-   "h": "The sponsor operates a B2B customer journey management platform. We were asked to conceptualize an AI agent that keeps its journey maps accurate."
+   "h": "The sponsor operates a B2B customer journey management platform."
   },
   {
    "t": "p",
-   "h": "The platform’s users are typically individuals tasked with managing customer journey maps along with other duties. However, without a system for flagging staleness, maintenance would rely on manual and potentially inaccurate review cadences. As a result, a map’s value will inevitably degrade as maintenance workload grows proportionally to journey map content."
+   "h": "The platform’s users are typically <strong>singular individuals</strong> such as CX strategists or designers given the supplemtnal task of customer journey map management in addition to their main duties."
+  },
+  {
+   "t": "p",
+   "h": "However, without a system for flagging staleness, maintenance would rely on manual and potentially inaccurate review cadences. As a result, a map’s value will inevitably degrade as maintenance workload grows proportionally to journey map content."
+  },
+  {
+   "t": "p",
+   "h": "We were asked to conceptualize an AI agent to be integrated to keeps its journey maps accurate."
   },
   {
    "t": "img",
@@ -111,7 +109,8 @@ const data = {
     "kind": "graph",
     "title": "Maintenance workload grows with journey map size",
     "y": "Maintenance workload",
-    "x": "Journey map size"
+    "x": "Journey map size",
+    "linear": true
    }
   },
   {
@@ -126,15 +125,64 @@ const data = {
   },
   {
    "t": "p",
-   "h": "We first explored four research focuses: the platform’s state, the agent’s required components, the industry, and user needs. To cover each focus within a tight time frame, we split into two sub-teams across two sprints, reconvening to share findings."
-  },
-  {
-   "t": "h3",
-   "h": "My parts"
+   "h": "To cover each focus within a tight time frame, we split into two sub-teams across two sprints, reconvening to share findings over the following research focuses:"
   },
   {
    "t": "img",
-   "note": "Platform audit: \"How would the maintenance agent exist within the platform in context of what currently exists?\" → agent needs, current state of insights, tutorials and AI generation, concept ideas (with my blurred audit board)",
+   "note": "Research focuses by sprint",
+   "kind": "viz",
+   "viz": {
+    "kind": "flow",
+    "title": "",
+    "groups": [
+     [
+      "Sprint 1",
+      2
+     ],
+     [
+      "Sprint 2",
+      2
+     ]
+    ],
+    "cols": [
+     {
+      "items": [
+       "Platform's Current State"
+      ]
+     },
+     {
+      "items": [
+       "Agent Required Components"
+      ]
+     },
+     {
+      "items": [
+       "Industry Understanding"
+      ]
+     },
+     {
+      "items": [
+       "Platform User Needs"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "p",
+   "h": "I directly contributed to the current state, industry understanding, and platform user needs."
+  },
+  {
+   "t": "h3",
+   "h": "My part"
+  },
+  {
+   "t": "p",
+   "h": "During my platform audit, I focused on answering the following question:"
+  },
+  {
+   "t": "img",
+   "note": "Platform audit: \"How would the maintenance agent integrated within the platform\" → agent needs, current state of insights, tutorials and AI generation, concept ideas (with my blurred audit board)",
    "kind": "viz",
    "viz": {
     "kind": "finding",
@@ -143,28 +191,33 @@ const data = {
     "blurred": true,
     "items": [
      [
-      "Sponsor platform's agent needs",
+      "Potential agent platform needs",
       ""
      ],
      [
-      "Current state of insights, tutorials and AI generation",
+      "Current state of platform insights, tutorials and AI generation",
       ""
      ],
      [
-      "Ideation of concept features to better manage journey maps",
-      ""
-     ],
-     [
-      "Notes for competitive analysis: chat bots and personas",
+      "Existing features that can be augmented by agent",
       ""
      ]
-    ]
+    ],
+    "lh": "Learnings from audit"
    },
-   "img": i1
+   "img": i0
   },
   {
    "t": "p",
-   "h": "I audited the platform as a user, assessing functionality and placement to answer the overarching question."
+   "h": "I audited one of the four direct journey mapping competitors, focusing on three aspects of the information verification flow:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "User Interactions",
+    "Internal Reach (to other features)",
+    "User Flow Pain Points"
+   ]
   },
   {
    "t": "img",
@@ -188,13 +241,14 @@ const data = {
       "Agent's pain points",
       ""
      ]
-    ]
+    ],
+    "lh": "Learnings from competitors"
    },
-   "img": i2
+   "img": i1
   },
   {
    "t": "p",
-   "h": "I audited one of the four direct competitors, focusing on three aspects of its AI agent: user interactions, reach within the platform, and user flow pain points."
+   "h": "I then moved onto analyzing indirect competitors of information verification to better understand the process of how an agent is currently processing information relevancy within the industry."
   },
   {
    "t": "img",
@@ -207,16 +261,22 @@ const data = {
     "blurred": true,
     "items": [
      [
-      "Heuristic analysis of competitor platform and agent",
-      "Nielsen 10-heuristic evaluation of the platform's AI features"
+      "Time Trust Anchoring",
+      ""
      ],
      [
-      "User flows relating to content / information",
-      "Content creation · creation with user input · organization · summarization"
+      "Ownership System",
+      ""
+     ],
+     [
+      "User Personalization",
+      ""
      ]
-    ]
+    ],
+    "method": "Structure of platform and agent interaction pattern was done Nielsen 10-heuristic evaluation of the platform's AI features",
+    "lh": "Learnings from competitors"
    },
-   "img": i3
+   "img": i2
   },
   {
    "t": "p",
@@ -224,7 +284,7 @@ const data = {
   },
   {
    "t": "h3",
-   "h": "Partner team's parts"
+   "h": "Partner Team's Contributions"
   },
   {
    "t": "p",
@@ -232,11 +292,11 @@ const data = {
   },
   {
    "t": "h3",
-   "h": "6 interviews → 8 themes"
+   "h": "6 interviews for 8 themes"
   },
   {
    "t": "p",
-   "h": "Out of the 6 interview sessions with current platform users, I ran 3 as interviewer or note-taker. Through affinity diagramming, we surfaced 8 themes the agent had to address."
+   "h": "Out of the 6 interview sessions with current platform users, I participated in 3 as either interviewer or note-taker. Through affinity diagramming of all the interviews, we surfaced 8 themes the agent had to address."
   },
   {
    "t": "img",
@@ -282,13 +342,46 @@ const data = {
      ]
     ]
    },
-   "img": i4
+   "img": i3
   },
   {
    "t": "h2",
-   "h": "Key decisions",
-   "id": "key-decisions",
+   "h": "Key Concept Determination Decisions",
+   "id": "key-concept-determination-decisions",
    "nav": "Key decisions"
+  },
+  {
+   "t": "h3",
+   "h": "Ideation of Concepts"
+  },
+  {
+   "t": "p",
+   "h": "We individually ideated in a Crazy 8’s sprint before walking through each idea and combined the most supported features through group whiteboarding."
+  },
+  {
+   "t": "h3",
+   "h": "My Rules-based Direction Pitch"
+  },
+  {
+   "t": "p",
+   "h": "During the walkthroughs I pitched a direction built on our recurring theme of user inputs, and went on to lead a rule-based approach to the concept."
+  },
+  {
+   "t": "img",
+   "note": "\"Agents like Claude have memory or parameters that tailor their work to a specific user, why not add some subjectivity within the objectivity?\"",
+   "kind": "quote",
+   "q": "Agents like Claude have memory or parameters that tailor their work to a specific user, why not add some subjectivity within the objectivity?"
+  },
+  {
+   "t": "img",
+   "note": "A whiteboarding session I led on a rules-based direction that was not selected as the final concept.",
+   "kind": "site",
+   "src": [
+    i4
+   ],
+   "alt": [
+    "A whiteboarding session I led on a rules-based direction that was not selected as the final concept."
+   ]
   },
   {
    "t": "h3",
@@ -296,7 +389,11 @@ const data = {
   },
   {
    "t": "p",
-   "h": "We presented six concept proposals to the sponsor cited with research evidence. In the end, the sponsor selected two complementary directions. With two concepts approved, we split the team evenly to develop both concurrently. Due to wireframing revealing heavy overlap, we decided to merge them into a single agentic system."
+   "h": "We presented six concept proposals to the sponsor, cited with research evidence. In the end, the sponsor selected two complementary directions they believed best complemented the platform within their current development plans."
+  },
+  {
+   "t": "p",
+   "h": "While my direction was not selected, components of it was to be accounted for within the two concepts selected."
   },
   {
    "t": "img",
@@ -318,17 +415,13 @@ const data = {
       "l": [
        "Selected by the sponsor"
       ]
-     },
-     {
-      "t": "1 agentic system",
-      "l": [
-       "Merged after wireframing revealed heavy overlap"
-      ],
-      "tag": "Chosen",
-      "on": true
      }
     ]
    }
+  },
+  {
+   "t": "p",
+   "h": "We then split the team evenly to develop both concurrently. However, due to wireframing revealing heavy overlap, we decided to merge them into a single agentic system."
   },
   {
    "t": "img",
@@ -366,33 +459,55 @@ const data = {
    "h": "I led the team sketching variations of Concept A, following the sponsor platform’s UI patterns as I provided sketches to refine organization of the concept's features through partner-team and sponsor feedback. The partner team constructed Concept B’s wireframes."
   },
   {
-   "t": "h3",
-   "h": "My rules-based direction was not selected"
-  },
-  {
-   "t": "p",
-   "h": "We individually ideated in a Crazy 8’s sprint before walking through each idea and combined the most supported features through group whiteboarding. During the walkthroughs I pitched a direction built on our recurring theme of user inputs, and went on to lead a rule-based approach to the concept."
+   "t": "img",
+   "note": "Wireframe -> Design system -> Prototyping process",
+   "kind": "viz",
+   "viz": {
+    "kind": "flow",
+    "title": "Concept A: from wireframe to prototype",
+    "cols": [
+     {
+      "items": [
+       "Wireframe & Design System"
+      ]
+     },
+     {
+      "items": [
+       "Prototype"
+      ]
+     },
+     {
+      "items": [
+       "Iterations"
+      ]
+     }
+    ]
+   }
   },
   {
    "t": "img",
-   "note": "\"Agents like Claude have memory or parameters that tailor their work to a specific user, why not add some subjectivity within the objectivity?\"",
-   "kind": "quote",
-   "q": "Agents like Claude have memory or parameters that tailor their work to a specific user, why not add some subjectivity within the objectivity?"
-  },
-  {
-   "t": "img",
-   "note": "A whiteboarding session I led on a rules-based direction that was not selected as the final concept.",
+   "note": "Timeline of the Concept A's refinement",
    "kind": "site",
    "src": [
     i5
    ],
    "alt": [
-    "A whiteboarding session I led on a rules-based direction that was not selected as the final concept."
+    "Timeline of the Concept A's refinement"
    ]
   },
   {
+   "t": "h2",
+   "h": "Verifying Prototype with Users",
+   "id": "verifying-prototype-with-users",
+   "nav": "Verifying"
+  },
+  {
+   "t": "p",
+   "h": "After finalizing the high-fidelity prototyping, we wanted to test the concept with real users."
+  },
+  {
    "t": "h3",
-   "h": "Testers were UX majors, not platform users"
+   "h": "Testing with Fellow UX Majors, not Platform Users"
   },
   {
    "t": "p",
@@ -411,7 +526,7 @@ const data = {
        {
         "t": "Task 1",
         "list": [
-         "Initial navigation to concept"
+         "Initial navigation to agent"
         ]
        }
       ]
@@ -431,7 +546,7 @@ const data = {
        {
         "t": "Task 3",
         "list": [
-         "Additional AI agent interactions"
+         "Additional AI agent feature exploration"
         ]
        }
       ]
@@ -439,7 +554,7 @@ const data = {
      {
       "items": [
        {
-        "t": "Reflections",
+        "t": "Feedback",
         "list": [
          "General thoughts of concept and user flow"
         ]
@@ -451,17 +566,7 @@ const data = {
   },
   {
    "t": "p",
-   "h": "<strong>3</strong> tasks + a reflection round per session → agent access · information organization · flow simplification"
-  },
-  {
-   "t": "h2",
-   "h": "Prototyped as one unified concept",
-   "id": "prototyped-as-one-unified-concept",
-   "nav": "Verifying"
-  },
-  {
-   "t": "p",
-   "h": "We took the now combined concept into high-fidelity prototyping, usability testing, and iteration. We built an interactive Figma prototype comprising the unified concept flows."
+   "h": "From the feedback, we identified key agent access · information organization · flow simplification"
   },
   {
    "t": "h2",

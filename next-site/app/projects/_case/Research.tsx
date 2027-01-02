@@ -3,7 +3,7 @@
 import ZoomableImage from "@/components/ZoomableImage";
 
 type Img = { src: string; width: number; height: number };
-export type Finding = { q: string; items: [string, string][]; img?: Img };
+export type Finding = { q: string; items: [string, string][]; img?: Img; method?: string; lh?: string };
 
 export default function Research({ items }: { items: Finding[] }) {
   return (
@@ -11,9 +11,10 @@ export default function Research({ items }: { items: Finding[] }) {
       {items.map(f => (
         <div key={f.q} className="viz-research__row">
           <p className="viz-research__q">{f.q}</p>
+          {f.method ? <p className="viz-research__method">{f.method}</p> : null}
           <div className={`viz-research__body${f.img ? "" : " viz-research__body--solo"}`}>
             {f.img ? <div className="viz-research__board"><ZoomableImage src={f.img.src} alt={`Research board: ${f.q}`} aspectRatio={f.img.width / f.img.height} /></div> : null}
-            <ul>{f.items.map(([l, s]) => <li key={l}><strong>{l}</strong>{s ? <span>{s}</span> : null}</li>)}</ul>
+            <div>{f.lh ? <p className="viz-research__lh">{f.lh}</p> : null}<ul>{f.items.map(([l, s]) => <li key={l}><strong>{l}</strong>{s ? <span>{s}</span> : null}</li>)}</ul></div>
           </div>
         </div>
       ))}
