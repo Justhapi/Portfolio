@@ -40,22 +40,22 @@ const data = {
     "stats": [
      [
       "19",
-      "test sessions"
+      "Test Sessions"
      ],
      [
       "3",
-      "rounds of moderated testing"
+      "Rounds of Moderated Testing"
      ],
      [
       "6",
-      "iterations between rounds"
+      "Iterations Between Rounds"
      ]
     ]
    }
   },
   {
    "t": "p",
-   "h": "We handed off validated kiosk design guidelines for entertainment and hospitality, with a journey map of the findings and next steps."
+   "h": "We handed off validated kiosk design guidelines for entertainment and hospitality to Frogslayer, with a journey map of the findings and next steps."
   },
   {
    "t": "h3",

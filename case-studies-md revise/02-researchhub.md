@@ -13,11 +13,11 @@ A redesigned student–faculty research platform for a campus research community
 *[Image: impact strip]*
 
 > **Visual text (as live):**
-> - **6 wk** redesign and expansion
-> - **4** student interviews
-> - **5** dashboard sections
+> - **5** Sponsor Feature Requests
+> - **4** Student Interviews
+> - **5** Dashboard Sections
 
-A 6-week redesign and expansion of ResearchHub, adding a design system and features requested by our client, Professor Reese, plus student needs from my own research.
+We delivered a 6-week redesign and expansion of ResearchHub to our client, Professor Reese, adding a design system and the features he requested, plus student needs from my own research. **[to review: Claude rewrite]**
 
 ### Three views carry a routine research day
 

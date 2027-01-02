@@ -15,11 +15,11 @@ A cross-industry kiosk design reference for a consultancy’s client engagements
 *[Image: impact strip]*
 
 > **Visual text (as live):**
-> - **19** test sessions
-> - **3** rounds of moderated testing
-> - **6** iterations between rounds
+> - **19** Test Sessions
+> - **3** Rounds of Moderated Testing
+> - **6** Iterations Between Rounds
 
-We handed off validated kiosk design guidelines for entertainment and hospitality, with a journey map of the findings and next steps.
+We handed off validated kiosk design guidelines for entertainment and hospitality to Frogslayer, with a journey map of the findings and next steps. **[to review: Claude rewrite]**
 
 ### The final flow: four screens, three rounds of testing
 

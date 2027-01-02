@@ -34,15 +34,15 @@ const data = {
     "stats": [
      [
       "6",
-      "platform user interviews"
+      "Platform User Interviews"
      ],
      [
       "8",
-      "user needs accounted for"
+      "User Needs Accounted For"
      ],
      [
       "6 → 1",
-      "concepts to one agentic system"
+      "Concepts to One Agentic System"
      ]
     ]
    }

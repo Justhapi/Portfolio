@@ -15,9 +15,11 @@ A general user server hosting platform built with features requested by Feenix a
 *[Image: impact strip]*
 
 > **Visual text (as live):**
-> - **17 → 6** competitor features to maintenance sections
-> - **2** competitors audited
-> - **6** test tasks
+> - **17 → 6** Competitor Features to Maintenance Sections
+> - **2** Competitors Audited
+> - **6** Test Tasks
+
+We designed and built a Phase 1 platform for Feenix Group where users register, create, and manage a Minecraft server from one accessible dashboard. **[to review: Claude rewrite]**
 
 ### Where the design landed
 

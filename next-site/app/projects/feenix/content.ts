@@ -62,18 +62,22 @@ const data = {
     "stats": [
      [
       "17 → 6",
-      "competitor features to maintenance sections"
+      "Competitor Features to Maintenance Sections"
      ],
      [
       "2",
-      "competitors audited"
+      "Competitors Audited"
      ],
      [
       "6",
-      "test tasks"
+      "Test Tasks"
      ]
     ]
    }
+  },
+  {
+   "t": "p",
+   "h": "We designed and built a Phase 1 platform for Feenix Group where users register, create, and manage a Minecraft server from one accessible dashboard."
   },
   {
    "t": "h3",

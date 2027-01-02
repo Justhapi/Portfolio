@@ -15,9 +15,9 @@ An agentic AI concept for keeping customer journey maps accurate over time
 *[Image: impact strip]*
 
 > **Visual text (as live):**
-> - **6** platform user interviews
-> - **8** user needs accounted for
-> - **6 → 1** concepts to one agentic system
+> - **6** Platform User Interviews
+> - **8** User Needs Accounted For
+> - **6 → 1** Concepts to One Agentic System
 
 We delivered a high-fidelity prototype and design-principle documentation to the sponsor’s leadership for an AI agent that keeps their journey maps accurate and trustworthy.
 

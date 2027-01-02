@@ -31,23 +31,23 @@ const data = {
     "outcome": "Planned to ship fall 2026 for the fall semester's cohort of Purdue students and faculty.",
     "stats": [
      [
-      "6 wk",
-      "redesign and expansion"
+      "5",
+      "Sponsor Feature Requests"
      ],
      [
       "4",
-      "student interviews"
+      "Student Interviews"
      ],
      [
       "5",
-      "dashboard sections"
+      "Dashboard Sections"
      ]
     ]
    }
   },
   {
    "t": "p",
-   "h": "A 6-week redesign and expansion of ResearchHub, adding a design system and features requested by our client, Professor Reese, plus student needs from my own research."
+   "h": "We delivered a 6-week redesign and expansion of ResearchHub to our client, Professor Reese, adding a design system and the features he requested, plus student needs from my own research."
   },
   {
    "t": "h3",
