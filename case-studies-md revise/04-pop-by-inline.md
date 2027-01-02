@@ -15,32 +15,13 @@ A B2B2C Consumer App with Features Built Upon Identified Competitor Gaps and Sta
 *[Image: impact strip]*
 
 > **Visual text (as live):**
-> - **8** usability sessions
-> - **10** feature iterations
-> - **3 of 4** features deemed pivotal
+> - **8** Usability Sessions
+> - **3** Competitors Analyzed
+> - **3 of 4** Features Deemed Pivotal
 
-**Presented and handed off a set of must-have features to inline's development team and CEO,** written product direction report, for unique app usage direction for success within existing market
+At the end of the internship, I **presented and handed off a set of must-have features to inline's development team and CEO.** 
 
-My handed off report bundled a competitive audit, oppurtunity gap analysis, and interactive prototype, identifying must-have features for an app to succeed among competitors with a unique market position.
-
-*[Image: Final prototype, blurred for NDA]*
-
-## inline's step from B2B into B2B2C [nav: Overview]
-
-The project marks inline's step from pure B2B into B2B2C through an early-stage consumer product exploration for an app currently in development,focusing on a singular yet highly common scenario with particular factors cemented.
-
-inline is known as a B2B technology company that assists restaurants primarily within Asia-Pacific with service management through platforms.
-
-*[Image: Before B2B, now B2B2C]*
-
-> **Visual text (as live):**
-> **inline's step from B2B into B2B2C**
-> - Column 1 (Before): B2B: reservation, waitlist, and table-management platforms for restaurants
-> - Column 2 (Now): B2B2C: an early-stage consumer app
-
-**My role:** From May to July, I worked with inline’s Product team in Taiwan as the sole researcher and designer on one branch while communicating with a parallel branch of the internship. My focus was bringing an existing market perspective on the market through competitive research, gap analysis, concept design, and usability testing, ideating features for the product to succeed within the existing market.
-
-*[Image: 2 branches of work with workload differing from other branch]*
+The presentation was elaborated upon a report bundling my competitor research and prototype used to identify the must-have features for an app to succeed among competitors with a unique market position.
 
 > **Visual text (as live):**
 > - Column 1: Competitive research
@@ -48,11 +29,37 @@ inline is known as a B2B technology company that assists restaurants primarily w
 > - Column 3: Concept design
 > - Column 4: Usability testing
 
+*[Image: Final prototype, blurred for NDA]*
+
+## Context about inline [nav: Overview]
+
+inline is known as a B2B technology company that assists restaurants primarily within Asia-Pacific with service management through platforms.
+
+The project marked inline's step from pure B2B into B2B2C through an early-stage consumer product exploration for an app currently in development, focusing on a singular yet highly common scenario with particular factors cemented.
+
+> - Column 1: Early App Development
+> - Column 2: Determined Scenario with Concrete Factors
+> - Column 3: Consumer Facing
+
+**My role:** From May to July, I joined inline’s Product team, specifically in an on-going project as the sole researcher and designer with one branch while communicating with a parallel branch. 
+
+My focus was applying an existing market understanding to determine features for the app to succeed within the existing market.
+
 ## Weaknesses still left open became the opportunity gaps [nav: Researching]
 
-I applied a competitive-analysis framework across three competitor apps, auditing the core flows.
+Across 3 competitors, I applied a competitive-analysis framework while auditing the core flows to answer the following question:
 
-I cross-referenced each competitor’s weaknesses against the parallel branch’s proposed features. Weaknesses still left completely open became my opportunity gaps to focus on for the app's core features direction.
+*[Image: "How does the app provide value for its users and stakeholders in effectiveness and reusage?"]*
+
+> - Arrows: none
+> - Column 1: App Intention
+> - Column 2: Core Features
+> - Column 3: Profit
+> - Column 4: Strengths & Pain points
+
+After the audit, I cross-referenced each competitor’s strengths and weaknesses against features previously proposed by the parallel branch to determine what features to apply or modify.
+
+Weaknesses still left completely open became my opportunity gaps to focus on for the app's core features direction.
 
 *[Image: Gap analysis: "How do the app's feature flows assist or impede the user's progression toward their goals?" → already addressed · maintain / refine · partially addressed · left open → opportunity gap]*
 
@@ -66,48 +73,54 @@ I cross-referenced each competitor’s weaknesses against the parallel branch’
 
 ### One scenario kept feedback focused
 
-To keep feedback focused, the user scenario centered on coordinating an event under uncertainty. From it, I ideated the user flow and decided how each feature would be integrated into the prototype and the user flow.
+To keep feedback focused, the main scenario for the user flow centered on coordinating an event under uncertainty. From that, I ideated how the user flow and features would be integrated together.
 
 *[Image: User flow: base user flow + 4 features mapped onto the coordination scenario (with the blurred flow board)]*
 
 > **Visual text (as live):**
 > **Base user flow + 4 features mapped onto the coordination scenario**
-> - Scenario — Coordinating an event under uncertainty
-> - Base user flow + 4 features
-> - 3 of the 4 features deemed pivotal — For the app's unique position within the market
 
 ### The prototype moved tools twice, each for a reason
 
-I built the app prototype, starting in Figma Make, then moving to Google AI Studio, as its daily credit limits better suited needed pace of iterating between test rounds. Once testing was done, I adapted the prototype back into Figma so access to my materials was centralized with the parallel branch’s, where the rest of the team’s work already lived.
+I originally built the app prototype in Figma Make before moving to Google AI Studio, as its daily credit limits better suited needed pace of iterating between test rounds. 
+
+Once testing was done, I adapted the prototype back into Figma so access to my material was centralized with the parallel branch’s.
 
 *[Image: decision: Figma Make → Google AI Studio (credit limits suited the iteration pace) → Figma (centralized with the parallel branch)]*
 
 > **Visual text (as live):**
 > **Where the prototype lived, and why it moved**
-> - Figma Make — Starting point
-> - Google AI Studio — Daily credit limits suited the pace of iterating between test rounds
-> - Figma — Centralized access with the parallel branch
-
-### Three of four features were pivotal to the app's market position
-
-Of the four features carried into the initial prototype, **I deemed three as pivotal** for directly contributing to the app’s unique position within the market.
+> - Figma Make — Efficient in Constructing Prototype Base
+> - Google AI Studio — Credit Limits Better Suited Pace of Iterations
+> - Figma — Centralized Access With Parallel Branch
 
 ## Every sprint tested a prototype that answered the last [nav: Testing]
 
 I facilitated 8 usability sessions across 3 sprints of 2–3 participants each, with 10 feature iterations between sprints. Each session opened with warm-up questions, walked the tester through the prototype’s flows, then probed for feedback on each flow.
 
-*[Image: Usability testing: 8 sessions · 3 sprints · 10 feature iterations (with blurred prototype iterations)]*
+- *[Image: Pop_Test_Initial.webp · Initial prototype, blurred for NDA]*
+> **Label:** Initial
+- *[Image: Pop_Test_Final.webp · Finalized prototype, blurred for NDA]*
+> **Label:** Finalized
+> **Row:** sequence
 
-> **Visual text (as live):**
-> **8 sessions · 3 sprints · 10 feature iterations**
-> - Warm-up questions
-> - Walkthrough of the prototype's flows
-> - Feedback probes on each flow
-> - Final rounds — From flow efficiency to how features work together for retention
+> - Column 1: User Screening
+> - Column 2: User Flow A Walkthrough
+> - Column 3: User Flow A Feedback
+> - Column 4: User Flow B Walkthrough
+> - Column 5: User Flow B Feedback
 
-After every 3-4 sprints, I implemented the core iterations needed. Nearing the last few roudns of testing, I went from refining the flow for user efficency to identifying how features could better flow with each other particularly in user retention.
+After every 3-4 sprints, I implemented the core iterations needed. Nearing the last few rounds of testing, I went from refining the flow for user efficency to identifying how features could better flow with each other particularly in user retention.
 
-** [Image: UI feedback → Feature expansion for flexibility in other user scenarios and continued usage] **
+> - Column 1: User Flow Refinement
+> - Column 2: Feature Expansions
+
+## Report Centralization
+### Three of four features were pivotal to the app's market position
+
+Of the four features carried into the initial prototype, **I deemed three as pivotal** for directly contributing to the app’s unique position within the market. 
+
+This was due to all but one being able to assist with user retention of app in addition to the core focus of accomplishing in navigating the main scenario
 
 ## Takeaways
 

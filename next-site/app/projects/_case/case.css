@@ -235,3 +235,12 @@
 }
 /* A diagram with no title drops the rule above it. */
 .viz-card--bare { border-top: 0; padding-top: 0; }
+.viz-research__body--solo .viz-research__board { max-width: 720px; }
+/* Unordered points: boxes in a row, no arrows. */
+.viz-points { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 12px; }
+.case-section .viz .viz-points > .viz-box { margin: 0; display: flex; align-items: center; }
+/* A single line of steps: boxes share one height; many steps get tighter padding so words fit. */
+.case-section .viz .viz-flow2--line > .viz-box { align-self: stretch; display: flex; align-items: center; }
+.case-section .viz .viz-flow2--dense > .viz-box { padding: 10px 12px; font-size: 14px; overflow-wrap: anywhere; hyphens: auto; }
+.viz-flow2--dense .viz-conn { margin: 0 4px; }
+@media (max-width: 760px) { .viz-points { grid-template-columns: 1fr 1fr; } }

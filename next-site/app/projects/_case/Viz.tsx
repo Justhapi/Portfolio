@@ -16,7 +16,7 @@ type Col = { label?: string; items: Item[] };
 export type VizData =
   | { kind: "impact"; status: string; outcome: string; stats: [string, string][] }
   | { kind: "decision"; q: string; opts: Opt[]; why?: string; seq?: boolean }
-  | { kind: "flow"; title: string; cols: Col[]; groups?: [string, number][] }
+  | { kind: "flow"; title: string; cols: Col[]; groups?: [string, number][]; plain?: boolean }
   | { kind: "finding"; q: string; board: string | null; blurred: boolean; items: [string, string][] }
   | { kind: "compare"; title: string; mid?: string; left: { title: string; icon?: string; items: string[] }; right: { title: string; icon?: string; items: string[] } }
   | { kind: "rows"; title: string; head?: [string, string]; items: { from: string; to: string }[] }
@@ -50,7 +50,17 @@ function rowRanges(cols: Col[]) {
   return { N, ranges, spanned: cols.some(c => c.items.some(t => itemSpan(t) > 1)) };
 }
 
-function Flow({ title, cols, groups, children }: { title: string; cols: Col[]; groups?: [string, number][]; children?: React.ReactNode }) {
+function Flow({ title, cols, groups, plain, children }: { title: string; cols: Col[]; groups?: [string, number][]; plain?: boolean; children?: React.ReactNode }) {
+  if (plain) {
+    // Points with no order: boxes side by side, no connectors.
+    return (
+      <div className={`viz viz-card${title ? "" : " viz-card--bare"}`}>
+        {title ? <p className="viz-title"><T s={title} /></p> : null}
+        <div className="viz-points" style={{ ["--n" as string]: cols.length }}>{cols.flatMap((c, i) => c.items.map((t, j) => <p key={`${i}-${j}`} className="viz-box">{itemText(t)}</p>))}</div>
+        {children}
+      </div>
+    );
+  }
   const { N, ranges, spanned } = rowRanges(cols);
   const labels = cols.some(c => c.label) || !!groups;
   const off = labels ? 1 : 0;
@@ -118,7 +128,7 @@ function Flow({ title, cols, groups, children }: { title: string; cols: Col[]; g
   return (
     <div className={`viz viz-card${title ? "" : " viz-card--bare"}`}>
       {title ? <p className="viz-title"><T s={title} /></p> : null}
-      <div className="viz-flow2" style={{ gridTemplateColumns: tpl, gridTemplateRows: `${labels ? "auto " : ""}repeat(${N}, 1fr)` }}>{kids}</div>
+      <div className={`viz-flow2${cols.every(c => c.items.length === 1) ? " viz-flow2--line" : ""}${cols.length >= 5 ? " viz-flow2--dense" : ""}`} style={{ gridTemplateColumns: tpl, gridTemplateRows: `${labels ? "auto " : ""}repeat(${N}, 1fr)` }}>{kids}</div>
       {children}
     </div>
   );
@@ -165,7 +175,7 @@ export default function Viz({ v, img, alt }: { v: VizData; img?: Img; alt: strin
         </div>
       );
     case "flow":
-      return <Flow title={v.title} cols={v.cols} groups={v.groups} />;
+      return <Flow title={v.title} cols={v.cols} groups={v.groups} plain={v.plain} />;
     case "graph":
       return (
         <div className="viz viz-card">
